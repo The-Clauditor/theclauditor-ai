@@ -4,6 +4,7 @@
 # (repo/README.md -> README.md). Every file is named; there are no globs.
 src/pages/404.html
 src/pages/about.html
+src/pages/ai-use.html
 src/pages/contact.html
 src/pages/how-we-work.html
 src/pages/index.html
@@ -20,6 +21,8 @@ src/static/.well-known/pgp-key.txt
 src/static/.well-known/security.txt
 src/static/_headers
 src/static/assets/og.jpg
+src/static/assets/portrait-320.jpg
+src/static/assets/portrait-640.jpg
 src/static/assets/site.css
 src/static/assets/theme.js
 src/static/favicon.svg
@@ -56,3 +59,4 @@ repo/LICENSE
 repo/LICENSE-CONTENT.md
 repo/.gitignore
 repo/.github/workflows/site-check.yml
+repo/edge/nel-strip/worker.js

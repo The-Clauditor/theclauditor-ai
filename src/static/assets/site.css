@@ -170,8 +170,10 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ============ theclauditor.ai - site stylesheet (services site, v1.1) ============
+/* ============ theclauditor.ai - site stylesheet (services site, v1.1; redesign prototype cvpp3) ============
    Light by default; dark by the device setting or by the viewer's choice (theme.js).
+   The redesign (H §3.2) changes the type scale, spacing and footer and adds the components
+   at the end of this file; the nine tokens are untouched.
    Below the four token blocks every color is a var(--...), except #0A0B0C as the
    text on --accent-fill. Fonts are served from /fonts/ on this site. */
 
@@ -212,8 +214,9 @@ body{margin:0;background:var(--bg);color:var(--fg);
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,address,table{margin:0}
 h1,h2{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;
   line-height:1.12;letter-spacing:.005em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,5vw,3.4rem)}
-h2{font-size:clamp(1.55rem,3.2vw,2.15rem)}
+h1{font-size:clamp(2.5rem,6.2vw,4.4rem);line-height:1.02;letter-spacing:-.012em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08}
+h1 em,h2 em{font-style:italic}
 h3{font-size:1.125rem;font-weight:700;line-height:1.3}
 strong,b{font-weight:700}
 address{font-style:normal}
@@ -224,22 +227,22 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 code{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.86em;
   background:var(--raise);border-radius:3px;padding:.05em .3em}
-p,li{max-width:68ch}
+p,li{max-width:66ch}
 
 /* ============ layout ============ */
-.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(16px,4vw,2.5rem)}
-main > section{padding-block:clamp(2.5rem,6vh,4rem)}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:clamp(16px,4vw,2.5rem)}
+main > section{padding-block:clamp(3rem,8vh,5rem)}
 main > section + section{border-top:1px solid var(--line)}
 .flow > * + *{margin-top:1rem}
 .flow > .kicker + h1,.flow > .kicker + h2{margin-top:.6rem}
-.flow > * + h2:not(.kicker){margin-top:2.25rem}
+.flow > * + h2:not(.kicker){margin-top:2.5rem}
 .flow > .kicker + h2:not(.kicker){margin-top:.6rem}
 .flow > h2 + *,.flow > h3 + *{margin-top:.75rem}
 .flow > .cards,.flow > .stats,.flow > .table-wrap{margin-top:1.25rem}
 main ul:not([class]),main ol:not([class]){padding-left:1.25rem}
 main ul:not([class]) > li + li,main ol:not([class]) > li + li{margin-top:.45rem}
 main li::marker{color:var(--accent)}
-.lede{font-size:1.125rem;color:var(--muted)}
+.lede{font-size:1.2rem;line-height:1.5;max-width:56ch;color:var(--muted)}
 .narrow{max-width:46rem}
 .mt-sm{margin-top:.5rem}
 
@@ -307,8 +310,8 @@ main li::marker{color:var(--accent)}
 }
 
 /* ============ hero ============ */
-.hero{padding-block:clamp(3rem,9vh,5.5rem) clamp(2.5rem,6vh,4rem)}
-.hero h1{max-width:24ch}
+.hero{padding-block:clamp(4rem,12vh,7rem) clamp(3rem,7vh,4.5rem)}
+.hero h1{max-width:20ch}
 .flow > .byline{margin-top:1.1rem}
 .byline{color:var(--muted);font-weight:500}
 .stamp{list-style:none;padding:0;display:flex;flex-wrap:wrap;row-gap:.3rem;
@@ -345,7 +348,7 @@ main li::marker{color:var(--accent)}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.25rem}
 .stat b{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.01em}
 .stat span{display:block;margin-top:.3rem;color:var(--muted);font-size:.95rem}
-.band h2{font-size:clamp(1.85rem,4.4vw,2.75rem)}
+.band h2{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.02;letter-spacing:-.01em}
 
 /* ============ the sample report ============ */
 .banner{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.75rem;line-height:1.6;
@@ -379,9 +382,137 @@ tbody tr:last-child > *{border-bottom:0}
 .statement blockquote p{font-size:1.125rem}
 .statement figcaption{margin-top:.75rem;color:var(--muted)}
 
-/* ============ footer ============ */
-.site-footer{border-top:1px solid var(--line);padding-block:2rem 2.5rem;font-size:.88rem;color:var(--muted)}
-.site-footer .wrap > * + *{margin-top:.4rem}
-.site-footer a{color:var(--muted)}
-.site-footer a:hover{color:var(--fg)}
+/* ============ footer: the site's table of contents, closed by the wordmark ============ */
+.site-footer{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vh,3.5rem) 1.5rem;font-size:.92rem;color:var(--muted)}
+.site-footer a{color:var(--muted);text-decoration:none}
+.site-footer a:hover{color:var(--fg);text-decoration:underline}
+.site-footer .cols{display:grid;gap:1.75rem}
+.site-footer .cols ul{list-style:none;padding:0;margin-top:.7rem}
+.site-footer .cols li + li{margin-top:.3rem}
+.site-footer .colophon{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.site-footer .colophon > * + *{margin-top:.35rem}
+.site-footer .giant{max-width:none;margin-top:clamp(2rem,5vw,3.5rem);font-family:"Instrument Serif",Georgia,"Times New Roman",serif;
+  font-size:clamp(3rem,13vw,8.5rem);line-height:.86;letter-spacing:-.025em;white-space:nowrap;color:var(--line);
+  user-select:none;-webkit-user-select:none}
+@media (min-width:700px){.site-footer .cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .trustline{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.04em}
+
+/* ============ redesign components (H §3.2, §3.3) ============ */
+/* the credential eyebrow above the home h1 */
+.eyebrow{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.8rem;line-height:1.5;
+  letter-spacing:.02em;color:var(--muted)}
+.eyebrow .sep{color:var(--accent);margin-inline:.2em}
+.flow > .eyebrow + h1{margin-top:1rem}
+.flow > h1 + .stamp{margin-top:1.3rem}
+.stamp a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--line)}
+.stamp a:hover{color:var(--fg);text-decoration-color:currentColor}
+.stamp .scan{flex-basis:100%}
+.stamp li:has(+ .scan)::after{content:none}
+
+/* the one display sentence: the signed statement on the home page */
+.statement.display blockquote{padding-left:clamp(1.25rem,3vw,2.25rem)}
+.statement.display blockquote p{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;
+  font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.18;max-width:30ch;text-wrap:pretty}
+.statement.display figcaption{margin-top:1.1rem;padding-left:calc(3px + clamp(1.25rem,3vw,2.25rem));
+  font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:.02em}
+main > section.said{padding-block:clamp(3.5rem,10vh,6rem)}
+
+/* a family-terms line under each card's sentence */
+.card .mono{font-size:.82rem;line-height:1.55}
+
+/* the About hero: text left, the portrait right; stacked on phones (CONVOY cvp-readiness §1 item 10) */
+.split{display:grid;gap:2rem}
+.portrait{margin:0}
+.portrait img{display:block;width:240px;max-width:100%;height:auto}
+.portrait figcaption{margin-top:.5rem;font-size:.8rem;color:var(--muted)}  /* P4: the photo credit (ruling 52) */
+@media (min-width:901px){
+  .split{grid-template-columns:minmax(0,1fr) 320px;column-gap:clamp(2.5rem,5vw,4.5rem);align-items:start}
+  .portrait img{width:320px}
+}
+
+/* the facts box: a two-column definition list with a hairline per row */
+.facts{border-bottom:1px solid var(--line)}
+.facts > div{display:grid;gap:.2rem;padding-block:.8rem;border-top:1px solid var(--line)}
+.facts dt{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.72rem;line-height:1.9;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{max-width:60ch}
+@media (min-width:640px){.facts > div{grid-template-columns:11rem minmax(0,1fr);column-gap:1.5rem}}
+
+/* control receipts under the steps, and the receipts list in the sample Snapshot */
+.receipt{display:block;margin-top:.3rem;font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.8rem;
+  line-height:1.5;letter-spacing:.01em;color:var(--muted)}
+.receipt::before{content:"";display:inline-block;width:.42em;height:.42em;margin-right:.65em;
+  vertical-align:.12em;border-radius:50%;background:var(--accent)}
+.receipts{list-style:none;padding:0}
+.receipts .receipt + .receipt{margin-top:.2rem}
+.facts-checked{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:.02em;color:var(--muted)}
+.flow > .facts-checked + .kicker{margin-top:1.5rem}
+
+/* operator controls: each item's text, then its program tag in mono */
+.controls{padding-left:1.4rem}
+.controls > li + li{margin-top:.7rem}
+.controls .tag{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.01em;
+  color:var(--muted);white-space:normal}
+
+/* a question and its answer (How we work 01) */
+.qa{padding-top:.25rem}
+.qa > h3 + p{margin-top:.5rem}
+.flow > .qa{margin-top:1.75rem}
+
+/* the side-heading layout of the two footer pages: heading left, words right */
+.side{display:grid;gap:.8rem}
+.side > .body > * + *{margin-top:1rem}
+.side h2:not(.kicker){font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.12;max-width:22ch}
+@media (min-width:900px){
+  .side{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,4rem)}
+  .side > .kicker{padding-top:.35rem}
+}
+.links-list{list-style:none;padding:0}
+.links-list li + li{margin-top:.35rem}
+
+/* the Snapshot unit inside Services 07: the one published price */
+.snapshot .price{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,5vw,3.4rem);
+  line-height:1;letter-spacing:-.01em;color:var(--fg)}
+.snapshot .price + .mono{margin-top:.4rem}
+
+/* the row of links at the end of a panel or a paragraph */
+.go-row{display:flex;flex-wrap:wrap;column-gap:1.5rem;row-gap:.4rem}
+.go-row > *{max-width:none}
+
+/* scrollable tables are reachable by keyboard (11-04 #15) */
+.table-wrap:focus-visible{outline-offset:2px}
+
+/* ============ redesign build (cvpb leg P, 2026-11-09) ============ */
+/* a signed statement of more than one paragraph */
+.statement blockquote p + p{margin-top:1rem}
+
+/* L S9: the sample report's "Top things to fix" table reads as stacked cards below 640px:
+   the number at the left, the finding, then severity and effort as one mono line, then the fix */
+@media (max-width:640px){
+  .findings.stack{display:block;min-width:0}
+  .findings.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .findings.stack tbody,.findings.stack td{display:block}
+  .findings.stack tr{display:block;position:relative;padding:.85rem .9rem .85rem 2.5rem;
+    border-bottom:1px solid var(--line)}
+  .findings.stack tbody tr:last-child{border-bottom:0}
+  .findings.stack td{padding:0;border-bottom:0}
+  .findings.stack td:nth-child(1){position:absolute;left:.9rem;top:.85rem;
+    font-family:"Space Mono",ui-monospace,Menlo,monospace;color:var(--muted)}
+  .findings.stack td:nth-child(2){font-weight:700}
+  .findings.stack td:nth-child(3),.findings.stack td:nth-child(4){display:inline-block;margin:.35rem 1.1em 0 0;
+    white-space:nowrap;font-family:"Space Mono",ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--fg)}
+  .findings.stack td[data-label]::before{content:attr(data-label);margin-right:.5em;color:var(--muted)}
+  .findings.stack td:nth-child(5){margin-top:.45rem}
+}
+
+/* L S10: on phones the About portrait sits right after the h1, centered (the <img> tag is unchanged) */
+@media (max-width:900px){
+  .split{gap:0}
+  .split > .flow{display:contents}
+  .split > .flow > *{order:4;margin-top:1rem}
+  .split > .flow > .kicker{order:1;margin-top:0}
+  .split > .flow > h1{order:2;margin-top:.6rem}
+  .split > .portrait{order:3;margin-top:1.5rem;margin-bottom:.5rem;justify-self:center}
+  .portrait img{margin-inline:auto}
+  .portrait figcaption{text-align:center}
+}

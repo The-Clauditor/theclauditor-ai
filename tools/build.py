@@ -2,6 +2,7 @@
 """build.py - assemble theclauditor.ai from src/ into a fresh folder.
 
   python3 -B tools/build.py --src src --dest dist --build-date YYYY-MM-DD [--securityplus-url URL] [--copy FILE]
+                            [--scan-date YYYY-MM-DD]
 
 Each src/pages/*.html starts with a <!--PAGE ... --> header (title, description, path,
 body_class; og_title and og_description optional). The page body is wrapped in
@@ -9,20 +10,30 @@ src/partials/{head,nav,footer,tail}.html, src/static/ is copied verbatim, and si
 is written from the page list. Every replacement is asserted by exact count; any failure
 exits non-zero and leaves no claim of success. --copy names the copy of record: if it is
 given, the build stops while it carries an open marker or lacks RESOLVED.
+The Security+ switch (SP:WITH/WITHOUT) also runs on the footer partial; /404.html's canonical
+and og:url point at /; a data-proposal mark (a prototype's word-desk mark) stops the build.
+{{SCAN_DATE}}, where a page carries it, is the UTC date of the newest run of the public workflow
+whose live job succeeded, read from GitHub's runs and jobs APIs, or --scan-date. The build fails
+closed: if a page needs the date and the APIs cannot be read, and no --scan-date is given, no page
+is built. A run whose live job was skipped or failed never counts. The pages carry no other
+build-stamped "checked" or "updated" date.
 Python 3.9+ standard library only.
 """
 import argparse
 import datetime
+import json
 import os
 import re
 import shutil
 import sys
+import urllib.request
 
 ORIGIN = "https://theclauditor.ai"
+API = "https://api.github.com/repos/The-Clauditor/theclauditor-ai/actions"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 SITEMAP = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-           "/security-policy/", "/contact/"]
+           "/security-policy/", "/contact/", "/ai-use/"]
 PARTIAL_TOKENS = {
     "head.html": {"{{TITLE}}": 1, "{{DESCRIPTION}}": 1, "{{PATH}}": 2, "{{OG_TITLE}}": 1,
                   "{{OG_DESCRIPTION}}": 1, "{{BODY_CLASS}}": 1},
@@ -97,6 +108,36 @@ def resolve_sp(body, url, name):
     return body
 
 
+def api_get(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
+                                               "User-Agent": "theclauditor-ai-build"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+
+def scan_date(override):
+    """(date, source): --scan-date, or the newest run whose live job succeeded. Fails closed."""
+    if override:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", override):
+            die("--scan-date must be YYYY-MM-DD")
+        datetime.date.fromisoformat(override)
+        return override, "--scan-date"
+    try:
+        runs = api_get(API + "/runs?status=completed&per_page=30").get("workflow_runs") or []
+        for run in runs:  # newest first
+            jobs = api_get(API + "/runs/%d/jobs" % int(run["id"])).get("jobs") or []
+            live = [j for j in jobs if j.get("name") == "live"]
+            if live and all(j.get("conclusion") == "success" for j in live):
+                day = (live[0].get("completed_at") or "")[:10]
+                datetime.date.fromisoformat(day)
+                return day, "run %d, live job succeeded" % int(run["id"])
+    except Exception as e:  # any failure: no date is invented
+        die("a page needs {{SCAN_DATE}} and GitHub's runs API could not be read (%s); "
+            "pass --scan-date YYYY-MM-DD read by hand from the public log" % e.__class__.__name__)
+    die("a page needs {{SCAN_DATE}} and no run in the public log has a successful live job; "
+        "pass --scan-date or drop the stamp")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Assemble theclauditor.ai from src/.")
     ap.add_argument("--src", required=True)
@@ -104,6 +145,7 @@ def main():
     ap.add_argument("--build-date", required=True, dest="build_date")
     ap.add_argument("--securityplus-url", dest="sp_url", default="")
     ap.add_argument("--copy", dest="copy", default="")
+    ap.add_argument("--scan-date", dest="scan_date", default="")
     args = ap.parse_args()
 
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.build_date):
@@ -129,6 +171,16 @@ def main():
             if text.count(tok) != want:
                 die("partials/%s: %s found %d times, want %d" % (name, tok, text.count(tok), want))
         partials[name] = text
+    partials["footer.html"] = resolve_sp(partials["footer.html"], url, "partials/footer.html")
+    sources = [read(os.path.join(src, "pages", n)) for n in sorted(os.listdir(os.path.join(src, "pages")))
+               if n.endswith(".html") and not litter(n)]
+    if any("{{SCAN_DATE}}" in s for s in sources):
+        scan_day, scan_from = scan_date(args.scan_date.strip())
+    elif args.scan_date.strip():
+        scan_day, scan_from = scan_date(args.scan_date.strip())
+        scan_from += ", printed on no page"
+    else:
+        scan_day, scan_from = "", "not used by any page"
 
     # Static files, verbatim.
     static = os.path.join(src, "static")
@@ -152,15 +204,21 @@ def main():
             die("%s: path %s is used twice" % (name, path))
         if MARKER_RE.search(body):
             die("%s: open marker in the page source" % name)
+        if "data-proposal" in body:
+            die("%s: a data-proposal mark (words not yet B's) is in the page source" % name)
         body = resolve_sp(body, url, name).replace("{{BUILD_DATE}}", args.build_date)
+        if scan_day:
+            body = body.replace("{{SCAN_DATE}}", scan_day)
         head = partials["head.html"]
         for tok, key in (("{{TITLE}}", "title"), ("{{DESCRIPTION}}", "description"),
                          ("{{OG_TITLE}}", "og_title"), ("{{OG_DESCRIPTION}}", "og_description"),
                          ("{{BODY_CLASS}}", "body_class")):
             head = head.replace(tok, esc(meta[key]))
-        head = head.replace("{{PATH}}", esc(path))
+        head = head.replace("{{PATH}}", esc("/" if path == "/404.html" else path))
         nav = partials["nav.html"].replace("{{NAV_LINKS}}", nav_links(path))
         html = head + nav + body + partials["footer.html"] + partials["tail.html"]
+        if "data-proposal" in html:
+            die("%s: a data-proposal mark survived into the built page" % name)
         for bad in ("{{", "}}", "<!--SP:", "<!--/SP:", "<!--PAGE"):
             if bad in html:
                 die("%s: %s left in the built page" % (name, bad))
@@ -187,8 +245,8 @@ def main():
     extra = [p for p in built if p not in SITEMAP and p != "/404.html"]
     if extra:
         die("pages outside the sitemap list: " + ", ".join(extra))
-    print("build: OK - %d pages, Security+ link %s, build date %s -> %s"
-          % (len(built), "set" if url else "not set", args.build_date, dest))
+    print("build: OK - %d pages, Security+ link %s, build date %s, scan date %s (%s) -> %s"
+          % (len(built), "set" if url else "not set", args.build_date, scan_day or "-", scan_from, dest))
 
 
 if __name__ == "__main__":

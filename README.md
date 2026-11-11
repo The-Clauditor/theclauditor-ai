@@ -10,10 +10,11 @@ This repository exists so the site can be inspected, not just visited: the pages
 - `src/static/` — the assets (the stylesheet, the theme switch, the share image), the self-hosted fonts, `.well-known/` (security.txt, the PGP key, the MTA-STS policy), `_headers` (the security headers Cloudflare Pages serves) and `robots.txt`.
 - `tools/` — `build.py` assembles the site into `dist/`; `check_site.py` enforces the rules (no inline styles or scripts, no third-party loads, root-absolute paths, every link resolves, a file allowlist); `scan_live.sh` reads the live site's headers, TLS, mail and DNS records; `serve_headers.py` and `console_check.sh` serve a build with its headers and read a headless browser's console for policy violations; `secret_scan.py` runs before anything is committed.
 - `.github/workflows/site-check.yml` — the public check.
+- `edge/nel-strip/worker.js` — the Worker that runs in front of the site. It passes each request to Cloudflare Pages and removes the two response headers Pages adds for Network Error Logging (`nel`, `report-to`). It reads nothing from the request and logs nothing.
 
 ## What is not here
 
-- The practice's assessment methodology — the engagement framework, the procedures, the forms and the report templates. It is private; a curated copy is available to a reviewer on request.
+- The practice's assessment methodology — the engagement framework, the procedures, the forms and the report templates. It is private; a curated copy can be prepared for a reviewer on request.
 - Any client material. There is none in this repository and never will be.
 - A deployment path. A change here deploys nothing. The site is published by hand, by its owner, from a build whose checks have passed, to Cloudflare Pages.
 

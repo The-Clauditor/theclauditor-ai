@@ -10,7 +10,7 @@ body_class: page-sample
   <div class="wrap flow">
     <p class="banner"><strong>SAMPLE — Alder &amp; Finch Bookkeeping is a fictional firm. Every finding, name and number on this page is illustrative. Real reports are confidential and prepared for one client.</strong></p>
     <p class="kicker">Sample report</p>
-    <h1>What you'd actually get.</h1>
+    <h1>What you’d actually get.</h1>
     <p class="lede">Every assessment ends with two documents: a one-page Security Snapshot you can read in ninety seconds, and a full report with the evidence behind it. Below is the Snapshot for a made-up two-person bookkeeping firm, followed by an excerpt from its website findings — the structure, the tone, and how honestly things are rated.</p>
   </div>
 </section>
@@ -24,10 +24,10 @@ body_class: page-sample
 <strong>Assessment window:</strong> 2026-10-13 to 2026-10-17 (sample) · <strong>Authorization:</strong> AUTH-SAMPLE-001, signed 2026-10-10 (sample)</p>
 
       <h3>The short version</h3>
-      <p>We looked at the firm's public footprint (alderfinch.example and its mail), the website, the two Macs and two phones the partners work from, and the accounts behind them. Overall, Alder &amp; Finch is in <strong>fair</strong> shape: a reputable mail provider and encrypted laptops are already in place, and nothing we found puts money or client files at immediate risk. The single most important thing to do first is <strong>turn on hardware security keys for the two Google accounts and the recovery address behind them</strong> — the firm's client files, mail and bank sign-ins all hang off those accounts.</p>
-      <p>Below is what's already working, the handful of things worth fixing, and where we'd start.</p>
+      <p>We looked at the firm’s public footprint (alderfinch.example and its mail), the website, the two Macs and two phones the partners work from, and the accounts behind them. Overall, Alder &amp; Finch is in <strong>fair</strong> shape: a reputable mail provider and encrypted laptops are already in place, and nothing we found puts money or client files at immediate risk. The single most important thing to do first is <strong>turn on hardware security keys for the two Google accounts and the recovery address behind them</strong> — the firm’s client files, mail and bank sign-ins all hang off those accounts.</p>
+      <p>Below is what’s already working, the handful of things worth fixing, and where we’d start.</p>
 
-      <h3>What's strong</h3>
+      <h3>What’s strong</h3>
       <ul>
         <li><strong>Mail runs on Google Workspace with two-step verification on both partner accounts</strong> — the single biggest protection a small firm can have is already on.</li>
         <li><strong>Both laptops are encrypted (FileVault) and on the current macOS</strong> — a lost laptop is an inconvenience, not a breach.</li>
@@ -35,8 +35,8 @@ body_class: page-sample
       </ul>
 
       <h3>Top things to fix</h3>
-      <div class="table-wrap">
-        <table class="findings">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Top things to fix">
+        <table class="findings stack">
           <thead>
             <tr>
               <th scope="col">#</th>
@@ -49,37 +49,37 @@ body_class: page-sample
           <tbody>
             <tr>
               <td>1</td>
-              <td>Mail can be forged to look like it's from alderfinch.example (DMARC is published with no enforcement)</td>
-              <td>High</td>
-              <td>Quick</td>
+              <td>Mail can be forged to look like it’s from alderfinch.example (DMARC is published with no enforcement)</td>
+              <td data-label="Severity">High</td>
+              <td data-label="Effort">Quick</td>
               <td>Move DMARC to quarantine, then reject, after a two-week read of the reports — we set it up and read them with you.</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>The partners' second factor is a text message, and the recovery address is a personal mailbox with no second factor</td>
-              <td>High</td>
-              <td>Moderate</td>
+              <td>The partners’ second factor is a text message, and the recovery address is a personal mailbox with no second factor</td>
+              <td data-label="Severity">High</td>
+              <td data-label="Effort">Moderate</td>
               <td>Enroll hardware security keys on both Workspace accounts and the recovery mailbox; retire text-message codes.</td>
             </tr>
             <tr>
               <td>3</td>
-              <td>A bookkeeping add-on the firm stopped using in 2025 still holds read/write access to the firm's Google Drive</td>
-              <td>High</td>
-              <td>Quick</td>
+              <td>A bookkeeping add-on the firm stopped using in 2025 still holds read/write access to the firm’s Google Drive</td>
+              <td data-label="Severity">High</td>
+              <td data-label="Effort">Quick</td>
               <td>Revoke the grant in the Workspace admin console — minutes — and review the rest once a year.</td>
             </tr>
             <tr>
               <td>4</td>
-              <td>The website's contact form collects personal details on a page without browser-protection headers (no HSTS, no Content Security Policy, no frame protection)</td>
-              <td>Medium</td>
-              <td>Quick</td>
+              <td>The website’s contact form collects personal details on a page without browser-protection headers (no HSTS, no Content Security Policy, no frame protection)</td>
+              <td data-label="Severity">Medium</td>
+              <td data-label="Effort">Quick</td>
               <td>Add the standard security-header set at the host — a one-time change we make and verify.</td>
             </tr>
             <tr>
               <td>5</td>
-              <td>The only backup of the firm's working files is the sync folder itself — a deletion or a ransomware event would sync to every copy</td>
-              <td>Medium</td>
-              <td>Moderate</td>
+              <td>The only backup of the firm’s working files is the sync folder itself — a deletion or a ransomware event would sync to every copy</td>
+              <td data-label="Severity">Medium</td>
+              <td data-label="Effort">Moderate</td>
               <td>Add a versioned, encrypted off-site backup that keeps 30 days of history, and test a restore.</td>
             </tr>
           </tbody>
@@ -87,7 +87,7 @@ body_class: page-sample
       </div>
 
       <h3>Severity &amp; effort, in plain terms</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Severity and effort">
         <table class="findings">
           <thead>
             <tr>
@@ -145,7 +145,7 @@ body_class: page-sample
   <div class="wrap flow">
     <h2 id="excerpt">From the full report: two website findings</h2>
     <p>The full report carries, for each finding: what it is, what we found (the evidence), why it matters, the fix, severity, effort, and the OWASP Top 10:2025 category. Two rows from the sample:</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Two website findings">
       <table class="findings wide">
         <thead>
           <tr>
@@ -187,10 +187,10 @@ body_class: page-sample
     <h2 id="method">Scope &amp; method (sample)</h2>
     <p><strong>What we assessed.</strong> The website at alderfinch.example: server and stack fingerprint, TLS posture, HTTP security headers, cookies, exposed sensitive files, content-system posture, the contact form and the personal data it collects, and third-party trackers — against OWASP Top 10:2025, ASVS 5.0 and WSTG.</p>
     <p><strong>How we assessed it.</strong> A passive-first pass over what the site already serves to the public, followed — only inside the signed authorization — by authorization-gated path checks and an active TLS scan, tagged as such in the evidence. We read; we did not exploit.</p>
-    <p><strong>What we did not assess.</strong> The bookkeeping platform itself (a vendor's system), the bank portals, and any host not named in the authorization.</p>
+    <p><strong>What we did not assess.</strong> The bookkeeping platform itself (a vendor’s system), the bank portals, and any host not named in the authorization.</p>
     <p><strong>Authorization.</strong> AUTH-SAMPLE-001, signed by M. Alder, naming alderfinch.example and the four devices. No system outside that scope was probed.</p>
-    <p><strong>Evidence &amp; retention.</strong> Redacted header blocks and status lines — never a secret, a token or real personal data — held in the engagement's encrypted store for 90 days after delivery, then destroyed.</p>
-    <p>What a real report has that this sample doesn't: the evidence exhibits (redacted screenshots and command output), the full findings list, and the client's own strengths — which are always specific, never "good job".</p>
+    <p><strong>Evidence &amp; retention.</strong> Redacted header blocks and status lines — never a secret, a token or real personal data — held in the engagement’s encrypted store for 90 days after delivery, then destroyed.</p>
+    <p>What a real report has that this sample doesn’t: the evidence exhibits (redacted screenshots and command output), the full findings list, and the client’s own strengths — which are always specific, never “good job”.</p>
   </div>
 </section>
 

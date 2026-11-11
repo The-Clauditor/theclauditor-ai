@@ -11,7 +11,12 @@ With --zip and no --dist, the zip is unpacked to a temp folder and checked as th
 G16 then compares it with a fresh build of --src (build date read from its sitemap.xml).
 G19-G21 run only with --src, and only once the repository tools exist beside this file.
 --securityplus-url names the Security+ link the build was given (G07 then allows its host on
-/about/ and /proof/); beside the source it is read from SECURITYPLUS-URL.txt, and the two must agree.
+every page, from the footer); beside the source it is read from SECURITYPLUS-URL.txt, and the two must agree.
+Redesign (2026-11-09): nine pages and the 404 (/ai-use/ added); G07 allows the hosts the pages link
+(github.com and bryankemler.com everywhere, the Security+ host everywhere, the scanners on /proof/,
+php.net and wiz.io on /, Anthropic's two hosts on /ai-use/); G11 accepts either approved trustline;
+G13 takes / as the 404's canonical; G14 reads the build date from --build-date only; G15 adds
+/ai-use/ and the two portraits; G22 reads the sample report's <main> only.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -52,7 +57,7 @@ REPO_URL = "https://github.com/The-Clauditor/theclauditor-ai"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 PAGES = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-         "/security-policy/", "/contact/"]
+         "/security-policy/", "/contact/", "/ai-use/"]
 UNCHANGED = [".well-known/security.txt", ".well-known/pgp-key.txt", ".well-known/mta-sts.txt"]
 FONTS = [
     "i7dMIFZifjKcF5UAWdDRaPpZUFWaHi6WZ3Q.woff2", "i7dMIFZifjKcF5UAWdDRaPpZUFqaHi6WZ3S_Yg.woff2",
@@ -67,8 +72,14 @@ ALLOWLIST = sorted(UNCHANGED + [
     "assets/og.jpg", "assets/theme.js", "assets/site.css", "_headers", "robots.txt", "favicon.svg",
     "sitemap.xml", "404.html", "index.html", "services/index.html", "how-we-work/index.html",
     "sample-report/index.html", "about/index.html", "proof/index.html", "security-policy/index.html",
-    "contact/index.html"] + ["fonts/" + f for f in FONTS + OFL])
+    "contact/index.html", "ai-use/index.html", "assets/portrait-320.jpg", "assets/portrait-640.jpg"]
+    + ["fonts/" + f for f in FONTS + OFL])
 SCANNER_HOSTS = {"securityheaders.com", "developer.mozilla.org", "www.ssllabs.com", "mxtoolbox.com"}
+SITE_HOSTS = {"github.com", "bryankemler.com"}          # linked from the footer of every page
+PAGE_HOSTS = {"/": {"www.php.net", "www.wiz.io"},         # the home band's two sources
+              "/ai-use/": {"www.anthropic.com", "support.claude.com"}}   # Anthropic's own pages
+TRUSTLINES = ("No cookies. No trackers. No third-party requests.",
+              "No cookies. No trackers. Nothing here is loaded from anyone else.")
 THEME_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write",
                    "eval", "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "import",
                    "http", "setTimeout", "setInterval"]
@@ -382,10 +393,10 @@ def run_gates(args, dist, tmp):
     problems = [sp_clash] if sp_clash else []
     sp_host = re.sub(r"^https://([^/]+).*$", r"\1", sp_url) if sp_url else ""
     for p, t in pages.items():
-        allowed = {"github.com"}
+        allowed = set(SITE_HOSTS) | PAGE_HOSTS.get(p, set())
         if p == "/proof/":
             allowed |= SCANNER_HOSTS
-        if p in ("/about/", "/proof/") and sp_host:
+        if sp_host:
             allowed.add(sp_host)
         for u in re.findall(r"<a\b[^>]*\shref=\"([^\"]+)\"", t):
             if u.startswith("mailto:"):
@@ -400,7 +411,8 @@ def run_gates(args, dist, tmp):
             if "https://" + h not in pages["/proof/"]:
                 problems.append("/proof/ lacks a %s link" % h)
     gate("G07", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "external anchors: github.com on every page; scanner hosts on /proof/ only; Security+ host %s"
+         "external anchors: github.com and bryankemler.com on every page; scanner hosts on /proof/ only; "
+         "php.net and wiz.io on / only; Anthropic's hosts on /ai-use/ only; Security+ host %s"
          % (sp_host or "not set"))
 
     # G08 - scripts and styles.
@@ -485,7 +497,7 @@ def run_gates(args, dist, tmp):
            ("/", "We assess only systems the client owns or is authorized to control", False),
            ("/how-we-work/", "We assess only systems the client owns or is authorized to control", False),
            ("/about/", "former civil trial lawyer", True),
-           ("/about/", "earned June 2026, valid through June 2029", False),
+           ("/about/", "valid through June 2029", False),
            ("/proof/", "earned June 2026, valid through June 2029", False),
            ("/proof/", 'href="%s"' % REPO_URL, False)]
     problems = []
@@ -502,10 +514,11 @@ def run_gates(args, dist, tmp):
     for p, t in pages.items():
         foot = re.search(r"<footer\b.*?</footer>", t, re.S)
         ft = foot.group(0) if foot else ""
-        for s in ("Nothing on this site is legal advice.", "No cookies. No trackers. No third-party requests.",
-                  'href="/security-policy/"', 'href="%s"' % REPO_URL):
+        for s in ("Nothing on this site is legal advice.", 'href="/security-policy/"', 'href="%s"' % REPO_URL):
             if s not in ft:
                 problems.append("%s footer lacks %s" % (p, s))
+        if sum(1 for s in TRUSTLINES if s in ft) != 1:
+            problems.append("%s footer lacks one of the two trustlines" % p)
     gate("G11", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
          "required statements present on their pages and in every footer")
 
@@ -575,7 +588,7 @@ def run_gates(args, dist, tmp):
             problems.append("%s: description != COPY" % p)
         if not title or not desc:
             problems.append(p + ": title or description empty")
-        if '<link rel="canonical" href="%s%s">' % (ORIGIN, p) not in t:
+        if '<link rel="canonical" href="%s%s">' % (ORIGIN, "/" if p == "/404.html" else p) not in t:
             problems.append(p + ": canonical")
         for prop in ("og:title", "og:description", "og:url", "og:image"):
             if '<meta property="%s" content="' % prop not in t:
@@ -598,13 +611,12 @@ def run_gates(args, dist, tmp):
     locs = re.findall(r"<loc>([^<]*)</loc>", sm)
     mods = set(re.findall(r"<lastmod>([^<]*)</lastmod>", sm))
     if sorted(locs) != sorted(ORIGIN + p for p in PAGES):
-        problems.append("sitemap has %d of the 8 pages" % len([l for l in locs if l[len(ORIGIN):] in PAGES]))
+        problems.append("sitemap has %d of the %d pages" % (len([l for l in locs if l[len(ORIGIN):] in PAGES]),
+                                                           len(PAGES)))
     bd = args.build_date
-    if not bd and "/security-policy/" in texts:
-        m = re.search(r"Last updated (\d{4}-\d{2}-\d{2})\.", texts["/security-policy/"])
-        bd = m.group(1) if m else None
-    if len(mods) != 1 or (bd and mods != {bd}):
+    if len(mods) != 1 or (bd and mods != {bd}) or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) for x in mods):
         problems.append("lastmod %s, build date %s" % (sorted(mods), bd))
+    bd = bd or (sorted(mods)[0] if len(mods) == 1 else None)
     rob = rb(os.path.join(dist, "robots.txt")) if os.path.isfile(os.path.join(dist, "robots.txt")) else b""
     if rob.decode("utf-8", "replace") != ROBOTS_EXPECTED:
         problems.append("robots.txt differs from COPY 9.2")
@@ -615,7 +627,7 @@ def run_gates(args, dist, tmp):
     if "/404.html" not in pages:
         problems.append("404.html missing")
     gate("G14", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
-         "sitemap.xml: the 8 pages, lastmod %s; robots.txt = COPY 9.2; 404.html present" % bd)
+         "sitemap.xml: the %d pages, lastmod %s; robots.txt = COPY 9.2; 404.html present" % (len(PAGES), bd))
 
     # G15 - the file allowlist.
     litter = [f for f in files if re.search(r"(^|/)(\.DS_Store|__MACOSX|\._|\.smbdelete)", f)]
@@ -665,12 +677,13 @@ def run_gates(args, dist, tmp):
     if "/sample-report/" not in texts:
         gate("G22", "FAIL", "/sample-report/ not built")
     else:
-        t = texts["/sample-report/"]
+        mn = re.search(r'<main id="main">.*?</main>', pages["/sample-report/"], re.S)
+        t = strip_tags(mn.group(0)) if mn else ""
         doms = set(re.findall(r"(?<![\w.@-])((?:[a-z0-9-]+\.)+[a-z]{2,})(?![\w-])", t))
         problems = sorted(doms - {"alderfinch.example", "theclauditor.ai"})
         n_fic, n_sam, n_par = t.lower().count("fictional"), t.count("SAMPLE"), t.count("(sample)")
         ok = not problems and n_fic >= 2 and n_sam >= 2 and n_par >= 4
-        gate("G22", "PASS" if ok else "FAIL", "domains %s; fictional x%d; SAMPLE x%d; (sample) x%d%s"
+        gate("G22", "PASS" if ok else "FAIL", "<main> only: domains %s; fictional x%d; SAMPLE x%d; (sample) x%d%s"
              % (sorted(doms), n_fic, n_sam, n_par, (" — other domains: %s" % problems) if problems else ""))
 
     g24(css)

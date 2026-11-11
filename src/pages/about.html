@@ -7,26 +7,38 @@ body_class: page-about
 <main id="main">
 
 <section class="hero">
-  <div class="wrap flow">
-    <p class="kicker">About</p>
-    <h1>One practitioner. His name on every job.</h1>
-    <p class="lede">The Clauditor is Bryan John Kemler. The practice is The Clauditor, LLC, a California limited-liability company.</p>
-    <p><!--SP:WITH-->Former civil trial lawyer. J.D. CompTIA Security+ (ce), earned June 2026, valid through June 2029 — <a href="{{SECURITYPLUS_URL}}">verify</a>.<!--/SP:WITH--><!--SP:WITHOUT-->Former civil trial lawyer. J.D. CompTIA Security+ (ce), earned June 2026, valid through June 2029.<!--/SP:WITHOUT--> He spent more than twenty-five years handling confidential and privileged client material, built his first university website, ran the fiber and the Westlaw lab in law school, and has spent his career translating complex systems for people who need to act on them. He no longer practices law, and nothing on this site is legal advice.</p>
-    <p>He does the hands-on work himself. The practice's own site, mail and infrastructure are held to the bar it sells — the standard is on the <a href="/proof/">Proof</a> page.</p>
+  <div class="wrap split">
+    <div class="flow">
+      <p class="kicker">About</p>
+      <h1>One practitioner. His name on every job.</h1>
+      <p class="lede">The Clauditor is Bryan John Kemler. The practice is The Clauditor LLC, a California limited-liability company.</p>
+      <p>Former civil trial lawyer. J.D. <!--SP:WITH--><a href="{{SECURITYPLUS_URL}}">CompTIA Security+ (ce)</a><!--/SP:WITH--><!--SP:WITHOUT-->CompTIA Security+ (ce)<!--/SP:WITHOUT-->, valid through June 2029. Fifteen years as a civil trial lawyer, in interstate trucking and insurance bad-faith cases. He built his first university website, ran the fiber and the Westlaw lab in law school, and has spent his career translating complex systems for people who need to act on them. He no longer practices law, and nothing on this site is legal advice.</p>
+      <p>He does the hands-on work himself. The practice’s own site, mail and infrastructure are held to the bar it sells — the standard is on the <a href="/proof/">Proof</a> page.</p>
+    </div>
+    <figure class="portrait"><img src="/assets/portrait-640.jpg" srcset="/assets/portrait-320.jpg 320w, /assets/portrait-640.jpg 640w" sizes="(max-width: 900px) 240px, 320px" width="320" height="480" alt="Bryan John Kemler, seated studio portrait" decoding="async"><figcaption>Photograph by Juleen Lapporte, Studio Jule</figcaption></figure>
   </div>
 </section>
 
 <section aria-labelledby="think">
   <div class="wrap flow">
     <h2 id="think">Getting in should get them nothing.</h2>
-    <p>Assume a breach is likely and design for it. The perimeter — passwords, locks, MFA, firewalls — matters and gets built well, but some door somewhere eventually fails: a phished credential, a lost laptop, a compromised vendor. So every design is judged by what an intruder finds when it does: material encrypted, access compartmentalized, nothing usable without keys they don't have, and a clear path back to normal. We don't sell "no one gets in". We sell "getting in gets them nothing".</p>
+    <p>Assume a breach is likely and design for it. The perimeter — passwords, locks, MFA, firewalls — matters and gets built well, but some door somewhere eventually fails: a phished credential, a lost laptop, a compromised vendor. So every design is judged by what an intruder finds when it does: material encrypted, access compartmentalized, nothing usable without keys they don’t have, and a clear path back to normal. We don’t sell “no one gets in”. We sell “getting in gets them nothing”.</p>
+  </div>
+</section>
+
+<section aria-labelledby="office">
+  <div class="wrap flow">
+    <h2 id="office">Our own office</h2>
+    <p>We run our own office the way we tell clients to run theirs. Our working material lives local-first, on hardware we control, with an encrypted copy off site.</p>
+    <p>The full build, a business owner’s home office beside a small law firm, each on its own small server, is due January 2027. When it is done we will publish the pattern: the principles, a generic diagram, and the controls mapped to a public baseline.</p>
+    <p>We will not publish the map. No hostnames, no addresses, no product versions. A diagram of a live system is not something to put on the internet, and saying so is part of the advice. The detailed walkthrough is an in-person demonstration.</p>
   </div>
 </section>
 
 <section aria-labelledby="tools">
   <div class="wrap flow">
     <h2 id="tools">The tools</h2>
-    <p>The practice runs on Anthropic's Claude, used the way a careful lawyer uses a gifted associate: it drafts, he decides, and nothing leaves the building unverified. The Clauditor is an independent practice. It is not affiliated with, endorsed by or in partnership with Anthropic.</p>
+    <p>The practice runs on Anthropic’s Claude, used the way a careful lawyer uses a gifted associate: it drafts, he decides, and nothing leaves the building unverified. The Clauditor is an independent practice. It is not affiliated with, endorsed by or in partnership with Anthropic.</p>
   </div>
 </section>
 
@@ -43,9 +55,17 @@ body_class: page-about
     <figure class="statement">
       <blockquote>
         <p>The first tool in the chest is a human being who understands why confidential, secure digital practice matters. As a trial lawyer I saw with my own eyes what happens when things go wrong, and what is at stake; for a lawyer, a data breach runs from a malpractice claim to disbarment, so I was trained to treat confidentiality law not as a hassle or boring detail but as the foundation of the work. I take my time and do things properly, because I know how much this work matters. It is my name at the end of every job, and I take responsibility for what happens on my watch.</p>
+        <p>As a trial lawyer in a small firm I didn’t have the number of attorneys a large defense firm had, so I learned to take advantage of every technological advance that came my way. While much of the security industry frets about AI, I view it as a tool, one the other side is already using. I use AI to fight AI. I applied to Anthropic’s Cyber Verification Program because it is built for defense, and because authorized defensive work can trip the same safety checks that stop attackers. I don’t trust any of these models blindly; to the extent I trust one, I trust Claude, and I pay for it like anyone else. The tool drafts. I decide, and my name is on every job.</p>
       </blockquote>
       <figcaption>— Bryan John Kemler</figcaption>
     </figure>
+  </div>
+</section>
+
+<section aria-labelledby="elsewhere">
+  <div class="wrap flow">
+    <h2 class="kicker" id="elsewhere">Elsewhere</h2>
+    <p class="mono"><!--SP:WITH--><a href="{{SECURITYPLUS_URL}}">Credly</a> · <!--/SP:WITH--><!--SP:WITHOUT--><!--/SP:WITHOUT--><a href="https://github.com/The-Clauditor">GitHub</a> · <a href="https://bryankemler.com/">bryankemler.com</a></p>
   </div>
 </section>
 

@@ -25,7 +25,7 @@ done
 { [ "$LIVE" = "1" ] && [ -z "$ROOT" ]; } || { [ "$LIVE" = "0" ] && [ -f "$ROOT/index.html" ]; } || usage
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 [ -x "$CHROME" ] || { echo "console_check: Google Chrome not found at $CHROME (G17 is SKIP)" >&2; exit 3; }
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /404.html"
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /404.html"
 T="${TMPDIR:-/tmp}"; T="${T%/}"
 WORK="$(mktemp -d "$T/console-check.XXXXXX")"
 SRV=""
@@ -65,7 +65,7 @@ for p in $PAGES; do
   printf '%s %s csp=%s net=%s\n' "$st" "$p" "$csp" "$net" | tee -a "$WORK/report.txt"
   if [ "$st" = "FAIL" ]; then grep -E 'Content Security Policy|Refused to|ERR_|Failed to load resource' "$log" | head -5 | sed 's/^/    /' | tee -a "$WORK/report.txt"; fi
 done
-echo "TOTAL: $fails page(s) FAIL · csp=$tcsp net=$tnet across 9 pages" | tee -a "$WORK/report.txt"
+echo "TOTAL: $fails page(s) FAIL · csp=$tcsp net=$tnet across $(echo $PAGES | wc -w | tr -d ' ') pages" | tee -a "$WORK/report.txt"
 cp "$WORK/report.txt" "$OUT"
 echo "written: $OUT (raw Chrome logs kept in $WORK/)"
 [ "$fails" = "0" ]

@@ -1,11 +1,16 @@
 #!/bin/bash
-# scan_live.sh - read the live theclauditor.ai: headers, TLS, files, mail and DNS records (L01-L18).
+# scan_live.sh - read the live theclauditor.ai: headers, TLS, files, mail and DNS records (L01-L19).
 #   bash tools/scan_live.sh --out scan.txt [--section headers|dns|all] [--host theclauditor.ai]
 #                           [--stage <built site>] [--observatory]
 # Read-only: curl GET (never HEAD-only), dig against 1.1.1.1, openssl s_client.
 # One "Lnn PASS|FAIL|INFO|SKIP — <what>" line per check; [GATE] marks what a GO needs.
 # --stage <dir> turns on L11 (every built file served byte-identical) and the theme.js
 # byte check in L18. --observatory sends the one POST to Mozilla's HTTP Observatory (L12).
+# L19 reads the Network Error Logging headers (nel, report-to), which tell a visitor's browser to
+# report failures to Cloudflare. Headers gone: PASS (branch A), and the disclosure can come out.
+# Headers served: PASS (branch B) only while the live /proof/ and /security-policy/ carry the
+# disclosure's first sentence on both hosts and no live page says "No third-party requests";
+# otherwise FAIL (branch C). The line names the branch that ran.
 # Exits 1 when any line is FAIL. bash 3.2-compatible; runs on macOS and on Ubuntu.
 set -u
 
@@ -20,9 +25,12 @@ pki.goog; cansignhttpexchanges=yes
 ssl.com
 sectigo.com"
 REPO_STRING="github.com/The-Clauditor/theclauditor-ai"
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/"
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/"
+NPAGES=9
 PATHS="$PAGES /assets/site.css /assets/theme.js /.well-known/security.txt"
-NPATHS=11
+NPATHS=12
+# The first sentence of the NEL disclosure on /proof/ and /security-policy/ (ruling 23, B's words).
+NEL_DISCLOSURE="Our host, Cloudflare, adds a network-error-reporting header to every page."
 
 usage() { echo "usage: scan_live.sh --out <path> [--section headers|dns|all] [--host theclauditor.ai] [--stage <dir>] [--observatory]" >&2; exit 2; }
 OUT=""; SECTION="all"; HOST="theclauditor.ai"; STAGE=""; OBS=0
@@ -112,6 +120,40 @@ if [ "$SECTION" != "dns" ]; then
   every_path c_cookie
   if [ -z "$bad" ]; then emit L05 PASS "[GATE] no set-cookie on GET of $NPATHS paths x 2 hosts"
   else emit L05 FAIL "[GATE] set-cookie on:$bad"; fi
+
+  c_nel() { local f; f="$TMP/$(key "$1" "$2").hf"
+    [ "$(hcount nel "$f")" = "0" ] && [ "$(hcount report-to "$f")" = "0" ]; }
+  every_path c_nel
+  if [ -z "$bad" ]; then
+    emit L19 PASS "[GATE] branch A (headers gone): no nel and no report-to header on $NPATHS paths x 2 hosts; the NEL disclosure on /proof/ and /security-policy/ can come out"
+  else
+    nelon="$bad"; nn="$(printf '%s' "$nelon" | wc -w | tr -d ' ')"; args=""
+    for h in $HOSTS; do for p in $PAGES /nope-404-test; do args="$args $h$p=$TMP/$(key "$h" "$p").b"; done; done
+    t="$(python3 -B -I -c '
+import html, re, sys
+first = sys.argv[1]
+missing, said = [], []
+for a in sys.argv[2:]:
+    hp, _, f = a.partition("=")
+    try:
+        raw = open(f, encoding="utf-8", errors="replace").read()
+    except OSError:
+        raw = ""
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
+    path = hp[hp.index("/"):]
+    if path in ("/proof/", "/security-policy/") and first not in text:
+        missing.append(hp)
+    if re.search(r"no\s+third\W?party\s+requests", text + " " + html.unescape(raw), re.I):
+        said.append(hp)
+print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".join(said) or "-"))
+' "$NEL_DISCLOSURE" $args)"
+    nm="${t%%|*}"; r="${t#*|}"; ns="${r%%|*}"; r="${r#*|}"; lm="${r%%|*}"; ls_="${r#*|}"
+    if [ "$nm" = "0" ] && [ "$ns" = "0" ]; then
+      emit L19 PASS "[GATE] branch B (headers served, disclosed): nel or report-to on $nn of $((NPATHS*2)) paths; the disclosure's first sentence is on /proof/ and /security-policy/ (both hosts); \"No third-party requests\" on 0 of $((NPAGES*2+2)) pages"
+    else
+      emit L19 FAIL "[GATE] branch C (headers served, not disclosed): nel or report-to on $nn of $((NPATHS*2)) paths; disclosure missing on ${nm:-?} [$lm]; \"No third-party requests\" on ${ns:-?} [$ls_]; served on:$nelon"
+    fi
+  fi
 
   bad=""; for h in $HOSTS; do k="$(key "$h" /.well-known/security.txt)"
     c="$(code "$h" /.well-known/security.txt)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"
@@ -221,7 +263,7 @@ except Exception: print("not JSON")' "$HP.s")"
     { [ "$(code "$h" /nope-404-test)" = "404" ] && grep -q '<title>Not found — The Clauditor</title>' "$TMP/$k.b"; } || bad="$bad $h/nope-404-test=$(code "$h" /nope-404-test)"
     case "$(code "$h" /404.html)" in 200|308) ;; *) bad="$bad $h/404.html=$(code "$h" /404.html)";; esac
   done
-  if [ -z "$bad" ]; then emit L15 PASS "[GATE] 8 pages 200 on both hosts; /about 308 -> /about/; /nope-404-test 404 with the custom page; /404.html 200 or 308 (Pages drops .html)"
+  if [ -z "$bad" ]; then emit L15 PASS "[GATE] $NPAGES pages 200 on both hosts; /about 308 -> /about/; /nope-404-test 404 with the custom page; /404.html 200 or 308 (Pages drops .html)"
   else emit L15 FAIL "[GATE] pages:$bad"; fi
 
   files=""; for h in $HOSTS; do for p in $PAGES /404.html /assets/site.css; do files="$files $TMP/$(key "$h" "$p").b"; done; done
@@ -246,16 +288,16 @@ for f in sys.argv[2:]:
     if n: bad.append("googleapis/gstatic x%d" % n)
 print("%d|%s" % (len(bad), " ".join(sorted(set(bad))[:6])))
 ' "$HOST" $files)"
-  if [ "${t%%|*}" = "0" ]; then emit L16 PASS "[GATE] no third-party resource in the served HTML and CSS (9 pages + site.css x 2 hosts); googleapis/gstatic 0"
+  if [ "${t%%|*}" = "0" ]; then emit L16 PASS "[GATE] no third-party resource in the served HTML and CSS ($((NPAGES+1)) pages + site.css x 2 hosts); googleapis/gstatic 0"
   else emit L16 FAIL "[GATE] references outside the rule (third-party, or not root-relative): ${t#*|}"; fi
 
   bad=""; for h in $HOSTS; do k="$(key "$h" /sitemap.xml)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"
     nl="$(grep -o '<loc>' "$TMP/$k.b" | wc -l | tr -d ' ')"
     case "$ct" in application/xml*|text/xml*) ctok=1 ;; *) ctok=0 ;; esac
-    { [ "$(code "$h" /sitemap.xml)" = "200" ] && [ "$ctok" = "1" ] && [ "$nl" = "8" ]; } || bad="$bad $h/sitemap.xml($(code "$h" /sitemap.xml), $ct, $nl loc)"
+    { [ "$(code "$h" /sitemap.xml)" = "200" ] && [ "$ctok" = "1" ] && [ "$nl" = "$NPAGES" ]; } || bad="$bad $h/sitemap.xml($(code "$h" /sitemap.xml), $ct, $nl loc)"
     grep -qx "Sitemap: https://$HOST/sitemap.xml" "$TMP/$(key "$h" /robots.txt).b" || bad="$bad $h/robots.txt(no Sitemap line)"
   done
-  if [ -z "$bad" ]; then emit L17 PASS "[GATE] /sitemap.xml 200 xml with 8 <loc>; /robots.txt has the Sitemap line; both hosts"
+  if [ -z "$bad" ]; then emit L17 PASS "[GATE] /sitemap.xml 200 xml with $NPAGES <loc>; /robots.txt has the Sitemap line; both hosts"
   else emit L17 FAIL "[GATE]$bad"; fi
 
   bad=""; nf=0
