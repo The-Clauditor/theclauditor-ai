@@ -2,7 +2,7 @@
 """build.py - assemble theclauditor.ai from src/ into a fresh folder.
 
   python3 -B tools/build.py --src src --dest dist --build-date YYYY-MM-DD [--securityplus-url URL] [--copy FILE]
-                            [--scan-date YYYY-MM-DD]
+                            [--scan-date YYYY-MM-DD] [--staging]
 
 Each src/pages/*.html starts with a <!--PAGE ... --> header (title, description, path,
 body_class; og_title and og_description optional). The page body is wrapped in
@@ -17,10 +17,19 @@ whose live job succeeded, read from GitHub's runs and jobs APIs, or --scan-date.
 closed: if a page needs the date and the APIs cannot be read, and no --scan-date is given, no page
 is built. A run whose live job was skipped or failed never counts. The pages carry no other
 build-stamped "checked" or "updated" date.
+Run 2 (2026-11-20, "The Map"): head.html carries {{REFERRER_META}}, {{ROBOTS_META}}, {{JSONLD}} and
+{{SCRIPT}}, filled from four optional page-header fields: script (only /assets/score.js, which becomes
+/assets/score.js?v=<first 12 hex of its sha256>; else /assets/theme.js), referrer (only no-referrer),
+robots (only noindex) and jsonld (only yes: the content of partials/jsonld.html). The two contact result
+pages are built outside the sitemap, as the 404 is. Header values are written with every non-ASCII
+character as an entity, and a built page that still holds a non-ASCII character stops the build.
+Open words: --staging builds pages that carry a data-proposal mark (data-proposal="proof", "b-slot" or
+"r18") and prints OPEN WORDS: <n>; without it, data-proposal, PROOF NEEDED or B-SLOT stops the build.
 Python 3.9+ standard library only.
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -33,16 +42,21 @@ API = "https://api.github.com/repos/The-Clauditor/theclauditor-ai/actions"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 SITEMAP = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-           "/security-policy/", "/contact/", "/ai-use/"]
+           "/security-policy/", "/contact/", "/ai-use/", "/score/"]
+NOT_IN_SITEMAP = ["/404.html", "/contact/sent/", "/contact/not-sent/"]   # built, never listed
 PARTIAL_TOKENS = {
     "head.html": {"{{TITLE}}": 1, "{{DESCRIPTION}}": 1, "{{PATH}}": 2, "{{OG_TITLE}}": 1,
-                  "{{OG_DESCRIPTION}}": 1, "{{BODY_CLASS}}": 1},
+                  "{{OG_DESCRIPTION}}": 1, "{{BODY_CLASS}}": 1, "{{REFERRER_META}}": 1,
+                  "{{ROBOTS_META}}": 1, "{{JSONLD}}": 1, "{{SCRIPT}}": 1},
     "nav.html": {"{{NAV_LINKS}}": 2},
     "footer.html": {},
     "tail.html": {},
 }
 MARKER_RE = re.compile(r"\[(CONFIRM|B-SLOT|B-RULES|B-SUPPLIES)-[0-9]")
 HEADER_RE = re.compile(r"\A<!--PAGE\n(.*?)\n-->\n", re.S)
+OPTIONAL = {"script": ("/assets/score.js",), "referrer": ("no-referrer",), "robots": ("noindex",),
+            "jsonld": ("yes",)}
+OPEN_RE = re.compile(r'data-proposal="(proof|b-slot|r18)"')
 SP_RE = re.compile(r"<!--SP:WITH-->(.*?)<!--/SP:WITH--><!--SP:WITHOUT-->(.*?)<!--/SP:WITHOUT-->", re.S)
 LITTER = (".DS_Store", "__MACOSX")
 
@@ -52,8 +66,12 @@ def die(msg):
     sys.exit(1)
 
 
+def ent(s):
+    return "".join(c if ord(c) < 128 else "&#%d;" % ord(c) for c in s)
+
+
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return ent(s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
 def litter(name):
@@ -93,6 +111,9 @@ def parse_page(path):
     for key in ("title", "description", "path", "body_class"):
         if key not in meta:
             die("%s: header lacks %s" % (path, key))
+    for key, allowed in OPTIONAL.items():
+        if key in meta and meta[key] not in allowed:
+            die("%s: header %s: %r is not allowed (only %s)" % (path, key, meta[key], ", ".join(allowed)))
     meta.setdefault("og_title", meta["title"])
     meta.setdefault("og_description", meta["description"])
     return meta, text[m.end():]
@@ -146,6 +167,8 @@ def main():
     ap.add_argument("--securityplus-url", dest="sp_url", default="")
     ap.add_argument("--copy", dest="copy", default="")
     ap.add_argument("--scan-date", dest="scan_date", default="")
+    ap.add_argument("--staging", action="store_true",
+                    help="build open words (data-proposal marks) for a staging preview; never for release")
     args = ap.parse_args()
 
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.build_date):
@@ -167,6 +190,8 @@ def main():
     partials = {}
     for name, tokens in PARTIAL_TOKENS.items():
         text = read(os.path.join(src, "partials", name))
+        if any(ord(c) > 127 for c in text):
+            die("partials/%s: a non-ASCII character (write it as an entity)" % name)
         for tok, want in tokens.items():
             if text.count(tok) != want:
                 die("partials/%s: %s found %d times, want %d" % (name, tok, text.count(tok), want))
@@ -193,7 +218,7 @@ def main():
             os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
             shutil.copyfile(os.path.join(root, f), os.path.join(dest, rel))
 
-    built = []
+    built, open_words = [], 0
     pages_dir = os.path.join(src, "pages")
     for name in sorted(os.listdir(pages_dir)):
         if not name.endswith(".html") or litter(name):
@@ -204,8 +229,14 @@ def main():
             die("%s: path %s is used twice" % (name, path))
         if MARKER_RE.search(body):
             die("%s: open marker in the page source" % name)
-        if "data-proposal" in body:
-            die("%s: a data-proposal mark (words not yet B's) is in the page source" % name)
+        marks = len(OPEN_RE.findall(body))
+        if body.count("data-proposal") != marks:
+            die("%s: a data-proposal mark that is not proof, b-slot or r18" % name)
+        if not args.staging:
+            for bad in ("data-proposal", "PROOF NEEDED", "B-SLOT"):
+                if bad in body:
+                    die("%s: open words (%s) in a release build; build with --staging for a preview" % (name, bad))
+        open_words += marks
         body = resolve_sp(body, url, name).replace("{{BUILD_DATE}}", args.build_date)
         if scan_day:
             body = body.replace("{{SCAN_DATE}}", scan_day)
@@ -215,15 +246,34 @@ def main():
                          ("{{BODY_CLASS}}", "body_class")):
             head = head.replace(tok, esc(meta[key]))
         head = head.replace("{{PATH}}", esc("/" if path == "/404.html" else path))
+        if meta.get("script") == "/assets/score.js":
+            sjs = os.path.join(src, "static", "assets", "score.js")
+            if not os.path.isfile(sjs):
+                die("%s: header script: /assets/score.js, but src/static/assets/score.js is missing" % name)
+            with open(sjs, "rb") as fh:
+                script = "/assets/score.js?v=" + hashlib.sha256(fh.read()).hexdigest()[:12]
+        else:
+            script = "/assets/theme.js"
+        head = head.replace("{{SCRIPT}}", script)
+        head = head.replace("{{REFERRER_META}}", '<meta name="referrer" content="no-referrer">\n'
+                            if meta.get("referrer") == "no-referrer" else "")
+        head = head.replace("{{ROBOTS_META}}", '<meta name="robots" content="noindex">\n'
+                            if meta.get("robots") == "noindex" else "")
+        head = head.replace("{{JSONLD}}", read(os.path.join(src, "partials", "jsonld.html"))
+                            if meta.get("jsonld") == "yes" else "")
         nav = partials["nav.html"].replace("{{NAV_LINKS}}", nav_links(path))
         html = head + nav + body + partials["footer.html"] + partials["tail.html"]
-        if "data-proposal" in html:
+        if "data-proposal" in html and not args.staging:
             die("%s: a data-proposal mark survived into the built page" % name)
+        if any(ord(c) > 127 for c in html):
+            die("%s: a non-ASCII character in the built page (write it as an entity)" % name)
         for bad in ("{{", "}}", "<!--SP:", "<!--/SP:", "<!--PAGE"):
             if bad in html:
                 die("%s: %s left in the built page" % (name, bad))
         if html.count('<main id="main">') != 1:
             die("%s: want exactly one <main id=\"main\">" % name)
+        if path in built:
+            die("%s: path %s is used twice" % (name, path))
         if path == "/404.html":
             out = os.path.join(dest, "404.html")
         elif path.startswith("/") and path.endswith("/"):
@@ -242,11 +292,15 @@ def main():
             sys.stderr.write("build: note - no page for %s yet; left out of sitemap.xml\n" % p)
     lines.append("</urlset>")
     write(os.path.join(dest, "sitemap.xml"), "\n".join(lines) + "\n")
-    extra = [p for p in built if p not in SITEMAP and p != "/404.html"]
+    extra = [p for p in built if p not in SITEMAP and p not in NOT_IN_SITEMAP]
     if extra:
         die("pages outside the sitemap list: " + ", ".join(extra))
-    print("build: OK - %d pages, Security+ link %s, build date %s, scan date %s (%s) -> %s"
-          % (len(built), "set" if url else "not set", args.build_date, scan_day or "-", scan_from, dest))
+    print("build: OK - %d pages%s, Security+ link %s, build date %s, scan date %s (%s) -> %s"
+          % (len(built), " (STAGING)" if args.staging else "", "set" if url else "not set", args.build_date,
+             scan_day or "-", scan_from, dest))
+    print("build: pages built: " + " ".join(sorted(built)))
+    if args.staging:
+        print("OPEN WORDS: %d" % open_words)
 
 
 if __name__ == "__main__":

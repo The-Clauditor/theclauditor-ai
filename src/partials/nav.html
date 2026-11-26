@@ -1,17 +1,22 @@
 <a class="skip" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Main">
-  <div class="wrap nav-row">
-    <a class="wordmark" href="/">The Clauditor</a>
-    <ul class="nav-links">
-{{NAV_LINKS}}
-    </ul>
-    <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark</button>
-    <details class="menu">
-      <summary>Menu</summary>
-      <ul class="menu-links">
+<header class="site-head">
+  <div class="wrap top">
+    <a class="wm" href="/">The Clauditor</a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links">
 {{NAV_LINKS}}
       </ul>
-    </details>
-    <a class="nav-pill" href="/contact/">Get in touch</a>
+    </nav>
+    <a class="helpnow" href="/services/#already-happened">Something wrong right now?</a>
+    <a class="btn sec sm head-cta" href="/contact/" data-one-action>Start a conversation</a>
+    <button class="menu" type="button" popovertarget="menu-sheet" data-open="Menu" data-close="Close">Menu</button>
   </div>
-</nav>
+  <a class="helprow" href="/services/#already-happened">Something wrong right now?</a>
+  <nav class="menu-sheet" id="menu-sheet" popover aria-label="Menu">
+    <ul class="menu-links">
+{{NAV_LINKS}}
+    </ul>
+    <a class="menu-help" href="/services/#already-happened">Something wrong right now?</a>
+    <div class="menu-cta"><a class="btn pri" href="/contact/">Start a conversation</a></div>
+  </nav>
+</header>

@@ -5,101 +5,121 @@ path: /services/
 body_class: page-services
 -->
 <main id="main">
-
-<section class="hero">
-  <div class="wrap flow">
-    <p class="kicker">Services</p>
-    <h1>Assess. Harden. Steward.</h1>
-    <p class="lede">Three kinds of work, one standard. Every engagement starts with a written scope and ends with something you can read and act on.</p>
-  </div>
-</section>
-
-<section id="assess" aria-labelledby="assess-title">
-  <div class="wrap flow">
-    <p class="kicker"><span class="no">01</span> · Assess</p>
-    <h2 id="assess-title">A clear picture of where you stand.</h2>
-    <p>A point-in-time assessment of the parts of your digital life that face outward, chosen to fit you:</p>
-    <ul>
-      <li><strong>External footprint</strong> — your domains, DNS, mail authentication, certificates and anything exposed to the internet, read from public records.</li>
-      <li><strong>Website</strong> — the server and stack, encryption, browser-protection headers, exposed files, content-system posture and the forms that collect personal data, checked against the OWASP Top 10.</li>
-      <li><strong>Vendors</strong> — the services you depend on and what they can reach, reviewed from documents and your own records. We never probe a vendor’s systems.</li>
-      <li><strong>Devices and accounts</strong> — Mac baselines against the CIS Apple macOS Benchmark; phones and the accounts behind them: sign-in, recovery paths and the second factor.</li>
-      <li><strong>Connectivity</strong> — the home or office network and the way its pieces reach each other.</li>
+<div class="wrap svc-top">
+  <p class="k">Services</p>
+  <h1>Examine. Harden. Steward.</h1>
+  <p class="lede">Three kinds of work, one standard. Every engagement starts with a written scope and ends with something you can read and act on.</p>
+</div>
+<div class="wrap sec-gap">
+<div class="article">
+  <nav aria-label="On this page">
+    <ul class="toc">
+      <li><a href="#assess">Examine</a></li>
+      <li><a href="#harden">Harden</a></li>
+      <li><a href="#steward">Steward</a></li>
+      <li><a href="#already-happened">When something has already happened</a></li>
+      <li><a href="#who">Who this is for</a></li>
+      <li><a href="#dont">What we don&rsquo;t do</a></li>
+      <li><a href="#priced">How it&rsquo;s priced</a></li>
+      <li><a href="#stakes">The stakes</a></li>
     </ul>
-    <p>Every finding is rated by likelihood and impact, tagged with the effort to fix it, and paired with what we’d do about it. We record what you’re doing right, too.</p>
-    <p>You receive a one-page Security Snapshot and a full report. <a class="go" href="/sample-report/">See a sample →</a></p>
+  </nav>
+  <div class="prose">
+    <section id="assess" aria-labelledby="assess-h">
+      <p class="k">Examine</p>
+      <h2 id="assess-h">A clear picture of where you stand.</h2>
+      <p>A point-in-time assessment of the parts of your digital life that face outward, chosen to fit you:</p>
+      <ul class="list">
+        <li><strong>What the internet can see of you</strong> &mdash; your web addresses, whether mail from you can be faked, and anything left open to strangers (domains, DNS, mail authentication, certificates).</li>
+        <li><strong>Website</strong> &mdash; the server and stack, encryption, browser-protection headers, exposed files, content-system posture and the forms that collect personal data, checked against the ten most common ways websites are broken into (the OWASP Top 10).</li>
+        <li><strong>Vendors</strong> &mdash; the services you depend on and what they can reach, reviewed from documents and your own records. We never probe a vendor&rsquo;s systems.</li>
+        <li><strong>Devices and accounts</strong> &mdash; Your Macs checked against a published, line-by-line safety standard (the CIS macOS Benchmark); phones and the accounts behind them: sign-in, recovery paths and the second factor.</li>
+        <li><strong>Connectivity</strong> &mdash; the home or office network and the way its pieces reach each other.</li>
+      </ul>
+      <p>Every finding is rated by likelihood and impact, tagged with the effort to fix it, and paired with what we&rsquo;d do about it. We record what you&rsquo;re doing right, too.</p>
+      <p>You receive a one-page Security Snapshot and a full report. <a class="lnk" href="/sample-report/">See a sample &rarr;</a></p>
+    </section>
+    <section id="harden" aria-labelledby="harden-h">
+      <p class="k">Harden</p>
+      <h2 id="harden-h">Fixes, made by hand, with you in the room.</h2>
+      <p>The findings become a worklist, and we work it with you present &mdash; you hold the credentials, you approve each change. Typically:</p>
+      <ul class="list">
+        <li><strong>Phishing-resistant sign-in</strong> &mdash; hardware security keys or passkeys on the accounts that matter, with recovery paths that don&rsquo;t quietly undo them.</li>
+        <li><strong>Devices kept current and encrypted</strong>, with the settings that matter checked rather than assumed.</li>
+        <li><strong>Email that pretends to come from your address gets turned away</strong> by mail systems that check (SPF, DKIM and DMARC), turned on in careful stages, with the reports read before each step.</li>
+        <li><strong>Backups a thief can&rsquo;t reach</strong> &mdash; an off-site copy, encrypted before it leaves, and a copy that can&rsquo;t be quietly rewritten.</li>
+        <li><strong>Access cleaned up</strong> &mdash; stale app grants, departed helpers and forgotten shared logins, revoked and recorded.</li>
+      </ul>
+      <p>Then we re-test. A fix isn&rsquo;t done until the finding is closed.</p>
+    </section>
+    <section id="steward" aria-labelledby="steward-h">
+      <p class="k">Steward</p>
+      <h2 id="steward-h">What happens to all of it when you can&rsquo;t manage it yourself.</h2>
+      <p>An orderly, secure plan for your digital succession: an inventory of the accounts, devices, keys and records that matter; who may reach what, and when; recovery paths that have actually been tested; and a sealed record kept where the right people can find it. Reviewed on a schedule, because accounts change.</p>
+      <p>For estate-planning firms, we build digital-succession programs that run inside your own engagement, under your privilege.</p>
+      <a class="btn sec" href="/score/">Check your readiness</a>
+    </section>
+    <section id="already-happened" aria-labelledby="already-h">
+      <p class="k">When something has already happened</p>
+      <h2 id="already-h">A calm first hour.</h2>
+      <p>If you think something is wrong right now &mdash; a message you shouldn&rsquo;t have clicked, an account you can&rsquo;t get back into, a device behaving strangely &mdash; say so in your first message. We&rsquo;ll help you contain it, preserve what matters, decide who needs to be told, and get back to normal; and we&rsquo;ll say plainly when it&rsquo;s time to bring in counsel, your insurer or law enforcement.</p>
+      <p>A second opinion, too: when a scanner, a vendor or an insurer has flagged something, we&rsquo;ll tell you whether it&rsquo;s real and what it actually means &mdash; inside a signed scope if it takes more than a look at public records.</p>
+      <p>And a plain answer about a suspicious email, link or message: what it is, and what to do.</p>
+      <a class="btn pri" href="/contact/">Tell me what happened</a>
+      <p class="small muted note-under">Tick &ldquo;this is urgent&rdquo; on the form and you&rsquo;ll hear back the same business day.</p>
+    </section>
+    <section id="who" aria-labelledby="who-h">
+      <p class="k">Who this is for</p>
+      <h2 id="who-h">Households, small businesses, small practices.</h2>
+      <ul class="list">
+        <li><strong>Households and individuals</strong> &mdash; people who hold their family&rsquo;s records, money and memories online and would rather keep them. Plain English, no condescension, no fear.</li>
+        <li><strong>Small businesses</strong> &mdash; owners with a website, a mail domain, a few devices and no IT department.</li>
+        <li id="firms"><strong>Small legal and client-trust practices</strong> &mdash; firms that carry privileged files and client trust accounts, where the standard isn&rsquo;t &ldquo;good enough&rdquo; but &ldquo;defensible&rdquo;. The same work, scoped around the obligations you carry.</li>
+      </ul>
+    </section>
+    <section id="dont" aria-labelledby="dont-h">
+      <p class="k">What we don&rsquo;t do</p>
+      <h2 id="dont-h">No testing without your written say-so.</h2>
+      <ul class="list">
+        <li>No penetration testing, no red-team exercises, no exploitation, no credential cracking against live systems.</li>
+        <li>Nothing without written authorization from the owner of the system.</li>
+        <li>No round-the-clock monitoring service. This is a small practice, and we&rsquo;ll say so when a need is bigger than we are.</li>
+        <li>No legal advice. The principal was a trial lawyer; he no longer practices law.</li>
+        <li>No products pushed. We have no affiliate, dealer or referral relationships. If that changes, it will say so on this page.</li>
+      </ul>
+    </section>
+    <section id="priced" aria-labelledby="priced-h">
+      <p class="k">How it&rsquo;s priced</p>
+      <h2 id="priced-h">Scope first, price in writing.</h2>
+      <p>Every engagement is quoted in writing before it starts, against a scope that names what we&rsquo;ll look at and what we won&rsquo;t.</p>
+      <div class="priceline" id="snapshot">
+        <span class="amt">$2,500</span>
+        <span><strong>Security Snapshot</strong> &middot; within 72 hours</span>
+      </div>
+      <p>Three things have fixed prices. The first is the Security Snapshot. It is a look at what you have going, from the outside, read from public records under a one-page signed scope: your domains, your mail authentication, your website&rsquo;s encryption and headers, and anything of yours that public records show exposed to the internet. It shows what the other side sees first, and where your low-hanging fruit is. You get the one-page Snapshot and a short call to walk through it, within 72 hours, for $2,500.</p>
+      <p>The other two are working sessions, in person in the San Francisco Bay Area. With a team: half a day at your office, where we set up the basics together &mdash; a password manager, sign-in codes, account recovery, and what to do in the first hour when something goes wrong &mdash; and you keep a written summary. $4,500 for up to twelve people. With a family: about three hours around your own table, where we list the accounts and devices that matter, set up a password manager and each account&rsquo;s recovery and legacy settings, and write down who can reach what. $2,500 for one household. The written plan is a working record, not a legal document; your estate-planning attorney decides what your documents say.</p>
+      <p>Everything larger is quoted in writing against a scope.</p>
+      <a class="btn pri" href="/contact/">Start a conversation</a>
+    </section>
+    <section id="stakes" aria-labelledby="stakes-h">
+      <p class="k">The stakes</p>
+      <h2 id="stakes-h">What the FBI counted in 2025.</h2>
+      <div class="stakes">
+        <p><span class="fig">$20.9B</span> reported cyber-crime losses in 2025 &mdash; up 26% in one year</p>
+        <p><span class="fig">$7.7B</span> taken from Americans over 60 &mdash; up 59% in one year</p>
+        <p><span class="fig">~3,000</span> complaints to the FBI every day &mdash; over a million in 2025</p>
+      </div>
+      <p class="small muted">Source: FBI Internet Crime Complaint Center (IC3), 2025 Annual Report</p>
+    </section>
+    <section class="next" aria-labelledby="next-h">
+      <h2 id="next-h">Not sure where you stand?</h2>
+      <p>Try the Succession Readiness Score first, or write and ask.</p>
+      <div class="btns">
+        <a class="btn pri" href="/contact/">Start a conversation</a>
+        <a class="btn sec" href="/score/">Check your readiness</a>
+      </div>
+    </section>
   </div>
-</section>
-
-<section id="harden" aria-labelledby="harden-title">
-  <div class="wrap flow">
-    <p class="kicker"><span class="no">02</span> · Harden</p>
-    <h2 id="harden-title">Fixes, made by hand, with you in the room.</h2>
-    <p>The findings become a worklist, and we work it with you present — you hold the credentials, you approve each change. Typically:</p>
-    <ul>
-      <li><strong>Phishing-resistant sign-in</strong> — hardware security keys or passkeys on the accounts that matter, with recovery paths that don’t quietly undo them.</li>
-      <li><strong>Devices kept current and encrypted</strong>, with the settings that matter checked rather than assumed.</li>
-      <li><strong>Mail that proves where it came from</strong> — SPF, DKIM and DMARC published and enforced in stages, with the reports read before each step.</li>
-      <li><strong>Backups a thief can’t reach</strong> — an off-site copy, encrypted before it leaves, and a copy that can’t be quietly rewritten.</li>
-      <li><strong>Access cleaned up</strong> — stale app grants, departed helpers and forgotten shared logins, revoked and recorded.</li>
-    </ul>
-    <p>Then we re-test. A fix isn’t done until the finding is closed.</p>
-  </div>
-</section>
-
-<section id="steward" aria-labelledby="steward-title">
-  <div class="wrap flow">
-    <p class="kicker"><span class="no">03</span> · Steward</p>
-    <h2 id="steward-title">What happens to all of it when you can’t manage it yourself.</h2>
-    <p>An orderly, secure plan for your digital succession: an inventory of the accounts, devices, keys and records that matter; who may reach what, and when; recovery paths that have actually been tested; and a sealed record kept where the right people can find it. Reviewed on a schedule, because accounts change.</p>
-    <p>For estate-planning firms, we build digital-succession programs that run inside your own engagement, under your privilege.</p>
-  </div>
-</section>
-
-<section id="response" aria-labelledby="response-title">
-  <div class="wrap flow">
-    <p class="kicker"><span class="no">04</span> · When something has already happened</p>
-    <h2 id="response-title">A calm first hour.</h2>
-    <p>If you think something is wrong right now — a message you shouldn’t have clicked, an account you can’t get back into, a device behaving strangely — say so in your first message. We’ll help you contain it, preserve what matters, decide who needs to be told, and get back to normal; and we’ll say plainly when it’s time to bring in counsel, your insurer or law enforcement.</p>
-    <p>A second opinion, too: when a scanner, a vendor or an insurer has flagged something, we’ll tell you whether it’s real and what it actually means — inside a signed scope if it takes more than a look at public records.</p>
-    <p>And a plain answer about a suspicious email, link or message: what it is, and what to do.</p>
-  </div>
-</section>
-
-<section aria-labelledby="who">
-  <div class="wrap flow">
-    <h2 class="kicker" id="who"><span class="no">05</span> · Who this is for</h2>
-    <ul>
-      <li><strong>Households and individuals</strong> — people who hold their family’s records, money and memories online and would rather keep them. Plain English, no condescension, no fear.</li>
-      <li><strong>Small businesses</strong> — owners with a website, a mail domain, a few devices and no IT department.</li>
-      <li id="firms"><strong>Small legal and client-trust practices</strong> — firms that carry privileged files and client trust accounts, where the standard isn’t “good enough” but “defensible”. The same work, scoped around the obligations you carry.</li>
-    </ul>
-  </div>
-</section>
-
-<section aria-labelledby="dont">
-  <div class="wrap flow">
-    <h2 class="kicker" id="dont"><span class="no">06</span> · What we don’t do</h2>
-    <ul>
-      <li>No penetration testing, no red-team exercises, no exploitation, no credential cracking against live systems.</li>
-      <li>Nothing without written authorization from the owner of the system.</li>
-      <li>No round-the-clock monitoring service. This is a small practice, and we’ll say so when a need is bigger than we are.</li>
-      <li>No legal advice. The principal was a trial lawyer; he no longer practices law.</li>
-      <li>No products pushed. We have no affiliate, dealer or referral relationships. If that changes, it will say so on this page.</li>
-    </ul>
-  </div>
-</section>
-
-<section aria-labelledby="priced">
-  <div class="wrap flow">
-    <h2 class="kicker" id="priced"><span class="no">07</span> · How it’s priced</h2>
-    <p>Scope first, price in writing. Every engagement is quoted in writing before it starts, against a scope that names what we’ll look at and what we won’t.</p>
-    <div class="panel flow snapshot" id="snapshot">
-      <p class="price">$2,500</p>
-      <p>One piece of work has a fixed price: the Security Snapshot. It is a look at what you have going, from the outside, read from public records under a one-page signed scope: your domains, your mail authentication, your website’s encryption and headers, and anything of yours that public records show exposed to the internet. It shows what the other side sees first, and where your low-hanging fruit is. You get the one-page Snapshot and a short call to walk through it, within 10 business days, for $2,500. Everything larger is quoted in writing against a scope.</p>
-    </div>
-    <p><a class="go" href="/contact/">Start a conversation →</a></p>
-  </div>
-</section>
-
+</div>
+</div>
 </main>

@@ -1,0 +1,952 @@
+<!--PAGE
+title: Succession Readiness Score — The Clauditor
+description: A free score, added up in your own browser, of whether the people you trust could get in, find what exists and keep things running if you were gone tomorrow.
+path: /score/
+body_class: page-score
+script: /assets/score.js
+referrer: no-referrer
+-->
+<main id="main">
+<p class="print-only print-date" data-print-date></p>
+<div class="wrap score-intro">
+  <p class="k score-top">The Clauditor</p>
+  <h1 class="hero score-h1">Succession Readiness Score</h1>
+  <p class="lede score-lede">The Succession Readiness Score asks about access, your list, your accounts, your instructions and what keeps running. About two minutes. Nothing you answer leaves your browser.</p>
+</div>
+<form class="score-form" autocomplete="off" data-score-form>
+  <div class="wrap">
+    <fieldset class="track">
+      <legend>Who is this for?</legend>
+      <div class="chs track-chs">
+        <label class="ch"><input type="radio" name="track" value="household" checked> <span>A household</span></label>
+        <label class="ch"><input type="radio" name="track" value="business"> <span>A small business</span></label>
+      </div>
+    </fieldset>
+    <p class="small muted jsonly ci1">Nine questions: three on getting in, three on your list, three on your instructions. You can go deeper after your result.</p>
+  </div>
+  <div data-slot="progress"></div>
+  <div class="wrap">
+    <p class="gd3" data-gd3 hidden>The rest of the questions are below. Your core result stays until you press Score me again.</p>
+<!--GEN:bank START-->
+<div class="bank" data-track="household">
+  <p class="k bank-h nojs">A household</p>
+  <section class="qsec" data-sec="access" aria-labelledby="hq-access">
+    <p class="k">Access</p>
+    <h2 id="hq-access">If you were in the hospital tomorrow, could someone you trust get in?</h2>
+    <fieldset class="q core" data-q="H-A1">
+      <legend>If you could not answer for yourself tomorrow, could someone you trust get into your primary email through a path you set up for them?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-A1" value="a"> <span>Yes, and they know how</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-A1" value="b"> <span>A path exists, but they would have to hunt for it</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-A1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-A1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Email is the master key: whoever can open it can reset almost everything else.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-A1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Set up a way for one trusted person to get into your email if you cannot, and walk them through it once.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-A2">
+      <legend>Could that person unlock your phone and your computer?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-A2" value="a"> <span>Both, the codes are stored where they can find them</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-A2" value="b"> <span>One of the two</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-A2" value="c"> <span>Neither</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-A2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The phone holds the photos, the second-step codes and the way into the backups; the computer holds the files.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-A2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the unlock codes for your phone and your computer on paper, and keep the paper where your trusted person can find it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-A3">
+      <legend>If you use a password manager, does a trusted person have emergency access or a recovery path to it?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-A3" value="a"> <span>Set up and tested</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-A3" value="b"> <span>Set up, never tested</span> <span class="pts">[3]</span></label>
+      <label class="ch"><input type="radio" name="H-A3" value="c"> <span>Password manager, no emergency access</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="H-A3" value="d"> <span>No password manager</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-A3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A manager nobody else can open is a locked room with every key inside.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-A3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Turn on emergency access in your password manager for one trusted person, then have them try it.</span></p>
+        <p class="mv" data-move="H-A3:b"><span class="mv-k">If you chose</span> &ldquo;<span>Set up, never tested</span>&rdquo;: <span class="mv-t">Have your trusted person try the emergency access once, so the first time is not the hard time.</span></p>
+        <p class="mv" data-move="H-A3:c"><span class="mv-k">If you chose</span> &ldquo;<span>Password manager, no emergency access</span>&rdquo;: <span class="mv-t">Turn on emergency access in your password manager for one trusted person, then have them try it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-A4">
+      <legend>If your phone were lost or locked, could your person still get past two-factor sign-in on your main accounts?</legend>
+      <label class="ch"><input type="radio" name="H-A4" value="a"> <span>Yes, recovery codes are stored where they can find them</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-A4" value="b"> <span>Maybe, codes exist somewhere</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-A4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-A4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Second steps protect you from strangers; without the backup codes they also lock out your family.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-A4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Print the recovery codes for your main accounts and keep them off your phone, where your trusted person can find them.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-A5">
+      <legend>Have you set up the legacy-contact or inactive-account feature on the accounts behind your phone and your email?</legend>
+      <label class="ch"><input type="radio" name="H-A5" value="a"> <span>On all of them</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-A5" value="b"> <span>On some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-A5" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-A5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The big providers offer a lawful hand-off; set in advance it takes minutes, after the fact it can take months.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-A5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Set the legacy-contact or inactive-account feature on the accounts behind your phone and your email, starting with email.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec" data-sec="inventory" aria-labelledby="hq-inventory">
+    <p class="k">Inventory</p>
+    <h2 id="hq-inventory">Does a list exist, and where is it?</h2>
+    <fieldset class="q core" data-q="H-I1">
+      <legend>Is there a written list of your accounts and where each one lives &mdash; what exists, not the passwords?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-I1" value="a"> <span>Yes, complete and under a year old</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-I1" value="b"> <span>Yes, but old or partial</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-I1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-I1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A family&rsquo;s first problem is rarely access. It is not knowing what exists.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-I1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the list of what exists and where, with no passwords in it, and tell one person where it is.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-I2">
+      <legend>Does it cover money: banks, brokerage, retirement, payment apps, cards, any cryptocurrency, and what is paid automatically?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-I2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-I2" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-I2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-I2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Auto-payments keep running, or stop, in silence; a wallet nobody can find is gone for good.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-I2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add every money account to the list, including any cryptocurrency and what is paid automatically, and note where each one lives.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-I3">
+      <legend>Does it cover photos, documents and memories, and where the only copy of each lives?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-I3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-I3" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-I3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-I3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The things families grieve losing are rarely the things with a password.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-I3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add the photos, documents and memories to the list, and mark which ones have only one copy.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-I4">
+      <legend>Does it cover devices and home-network gear, and what locks each one?</legend>
+      <label class="ch"><input type="radio" name="H-I4" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-I4" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-I4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-I4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A router, a backup drive and a smart lock each need a code someone else will have to find.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-I4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add every device and piece of network gear to the list, with where its code or key is kept.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-I5">
+      <legend>Does the person who would need the list know where it is?</legend>
+      <label class="ch"><input type="radio" name="H-I5" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-I5" value="b"> <span>They&rsquo;d find it eventually</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="H-I5" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-I5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A list nobody can find is a list that does not exist.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-I5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Tell the person who would need the list exactly where it is, and show them once.</span></p>
+        <p class="mv" data-move="H-I5:b"><span class="mv-k">If you chose</span> &ldquo;<span>They&rsquo;d find it eventually</span>&rdquo;: <span class="mv-t">Show the person who would need the list exactly where it is, so finding it takes seconds, not a search.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="hardening" aria-labelledby="hq-hardening">
+    <p class="k">Hardening</p>
+    <h2 id="hq-hardening">Are the accounts that guard everything else protected?</h2>
+    <fieldset class="q deep" data-q="H-H1">
+      <legend>Is your primary email&rsquo;s password used nowhere else?</legend>
+      <label class="ch"><input type="radio" name="H-H1" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H1" value="b"> <span>It&rsquo;s reused somewhere</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">One breached site unlocks every account that shares the password.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Change your email password to one used nowhere else, and let a password manager remember it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H2">
+      <legend>What second step does your primary email ask for at sign-in?</legend>
+      <label class="ch"><input type="radio" name="H-H2" value="a"> <span>A passkey or a hardware security key</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H2" value="b"> <span>A code from an authenticator app</span> <span class="pts">[3]</span></label>
+      <label class="ch"><input type="radio" name="H-H2" value="c"> <span>A text message or phone call</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="H-H2" value="d"> <span>None</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A text code can be intercepted by taking over your phone number; a key or passkey cannot be typed into a fake site.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Turn on an authenticator app or a security key for your email, and turn text-message codes off once it works.</span></p>
+        <p class="mv" data-move="H-H2:b"><span class="mv-k">If you chose</span> &ldquo;<span>A code from an authenticator app</span>&rdquo;: <span class="mv-t">Add a passkey or a security key to your email, and keep the authenticator app as the backup.</span></p>
+        <p class="mv" data-move="H-H2:c"><span class="mv-k">If you chose</span> &ldquo;<span>A text message or phone call</span>&rdquo;: <span class="mv-t">Turn on an authenticator app or a security key for your email, and turn text-message codes off once it works.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H3">
+      <legend>Do you use a password manager for most of your accounts?</legend>
+      <label class="ch"><input type="radio" name="H-H3" value="a"> <span>Nearly all of them</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H3" value="b"> <span>Some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-H3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Unique passwords are only possible when something else remembers them.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Start a password manager with your email and your bank, and add the rest as you sign in to them.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H4">
+      <legend>Do your bank and brokerage accounts use a second step that is not a text message?</legend>
+      <label class="ch"><input type="radio" name="H-H4" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H4" value="b"> <span>They use text message</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="H-H4" value="c"> <span>No second step</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Money accounts are where number-takeover pays off.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Switch your bank and brokerage second step from text message to an authenticator app or a security key.</span></p>
+        <p class="mv" data-move="H-H4:b"><span class="mv-k">If you chose</span> &ldquo;<span>They use text message</span>&rdquo;: <span class="mv-t">Switch your bank and brokerage second step from text message to an authenticator app or a security key.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H5">
+      <legend>Does your phone-carrier account have its own PIN and a port-out (number-transfer) lock?</legend>
+      <label class="ch"><input type="radio" name="H-H5" value="a"> <span>Both</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H5" value="b"> <span>One</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-H5" value="c"> <span>Neither</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Moving your number to another phone is how a thief receives your codes.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Set an account PIN and a port-out lock with your phone carrier; both are free and take minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H6">
+      <legend>Have you placed a credit freeze at all three credit bureaus?</legend>
+      <label class="ch"><input type="radio" name="H-H6" value="a"> <span>Yes, at all three</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H6" value="b"> <span>No, or only at some</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H6" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A freeze blocks new credit in your name and lifts in minutes when you need it.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H6"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Place a credit freeze at all three credit bureaus and keep the unlock details with your other private papers.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-H7">
+      <legend>Are your photos and documents backed up somewhere other than the device they live on?</legend>
+      <label class="ch"><input type="radio" name="H-H7" value="a"> <span>Yes, and I have restored from it once</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-H7" value="b"> <span>Yes</span> <span class="pts">[3]</span></label>
+      <label class="ch"><input type="radio" name="H-H7" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-H7" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A backup nobody has tested is a hope, not a backup.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-H7"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Turn on an automatic backup of your photos and documents to somewhere other than the device they live on.</span></p>
+        <p class="mv" data-move="H-H7:b"><span class="mv-k">If you chose</span> &ldquo;<span>Yes</span>&rdquo;: <span class="mv-t">Restore one photo and one document from the backup, to prove it works.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec" data-sec="instructions" aria-labelledby="hq-instructions">
+    <p class="k">Instructions</p>
+    <h2 id="hq-instructions">Have you said who acts, and what you want done?</h2>
+    <p class="small muted">This is general education. It is not a security assessment, legal advice or estate-planning advice, and using it does not create a client relationship with The Clauditor LLC.</p>
+    <fieldset class="q core" data-q="H-N1">
+      <legend>Have you named someone to handle your digital life, in your will or trust?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-N1" value="a"> <span>Yes, in the estate documents</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-N1" value="b"> <span>Yes, informally</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-N1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-N1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Knowing a password is not the same as having the right to use it. Who may act on your accounts is set by your estate documents and by the providers&rsquo; own legacy tools; an estate-planning attorney is the person to ask.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-N1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Ask an estate-planning attorney to name, in your will or trust, the person who handles your digital life.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-N2">
+      <legend>Are your wishes written down for the accounts that matter &mdash; what to keep, close, transfer or download first?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-N2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-N2" value="b"> <span>For some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-N2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-N2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Without instructions, a family guesses, and guesses badly under grief.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-N2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write down, for the accounts that matter, what should be kept, closed, transferred or downloaded first.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="H-N3">
+      <legend>Does someone you trust know how to keep your phone number paid and in service &mdash; the carrier account, its PIN and how it is billed?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="H-N3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-N3" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-N3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-N3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Many accounts send their second step to your number; if the line lapses, the codes stop, and the number can be given to someone else.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-N3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write down how your phone number is paid and where the carrier account lives, and tell your trusted person.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="continuity" aria-labelledby="hq-continuity">
+    <p class="k">Continuity</p>
+    <h2 id="hq-continuity">Would the things that run your home keep running?</h2>
+    <fieldset class="q deep" data-q="H-C1">
+      <legend>Could someone else run your home internet and network gear if you could not?</legend>
+      <label class="ch"><input type="radio" name="H-C1" value="a"> <span>Yes, someone knows and it is written down</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-C1" value="b"> <span>Someone could work it out</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-C1" value="c"> <span>No one</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-C1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The network is the first thing a household loses and the last thing anyone thinks to document.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-C1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write down how your home internet and network gear are set up, with where each code lives, and tell one person.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-C2">
+      <legend>Domains, websites, cloud storage and shared subscriptions: does someone else know what renews, when, and how it is paid?</legend>
+      <label class="ch"><input type="radio" name="H-C2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-C2" value="b"> <span>Some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-C2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-C2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-C2" value="na"> <span>Doesn&rsquo;t apply (no domains, sites or shared subscriptions)</span> <span class="pts">[left out]</span></label>
+      <p class="why">A lapsed domain or a card that expires can take the family photos or the family website with it.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-C2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">List every domain, website, cloud account and shared subscription, with its renewal date and how it is paid, and tell one person.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="ai" aria-labelledby="hq-ai">
+    <p class="k">AI &amp; agents</p>
+    <h2 id="hq-ai">Would your person know what your AI remembers, and could they stop what it runs?</h2>
+    <p class="gate-note">If you use no AI assistants, choose &ldquo;Doesn&rsquo;t apply&rdquo; and this section is left out of your score.</p>
+    <fieldset class="q deep" data-q="H-X1" data-gate="">
+      <legend>Do you use an AI assistant that remembers you, or agents that act for you (scheduled tasks, an assistant connected to your email, calendar or accounts) &mdash; and are they on your list?</legend>
+      <label class="ch"><input type="radio" name="H-X1" value="a"> <span>Yes, listed, with what each is connected to</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-X1" value="b"> <span>I could name them but nothing is written</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-X1" value="c"> <span>No list</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-X1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-X1" value="na"> <span>Doesn&rsquo;t apply (I use no AI assistants)</span> <span class="pts">[left out]</span></label>
+      <p class="why">An AI account is a place where your memory, your projects and your habits now live. If no one knows it exists, no one can ask for it.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-X1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">List your AI. Write the accounts, what each remembers, what each is connected to, and where the login lives. One page. Put it with the inventory.</span></p>
+        <p class="mv" data-move="H-X1:b"><span class="mv-k">If you chose</span> &ldquo;<span>I could name them but nothing is written</span>&rdquo;: <span class="mv-t">Turn the names into a list. You can name them; write them down where the inventory lives, with the connections.</span></p>
+        <p class="mv" data-move="H-X1:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-X2">
+      <legend>Does any of it run on its own &mdash; a scheduled task, an agent that reads your mail, a connector that can send or post &mdash; and could someone else stop it from a written step?</legend>
+      <label class="ch"><input type="radio" name="H-X2" value="a"> <span>Nothing runs on its own, or someone could stop it from a written step</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-X2" value="b"> <span>Something runs and someone could probably work it out</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-X2" value="c"> <span>Something runs and no one else could stop it</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-X2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">An agent does not know you are in the hospital. It keeps sending, posting or paying until someone finds the switch.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-X2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the stop step. For everything that runs on its own, write where the switch is and who may flip it. Order it: first what sends, pays, signs, posts or deletes; then what only reads.</span></p>
+        <p class="mv" data-move="H-X2:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="H-X3">
+      <legend>Have you said what should happen to your AI &mdash; the memory, the chats, the agents &mdash; if you cannot act: pause, export, delete, and who decides?</legend>
+      <label class="ch"><input type="radio" name="H-X3" value="a"> <span>Yes, written down with your other wishes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="H-X3" value="b"> <span>Told someone, not written</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="H-X3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="H-X3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A personal AI account closes at death and nothing passes unless someone acts first, with authority. Your wishes are the authority.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="H-X3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Say what happens to it. Add one paragraph to your written wishes: pause, export, delete &mdash; and who decides. Ask your attorney whether your power of attorney reaches it.</span></p>
+        <p class="mv" data-move="H-X3:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+  </section>
+</div>
+<div class="bank" data-track="business">
+  <p class="k bank-h nojs">A small business</p>
+  <section class="qsec" data-sec="access" aria-labelledby="sq-access">
+    <p class="k">Access</p>
+    <h2 id="sq-access">If you were out for a month starting tomorrow, could someone get in?</h2>
+    <fieldset class="q core" data-q="S-A1">
+      <legend>Is there a second administrator on the business&rsquo;s email and admin console (Google Workspace, Microsoft 365 or the equivalent) who knows how to use it?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-A1" value="a"> <span>Yes, a second admin who has signed in</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-A1" value="b"> <span>A second admin exists on paper</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-A1" value="c"> <span>Only me</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-A1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A business with one admin has one point of failure, and it is you.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-A1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add a second administrator to the business&rsquo;s email and admin console, and have them sign in once.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-A2">
+      <legend>Could someone other than you sign in to the domain registrar and DNS and renew the domain?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-A2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-A2" value="b"> <span>They could with help</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-A2" value="c"> <span>Only me</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-A2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The domain is the business&rsquo;s name on the internet; let it lapse and email and the website stop together.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-A2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Give a second person their own sign-in at the domain registrar and DNS, and have them find the renewal date.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-A3">
+      <legend>Is there a second person authorized to pay staff and bills &mdash; online, not just a signature on file?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-A3" value="a"> <span>Yes, with online access</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-A3" value="b"> <span>A signer, but no online access</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-A3" value="c"> <span>Only me</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-A3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Payroll does not wait for probate.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-A3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Set up a second person with online access to pay staff and bills, not just a signature on file.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-A4">
+      <legend>Does the business use a password manager with a shared vault and emergency access for a successor?</legend>
+      <label class="ch"><input type="radio" name="S-A4" value="a"> <span>Yes, tested</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-A4" value="b"> <span>Yes, untested</span> <span class="pts">[3]</span></label>
+      <label class="ch"><input type="radio" name="S-A4" value="c"> <span>A manager, nothing shared</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="S-A4" value="d"> <span>No manager</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-A4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Shared systems need shared keys, kept in one place that outlives any one phone.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-A4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Put the business&rsquo;s shared passwords in a password manager&rsquo;s shared vault, with emergency access for a successor.</span></p>
+        <p class="mv" data-move="S-A4:b"><span class="mv-k">If you chose</span> &ldquo;<span>Yes, untested</span>&rdquo;: <span class="mv-t">Have the successor try the emergency access to the shared vault once.</span></p>
+        <p class="mv" data-move="S-A4:c"><span class="mv-k">If you chose</span> &ldquo;<span>A manager, nothing shared</span>&rdquo;: <span class="mv-t">Create a shared vault in the password manager for the business&rsquo;s keystone accounts, with emergency access for a successor.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-A5">
+      <legend>If your phone were gone, could the business still get past two-factor sign-in on its keystone accounts &mdash; are the recovery codes held by a second person?</legend>
+      <label class="ch"><input type="radio" name="S-A5" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-A5" value="b"> <span>Maybe, they exist somewhere</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-A5" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-A5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The second step that keeps strangers out also keeps the business out, unless the backup codes are shared.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-A5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Print the recovery codes for the business&rsquo;s keystone accounts and have a second person hold them.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec" data-sec="inventory" aria-labelledby="sq-inventory">
+    <p class="k">Inventory</p>
+    <h2 id="sq-inventory">Does a list of the business&rsquo;s systems exist, and who has it?</h2>
+    <fieldset class="q core" data-q="S-I1">
+      <legend>Is there a written list of the business&rsquo;s systems and accounts &mdash; what each is, where it lives, who owns it, how it is billed &mdash; with no passwords in it?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-I1" value="a"> <span>Yes, complete and under a year old</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-I1" value="b"> <span>Old or partial</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-I1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-I1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Nobody can run what they cannot name.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-I1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the list of the business&rsquo;s systems and accounts &mdash; what, where, who owns it, how it is billed &mdash; with no passwords in it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-I2">
+      <legend>Does it cover money: bank, payroll, the payment processor, tax accounts and every auto-payment?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-I2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-I2" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-I2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-I2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Money systems fail quietly: a card expires, a processor holds funds, a tax filing is missed.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-I2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add the bank, payroll, the payment processor, the tax accounts and every auto-payment to the list.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-I3">
+      <legend>Does it cover vendors, subscriptions and software licenses, and what each one bills?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-I3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-I3" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-I3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-I3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Licenses lapse on the renewal date whether or not anyone is watching.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-I3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add every vendor, subscription and software license to the list, with what each one bills and when.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-I4">
+      <legend>Does it cover devices, network gear and backups, and where each one&rsquo;s key or code is kept?</legend>
+      <label class="ch"><input type="radio" name="S-I4" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-I4" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-I4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-I4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The location of a key is safe to write down; the key is not.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-I4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Add every device, piece of network gear and backup to the list, with where its key or code is kept.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-I5">
+      <legend>Does a second person know where the list is?</legend>
+      <label class="ch"><input type="radio" name="S-I5" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-I5" value="b"> <span>They&rsquo;d find it eventually</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="S-I5" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-I5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A list only you can find protects nobody.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-I5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Show a second person exactly where the list is, and have them open it once.</span></p>
+        <p class="mv" data-move="S-I5:b"><span class="mv-k">If you chose</span> &ldquo;<span>They&rsquo;d find it eventually</span>&rdquo;: <span class="mv-t">Show a second person exactly where the list is, and have them open it once.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="hardening" aria-labelledby="sq-hardening">
+    <p class="k">Hardening</p>
+    <h2 id="sq-hardening">Are the accounts and machines that carry the business protected?</h2>
+    <fieldset class="q deep" data-q="S-H1">
+      <legend>Does every account that touches money or customer data require an authenticator app, a passkey or a security key at sign-in &mdash; not a text message?</legend>
+      <label class="ch"><input type="radio" name="S-H1" value="a"> <span>All of them</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H1" value="b"> <span>Most</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-H1" value="c"> <span>Some or none</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Text codes follow the phone number, and phone numbers can be stolen.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Move every account that touches money or customer data to an authenticator app, a passkey or a security key, and turn text-message codes off.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H2">
+      <legend>Is the recovery email on your admin accounts an address on the business&rsquo;s own domain, not a personal mailbox?</legend>
+      <label class="ch"><input type="radio" name="S-H2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H2" value="b"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A personal mailbox as the recovery address makes that mailbox the real administrator of the business.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Change the recovery address on the admin accounts to a mailbox on the business&rsquo;s own domain.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H3">
+      <legend>Does your email domain publish DMARC at quarantine or reject?</legend>
+      <label class="ch"><input type="radio" name="S-H3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H3" value="b"> <span>Published, but set to take no action</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="S-H3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H3" value="ns"> <span>Not sure, or I don&rsquo;t know what DMARC is</span> <span class="pts">[0]</span></label>
+      <p class="why">Without it, other mail servers are not told to refuse mail forged from your exact address.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Ask whoever runs your email to publish DMARC for your domain and move it to quarantine, then reject, once the reports look clean.</span></p>
+        <p class="mv" data-move="S-H3:b"><span class="mv-k">If you chose</span> &ldquo;<span>Published, but set to take no action</span>&rdquo;: <span class="mv-t">Move the domain&rsquo;s DMARC policy from none to quarantine, then to reject once the reports look clean.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H4">
+      <legend>Is there a written rule that any change to payment or wire instructions is confirmed by a phone call to a number already on file?</legend>
+      <label class="ch"><input type="radio" name="S-H4" value="a"> <span>Yes, and staff can recite it</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H4" value="b"> <span>Informal</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-H4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A common payment fraud is a polite email asking you to send money to a new account.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write a one-line rule: any change to payment or wire instructions is confirmed by a call to a number already on file, and read it to staff.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H5">
+      <legend>Is full-disk encryption on for every laptop (FileVault on a Mac, BitLocker on Windows)?</legend>
+      <label class="ch"><input type="radio" name="S-H5" value="a"> <span>All</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H5" value="b"> <span>Some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-H5" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H5" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A lost laptop with encryption is a lost laptop; without it, whoever finds it can read every file.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H5"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Turn on full-disk encryption on every laptop, and keep each recovery key where a second person can find it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H6">
+      <legend>Are the business&rsquo;s files backed up automatically, off-site, and has a restore been tried in the last year?</legend>
+      <label class="ch"><input type="radio" name="S-H6" value="a"> <span>Automatic, off-site, restore tried</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H6" value="b"> <span>Automatic, off-site, never restored</span> <span class="pts">[3]</span></label>
+      <label class="ch"><input type="radio" name="S-H6" value="c"> <span>Backed up by hand</span> <span class="pts">[1]</span></label>
+      <label class="ch"><input type="radio" name="S-H6" value="d"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H6" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A backup is proven by a restore, not by a green check mark.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H6"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Turn on an automatic, off-site backup of the business&rsquo;s files, then restore one file from it.</span></p>
+        <p class="mv" data-move="S-H6:b"><span class="mv-k">If you chose</span> &ldquo;<span>Automatic, off-site, never restored</span>&rdquo;: <span class="mv-t">Restore one file from the off-site backup, to prove it works.</span></p>
+        <p class="mv" data-move="S-H6:c"><span class="mv-k">If you chose</span> &ldquo;<span>Backed up by hand</span>&rdquo;: <span class="mv-t">Turn on an automatic, off-site backup so nobody has to remember to run it, then restore one file from it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-H7">
+      <legend>Is there a written rule for which AI tools, and which tiers, staff may use with customer data?</legend>
+      <label class="ch"><input type="radio" name="S-H7" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-H7" value="b"> <span>Informal</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-H7" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-H7" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Consumer and business tiers of the major chatbots keep and use what is pasted into them under different terms; customer data belongs only under terms you have read.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-H7"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write a one-line rule naming which AI tools, and which tiers, staff may use with customer data.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec" data-sec="instructions" aria-labelledby="sq-instructions">
+    <p class="k">Instructions</p>
+    <h2 id="sq-instructions">Have you said who acts, and is it on paper?</h2>
+    <p class="small muted">This is general education. It is not a security assessment, legal advice or estate-planning advice, and using it does not create a client relationship with The Clauditor LLC.</p>
+    <fieldset class="q core" data-q="S-N1">
+      <legend>Is there a written &ldquo;if I&rsquo;m gone&rdquo; plan naming who runs operations, money and systems?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-N1" value="a"> <span>Written and shared</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-N1" value="b"> <span>Discussed, not written</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-N1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-N1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The people who would step in need to know they were chosen, and what for.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-N1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the &ldquo;if I&rsquo;m gone&rdquo; plan &mdash; who runs operations, money and systems &mdash; and share it with the people named in it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-N2">
+      <legend>Is the business&rsquo;s legal succession set &mdash; an operating agreement, buy-sell, power of attorney or trust that covers the business?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-N2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-N2" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-N2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-N2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Who may lawfully act for the business is a question for an attorney; this score only asks whether it has been answered.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-N2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Ask an attorney whether the business&rsquo;s legal succession is set, and what document would set it.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-N3">
+      <legend>Are the business&rsquo;s phone number, social accounts and online listings held in the business&rsquo;s name, with a second person who can sign in?</legend>
+      <label class="ch"><input type="radio" name="S-N3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-N3" value="b"> <span>Some of them</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-N3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-N3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A number or a listing held in one person&rsquo;s name goes quiet, or goes to a stranger, when that person is gone.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-N3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Move the business&rsquo;s phone number, social accounts and online listings into the business&rsquo;s name, and give a second person a sign-in.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q core" data-q="S-N4">
+      <legend>Does a second person know how customers are billed and how staff are paid, well enough to do both next cycle?</legend>
+      <p class="cm nojs">Core question</p>
+      <label class="ch"><input type="radio" name="S-N4" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-N4" value="b"> <span>Roughly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-N4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-N4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Revenue and payroll are the two cycles that cannot slip a month.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-N4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Walk a second person through one billing cycle and one payroll cycle, start to finish.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="continuity" aria-labelledby="sq-continuity">
+    <p class="k">Continuity</p>
+    <h2 id="sq-continuity">Who runs the systems if the owner is gone?</h2>
+    <fieldset class="q deep" data-q="S-C1">
+      <legend>Has the business walked through 30 days without you &mdash; a tabletop, on paper or around a table?</legend>
+      <label class="ch"><input type="radio" name="S-C1" value="a"> <span>Yes, in the last year</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-C1" value="b"> <span>Once, longer ago</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-C1" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-C1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">The walk-through finds the gaps while there is still time to close them.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-C1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Walk through 30 days without you, on paper, with the people who would step in, and write down what stopped.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-C2">
+      <legend>Does a second person hold the contacts, and the right to act, with the IT provider, the registrar, the bank and the insurer?</legend>
+      <label class="ch"><input type="radio" name="S-C2" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-C2" value="b"> <span>Some of them</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-C2" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-C2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Vendors answer the person on the account, not the person in charge.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-C2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Put a second person on the account with the IT provider, the registrar, the bank and the insurer, with the right to act.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-C3">
+      <legend>Would the website, email and phone system keep running, and could someone renew or fix them?</legend>
+      <label class="ch"><input type="radio" name="S-C3" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-C3" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-C3" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-C3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Customers judge a business by whether the phone is answered and the site is up.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-C3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write down who renews and who fixes the website, the email and the phone system, and confirm each one can sign in.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-C4">
+      <legend>Is customer data kept in a place that outlives any one person&rsquo;s account &mdash; not in one person&rsquo;s personal drive or mailbox?</legend>
+      <label class="ch"><input type="radio" name="S-C4" value="a"> <span>Yes</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-C4" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-C4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-C4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">When the account that holds the data is closed, the data goes with it.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-C4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Move customer data out of personal drives and mailboxes into an account the business owns.</span></p>
+      </div>
+    </fieldset>
+  </section>
+  <section class="qsec deep" data-sec="ai" aria-labelledby="sq-ai">
+    <p class="k">AI &amp; agents</p>
+    <h2 id="sq-ai">Could someone else take over the AI the business runs on?</h2>
+    <p class="gate-note">If the business uses no AI assistants, choose &ldquo;Doesn&rsquo;t apply&rdquo; and this section is left out of your score.</p>
+    <fieldset class="q deep" data-q="S-X1" data-gate="">
+      <legend>Does the business keep a list of the AI accounts and agents it uses &mdash; what each remembers, what each is connected to, who holds the login?</legend>
+      <label class="ch"><input type="radio" name="S-X1" value="a"> <span>Yes, listed and current</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-X1" value="b"> <span>Partly</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-X1" value="c"> <span>No list</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-X1" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-X1" value="na"> <span>Doesn&rsquo;t apply (the business uses no AI assistants)</span> <span class="pts">[left out]</span></label>
+      <p class="why">The list is the first thing a stand-in needs and the last thing anyone writes.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-X1"><span class="mv-k">If this is a gap:</span> <span class="mv-t">List your AI. Write the accounts, what each remembers, what each is connected to, and where the login lives. One page. Put it with the inventory.</span></p>
+        <p class="mv" data-move="S-X1:b"><span class="mv-k">If you chose</span> &ldquo;<span>Partly</span>&rdquo;: <span class="mv-t">Turn the names into a list. You can name them; write them down where the inventory lives, with the connections.</span></p>
+        <p class="mv" data-move="S-X1:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-X2">
+      <legend>Does anything run on its own &mdash; scheduled tasks, an agent that reads mail or files, a connector that can send, post or pay &mdash; and is the stop step written where a second person can find it?</legend>
+      <label class="ch"><input type="radio" name="S-X2" value="a"> <span>Nothing runs on its own, or every stop step is written</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-X2" value="b"> <span>Some are written</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-X2" value="c"> <span>None are written</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-X2" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Customers and vendors get what the agent sends, whoever is or is not in the chair.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-X2"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Write the stop step. For everything that runs on its own, write where the switch is and who may flip it. Order it: first what sends, pays, signs, posts or deletes; then what only reads.</span></p>
+        <p class="mv" data-move="S-X2:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-X3">
+      <legend>Are the business&rsquo;s AI accounts and agents on the business&rsquo;s own plan &mdash; one an administrator can take over &mdash; rather than on one person&rsquo;s personal account?</legend>
+      <label class="ch"><input type="radio" name="S-X3" value="a"> <span>Yes, all on the business&rsquo;s plan</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-X3" value="b"> <span>Some</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-X3" value="c"> <span>No, on personal accounts</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-X3" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">A team account has an owner who can act. A personal account dies with the person.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-X3"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Put the business&rsquo;s AI on the business&rsquo;s plan. Move agents and accounts off personal logins to a plan an administrator can take over.</span></p>
+        <p class="mv" data-move="S-X3:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+    <fieldset class="q deep" data-q="S-X4">
+      <legend>Has the business said what happens to its AI if the owner cannot act &mdash; who pauses it, who exports it, who decides what is kept?</legend>
+      <label class="ch"><input type="radio" name="S-X4" value="a"> <span>Yes, in writing</span> <span class="pts">[4]</span></label>
+      <label class="ch"><input type="radio" name="S-X4" value="b"> <span>Decided, not written</span> <span class="pts">[2]</span></label>
+      <label class="ch"><input type="radio" name="S-X4" value="c"> <span>No</span> <span class="pts">[0]</span></label>
+      <label class="ch"><input type="radio" name="S-X4" value="ns"> <span>Not sure</span> <span class="pts">[0]</span></label>
+      <p class="why">Without a written say, the stand-in guesses, and the two safe guesses &mdash; pause everything, or change nothing &mdash; are both wrong for someone.</p>
+      <div class="q-moves">
+        <p class="mv" data-move="S-X4"><span class="mv-k">If this is a gap:</span> <span class="mv-t">Say what happens to it. Add one paragraph to your written wishes: pause, export, delete &mdash; and who decides. Ask your attorney whether your power of attorney reaches it.</span></p>
+        <p class="mv" data-move="S-X4:ns"><span class="mv-k">If you chose</span> &ldquo;<span>Not sure</span>&rdquo;: <span class="mv-t">Find out what runs. Open each AI account&rsquo;s settings and list the scheduled tasks, connections and memory it holds. Thirty minutes.</span></p>
+      </div>
+    </fieldset>
+  </section>
+</div>
+<!--GEN:bank END-->
+    <div class="score-go">
+      <div data-slot="score-me"></div>
+      <div class="nojs nojs-ask">
+        <p>Use your browser&rsquo;s Print command to keep this page.</p>
+        <p><a class="btn pri" href="/contact/">Ask for a free 15-minute call</a></p>
+        <p class="small muted">Bring nothing. We never ask for a password, a PIN or a code.</p>
+      </div>
+      <p class="small muted score-pv1">This score runs in your own browser. Your answers are never sent anywhere, and they are gone when you leave the page.</p>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </div>
+    <div class="print-only print-foot">
+      <p>This score runs in your own browser. Your answers are never sent anywhere, and they are gone when you leave the page.</p>
+      <p>This is general education. It is not a security assessment, legal advice or estate-planning advice, and using it does not create a client relationship with The Clauditor LLC.</p>
+      <p>Not a law practice. Nothing on this site is legal advice.</p>
+      <p>This printout lists your answers. Keep it with your other private papers.</p>
+    </div>
+  </div>
+</form>
+<section class="result" data-result hidden tabindex="-1" aria-labelledby="r-k">
+  <div class="wrap">
+    <p class="stale" data-stale hidden>Your answers changed &mdash; press Score me again</p>
+    <p class="partner" data-partner hidden>Shared with you by a firm we work with. No one is paid for sending you here.</p>
+    <div class="result-grid">
+      <div>
+        <p class="k" id="r-k">Your Succession Readiness Score</p>
+        <p class="score-num"><span data-total>0</span> <span class="score-of">out of 100</span></p>
+        <p class="depth-line" data-dl1>The core: 9 questions</p>
+        <p class="depth-line" data-dl2 hidden>The full score: 25 questions</p>
+        <div data-band="ready" hidden>
+          <h2 class="band-name">You are ready.</h2>
+          <p>Your answers say someone you trust could get in, find what exists and keep things running.</p>
+        </div>
+        <div data-band="partway" hidden>
+          <h2 class="band-name">You are partway there.</h2>
+          <p>The foundation is there. The gaps are the kind that cost a family or a business weeks, and many of them close in an afternoon.</p>
+          <p data-floor hidden>Your total is in the Ready range, but less than half of your &lt;Section&gt; points are in place, so this shows as Partway there.</p>
+        </div>
+        <div data-band="starting" hidden>
+          <h2 class="band-name">You are starting out.</h2>
+          <p>Much of what matters is not yet written down or shared. The three moves below are the place to start.</p>
+        </div>
+        <ul class="meters">
+          <li data-meter="access" hidden><span class="lab"><span id="m-access">Access</span> <span id="m-access-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-access m-access-v"></meter></li>
+          <li data-meter="inventory" hidden><span class="lab"><span id="m-inventory">Inventory</span> <span id="m-inventory-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-inventory m-inventory-v"></meter></li>
+          <li data-meter="hardening" hidden><span class="lab"><span id="m-hardening">Hardening</span> <span id="m-hardening-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-hardening m-hardening-v"></meter></li>
+          <li data-meter="instructions" hidden><span class="lab"><span id="m-instructions">Instructions</span> <span id="m-instructions-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-instructions m-instructions-v"></meter></li>
+          <li data-meter="continuity" hidden><span class="lab"><span id="m-continuity">Continuity</span> <span id="m-continuity-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-continuity m-continuity-v"></meter></li>
+          <li data-meter="ai" hidden><span class="lab"><span id="m-ai">AI &amp; agents</span> <span id="m-ai-v" data-pts>11 of 20 points</span></span><meter min="0" max="20" value="11" aria-labelledby="m-ai m-ai-v"></meter></li>
+        </ul>
+        <p class="small muted" data-g2b hidden>You chose &ldquo;Doesn&rsquo;t apply&rdquo; for AI &amp; agents, so its questions are left out of your score.</p>
+        <details class="how-scored">
+          <summary>How this is scored</summary>
+          <p data-hs2>Each answer is worth up to 4 points. Your score is the points you have out of the 36 the core questions can give, as a number out of 100: 21 of 36 is 58.</p>
+          <p data-hs3 hidden>Each answer is worth up to 4 points. Your score is the points you have out of the 100 your questions can give, as a number out of 100: 58 of 100 is 58.</p>
+          <p data-hs4 hidden>Questions you answered &ldquo;Doesn&rsquo;t apply&rdquo; are left out of both numbers.</p>
+        </details>
+      </div>
+      <figure class="score-map">
+        <svg class="map" data-map="household" viewBox="0 0 640 480" role="img" aria-label="Your map. Solid lines: someone you trust could get to it. Dashed: they could not yet.">
+          <line class="ln" data-node="email" x1="330" y1="230" x2="110" y2="70"/>
+          <line class="ln" data-node="phone" x1="330" y1="230" x2="330" y2="40"/>
+          <line class="ln" data-node="bank" x1="330" y1="230" x2="545" y2="110"/>
+          <line class="ln" data-node="photos" x1="330" y1="230" x2="560" y2="300"/>
+          <line class="ln" data-node="passwords" x1="330" y1="230" x2="250" y2="420"/>
+          <line class="ln" data-node="home-network" x1="330" y1="230" x2="110" y2="300"/>
+          <rect class="nd" x="59" y="44" width="102" height="52" rx="26"/>
+          <text class="tx" x="110" y="79" text-anchor="middle">Email</text>
+          <rect class="nd" x="279" y="14" width="102" height="52" rx="26"/>
+          <text class="tx" x="330" y="49" text-anchor="middle">Phone</text>
+          <rect class="nd" x="501" y="84" width="88" height="52" rx="26"/>
+          <text class="tx" x="545" y="119" text-anchor="middle">Bank</text>
+          <rect class="nd" x="502" y="274" width="116" height="52" rx="26"/>
+          <text class="tx" x="560" y="309" text-anchor="middle">Photos</text>
+          <rect class="nd" x="171" y="394" width="158" height="52" rx="26"/>
+          <text class="tx" x="250" y="429" text-anchor="middle">Passwords</text>
+          <rect class="nd" x="10" y="274" width="200" height="52" rx="26"/>
+          <text class="tx" x="110" y="309" text-anchor="middle">Home network</text>
+          <rect class="you" x="200" y="196" width="260" height="68" rx="34"/>
+          <text class="txi" x="330" y="239" text-anchor="middle">Someone you trust</text>
+        </svg>
+        <svg class="map" data-map="business" viewBox="0 0 640 480" role="img" aria-label="Your map. Solid lines: someone you trust could get to it. Dashed: they could not yet." hidden>
+          <line class="ln" data-node="email" x1="330" y1="230" x2="110" y2="70"/>
+          <line class="ln" data-node="domain" x1="330" y1="230" x2="330" y2="40"/>
+          <line class="ln" data-node="bank-payroll" x1="330" y1="230" x2="516" y2="110"/>
+          <line class="ln" data-node="files" x1="330" y1="230" x2="560" y2="300"/>
+          <line class="ln" data-node="passwords" x1="330" y1="230" x2="250" y2="420"/>
+          <line class="ln" data-node="systems-list" x1="330" y1="230" x2="110" y2="300"/>
+          <rect class="nd" x="59" y="44" width="102" height="52" rx="26"/>
+          <text class="tx" x="110" y="79" text-anchor="middle">Email</text>
+          <rect class="nd" x="268" y="14" width="124" height="52" rx="26"/>
+          <text class="tx" x="330" y="49" text-anchor="middle">Domain</text>
+          <rect class="nd" x="398" y="84" width="236" height="52" rx="26"/>
+          <text class="tx" x="516" y="119" text-anchor="middle">Bank and payroll</text>
+          <rect class="nd" x="516" y="274" width="88" height="52" rx="26"/>
+          <text class="tx" x="560" y="309" text-anchor="middle">Files</text>
+          <rect class="nd" x="171" y="394" width="158" height="52" rx="26"/>
+          <text class="tx" x="250" y="429" text-anchor="middle">Passwords</text>
+          <rect class="nd" x="19" y="274" width="182" height="52" rx="26"/>
+          <text class="tx" x="110" y="309" text-anchor="middle">Systems list</text>
+          <rect class="you" x="200" y="196" width="260" height="68" rx="34"/>
+          <text class="txi" x="330" y="239" text-anchor="middle">Someone you trust</text>
+        </svg>
+        <figcaption class="legend">
+          <span><i></i> <span>someone you trust could get to it</span></span>
+          <span><i class="d"></i> <span>they couldn&rsquo;t yet</span></span>
+          <span data-ml3 hidden><i class="t"></i> <span>not asked yet</span></span>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="r-block" data-flags hidden aria-labelledby="r-flags">
+      <h2 class="sh sh-16" id="r-flags">Check these first</h2>
+      <p data-p15>You answered &ldquo;not sure&rdquo; on 3 questions. Each one is worth finding out; a &ldquo;not sure&rdquo; scores as a no.</p>
+      <p data-p16 hidden>You answered &ldquo;not sure&rdquo; on 1 question. It is worth finding out; a &ldquo;not sure&rdquo; scores as a no.</p>
+    </section>
+    <section class="r-block" data-moves-block aria-labelledby="r-moves">
+      <h2 class="sh sh-16" id="r-moves">Do these first</h2>
+      <p class="muted" data-b9 hidden>Three moves, most important first: the answers that cost you the most points.</p>
+      <ol class="moves" data-moves></ol>
+    </section>
+    <div class="r-ask">
+      <p><a class="btn pri" href="/contact/" data-call>Ask for a free 15-minute call</a></p>
+      <p class="small muted ask-note"><span data-f5>Your score and section totals go with your note, never your answers.</span> <span data-f6 hidden>Only the code from your link goes with your note, never your score or your answers.</span> <span>Bring nothing. We never ask for a password, a PIN or a code.</span></p>
+    </div>
+    <div class="r-deeper" data-deeper>
+      <p><button class="btn sec" type="button" data-go-deeper>Go deeper: 16 more questions</button></p>
+      <p class="small muted">The core covers getting in, your list and your instructions. Going deeper adds how your accounts are protected, what keeps running and your AI. Your score will change to count them.</p>
+    </div>
+    <div class="r-close" data-close="ready" hidden>
+      <p>Put a date on the calendar one year out and run this again. Accounts change, phones change, people change.</p>
+      <p>If you would like a second pair of eyes, the call is free and takes fifteen minutes.</p>
+    </div>
+    <div class="r-close" data-close="partway" hidden>
+      <p>When these are done, run the score again. Then, if you want help with what is left, the call is free and takes fifteen minutes.</p>
+    </div>
+    <div class="r-close" data-close="starting" hidden>
+      <p>Start with the top one; it is the answer that cost you the most points. The other two can wait until next week.</p>
+      <p>If you would rather walk through it with someone, the call is free and takes fifteen minutes. Bring nothing; we never ask for a password.</p>
+    </div>
+    <section class="r-block r-keep" aria-labelledby="r-keep">
+      <h2 class="sh sh-16" id="r-keep">Keep your report</h2>
+      <div data-slot="report"></div>
+      <p data-p28 hidden>Bring this printout to your attorney.</p>
+      <p class="small">Or write to <a href="mailto:hello@theclauditor.ai">hello@theclauditor.ai</a>.</p>
+      <p class="r-links"><a class="lnk" href="/services/#priced">How it&rsquo;s priced <span aria-hidden="true">&rarr;</span></a> <button class="lnk" type="button" data-start-over>Start over</button></p>
+      <p class="small muted">This is general education. It is not a security assessment, legal advice or estate-planning advice, and using it does not create a client relationship with The Clauditor LLC.</p>
+    </section>
+    <div hidden data-strings>
+      <span data-s="X4">Switching tracks clears your answers. Switch?</span>
+      <span data-s="SO2">Start over? This clears your answers.</span>
+      <span data-s="P07">Answer 6 more questions to see your score.</span>
+      <span data-s="X5">Answer 1 more question to see your score.</span>
+      <span data-s="P08">AI &amp; agents is left out of your score.</span>
+      <span data-s="X20">Your Succession Readiness Score: {total}, {band}</span>
+      <span data-s="P10">Ready</span>
+      <span data-s="P11">Partway there</span>
+      <span data-s="P12">Starting out</span>
+      <span data-s="P22">Succession Readiness Score &mdash; written report</span>
+      <span data-s="P26"> &mdash; ref &lt;code&gt;</span>
+      <span data-s="P23">Please send me the written report.</span>
+      <span data-s="P24">AI &amp; agents: left out</span>
+      <span data-s="P25">Access 11 of 20</span>
+      <span data-s="MA1">Your map. Solid lines: someone you trust could get to it. Dashed: they could not yet.</span>
+      <span data-s="MA2">Could reach: photos and the home network.</span>
+      <span data-s="MA3">Could not yet: email, phone, bank, passwords.</span>
+      <span data-s="MA4">Not asked yet: the home network.</span>
+      <span data-s="MN-H">email &middot; phone &middot; bank &middot; photos &middot; passwords &middot; the home network</span>
+      <span data-s="MN-S">email &middot; the domain &middot; bank and payroll &middot; files &middot; passwords &middot; the systems list</span>
+      <!--GEN:strings START-->
+      <span data-s="GD3">The rest of the questions are below. Your core result stays until you press Score me again.</span>
+      <!--GEN:strings END-->
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="privacy sec-gap" aria-labelledby="pv-h">
+    <h2 class="sh sh-20" id="pv-h">Privacy</h2>
+    <p>This score runs in your own browser. Your answers are never sent anywhere, and they are gone when you leave the page.</p>
+    <p>The page loads one small script of ours and nothing from anyone else. It adds up the score, draws your map, builds the report and runs the light-and-dark switch. It sets no cookie. If you choose light or dark, that choice is kept in your own browser and is never sent anywhere.</p>
+    <p>If a firm or an adviser shared this page with you, the link may carry a short code that names the firm, not you. This page does not store the code or send it anywhere. If you write to us from this page, the code goes with your message, so we know who sent you. No one is paid for sending you here.</p>
+    <p>If you ask for the written report, your own mail app opens a message to us. It carries your score, your section totals, your three moves and, if your link had one, the firm&rsquo;s code. It does not list your answers. Nothing is sent until you send it, and you can change it first. Your message and your address stay in the practice&rsquo;s mailbox so that we can answer you. They are not sold or shared.</p>
+    <p>If you ask for the free call, our contact page opens with your score, your band and your section totals in one line above the form. That line stays in your browser until you press Send, and you can leave it out first. It never holds your answers. If a law firm shared this page with you, the line holds only the firm&rsquo;s code.</p>
+    <p>The site is delivered by Cloudflare. Like any web host, its servers handle each request, including your IP address, to send you the page and to protect the site. The Clauditor does not use that information to identify visitors.</p>
+  </section>
+  <section class="nojs handscore">
+    <p class="strong">This page&rsquo;s script is not running, so it cannot add up your score. You can still use it: tick your answers, add the points per section, and read the moves that fit.</p>
+    <p>Each answer is worth up to 4 points. Add up your points, divide by the points possible for the questions you answered, and multiply by 100. That is your score.</p>
+    <p>The nine core questions are marked. They can give 36 points. All of the questions can give 100 for a household and 116 for a small business.</p>
+    <p>If you use no AI assistants, leave the AI &amp; agents questions out. They add no points and no points possible.</p>
+    <p>If the domains question does not apply to you, Continuity has 4 points possible, not 8.</p>
+    <p>Ready also needs at least half the points in every section you scored. With 80 or more and a section under half, the result is Partway there.</p>
+    <ul class="list">
+      <li>80 to 100 is Ready: someone you trust could get in, find what exists and keep things running.</li>
+      <li>50 to 79 is Partway there: the foundation is there, with gaps to close.</li>
+      <li>0 to 49 is Starting out: much of what matters is not yet written down or shared.</li>
+    </ul>
+  </section>
+</div>
+<template data-tpl="progress">
+<div class="prog" data-prog>
+  <div class="wrap">
+    <strong data-prog-count>17 of 25 answered</strong>
+    <ol class="prog-secs">
+      <li data-sec="access">Access</li>
+      <li data-sec="inventory">Inventory</li>
+      <li data-sec="hardening">Hardening</li>
+      <li data-sec="instructions">Instructions</li>
+      <li data-sec="continuity">Continuity</li>
+      <li data-sec="ai">AI &amp; agents</li>
+    </ol>
+  </div>
+</div>
+</template>
+<template data-tpl="score-me">
+<button class="btn pri" type="button" data-score-me>Score me</button>
+</template>
+<template data-tpl="report">
+<div class="btns" data-report-btns>
+  <button class="btn sec" type="button" data-print>Print or save as PDF</button>
+  <a class="btn sec" href="mailto:hello@theclauditor.ai" data-mail>Ask for the written report by email</a>
+</div>
+</template>
+<div class="wrap score-end">
+  <p><a class="btn pri" href="/contact/" data-call>Ask for a free 15-minute call</a></p>
+</div>
+</main>

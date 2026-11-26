@@ -1,7 +1,7 @@
 #!/bin/bash
 # scan_live.sh - read the live theclauditor.ai: headers, TLS, files, mail and DNS records (L01-L19).
 #   bash tools/scan_live.sh --out scan.txt [--section headers|dns|all] [--host theclauditor.ai]
-#                           [--stage <built site>] [--observatory]
+#                           [--stage <built site>] [--observatory] [--pages-only]
 # Read-only: curl GET (never HEAD-only), dig against 1.1.1.1, openssl s_client.
 # One "Lnn PASS|FAIL|INFO|SKIP — <what>" line per check; [GATE] marks what a GO needs.
 # --stage <dir> turns on L11 (every built file served byte-identical) and the theme.js
@@ -11,12 +11,19 @@
 # Headers served: PASS (branch B) only while the live /proof/ and /security-policy/ carry the
 # disclosure's first sentence on both hosts and no live page says "No third-party requests";
 # otherwise FAIL (branch C). The line names the branch that ran.
+# The Score (its Leg 3): L18 also fetches /assets/score.js (200, a JavaScript type, byte-equal, and
+# beginning with the live theme.js).
+# Run 2 (2026-11-20): the CSP carries form-action 'self' mailto:; ten pages (/score/ among them);
+# L15 also wants /contact/sent/ and /contact/not-sent/ 200 with their noindex, and a GET of /contact/send
+# answered 405. --pages-only (with --host <preview address>) reads that one host only (no www.), runs the
+# header, page and byte checks, and skips mta-sts, TLS, the outside graders, mail and DNS (L09, L10, L12,
+# L13, L14); the canonical origin stays https://theclauditor.ai.
 # Exits 1 when any line is FAIL. bash 3.2-compatible; runs on macOS and on Ubuntu.
 set -u
 
 # The target Content-Security-Policy (orders A5). check_site.py G04 asserts _headers carries
 # the same string, and L03 asserts the live site serves it.
-CSP_TARGET="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
+CSP_TARGET="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
 STS_EXPECTED="max-age=31536000; includeSubDomains; preload"
 # Cloudflare's CA set (developers.cloudflare.com/ssl/reference/certificate-authorities/,
 # "CAA record content"), carried over from the 2026-10-26 scan.
@@ -25,15 +32,16 @@ pki.goog; cansignhttpexchanges=yes
 ssl.com
 sectigo.com"
 REPO_STRING="github.com/The-Clauditor/theclauditor-ai"
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/"
-NPAGES=9
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /score/"
+NPAGES=10
+RESULT_PAGES="/contact/sent/ /contact/not-sent/"
 PATHS="$PAGES /assets/site.css /assets/theme.js /.well-known/security.txt"
-NPATHS=12
+NPATHS=13
 # The first sentence of the NEL disclosure on /proof/ and /security-policy/ (ruling 23, B's words).
 NEL_DISCLOSURE="Our host, Cloudflare, adds a network-error-reporting header to every page."
 
-usage() { echo "usage: scan_live.sh --out <path> [--section headers|dns|all] [--host theclauditor.ai] [--stage <dir>] [--observatory]" >&2; exit 2; }
-OUT=""; SECTION="all"; HOST="theclauditor.ai"; STAGE=""; OBS=0
+usage() { echo "usage: scan_live.sh --out <path> [--section headers|dns|all] [--host theclauditor.ai] [--stage <dir>] [--observatory] [--pages-only]" >&2; exit 2; }
+OUT=""; SECTION="all"; HOST="theclauditor.ai"; STAGE=""; OBS=0; PONLY=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) [ $# -ge 2 ] || usage; OUT="$2"; shift 2 ;;
@@ -41,6 +49,7 @@ while [ $# -gt 0 ]; do
     --host) [ $# -ge 2 ] || usage; HOST="$2"; shift 2 ;;
     --stage) [ $# -ge 2 ] || usage; STAGE="$2"; shift 2 ;;
     --observatory) OBS=1; shift ;;
+    --pages-only) PONLY=1; shift ;;
     *) usage ;;
   esac
 done
@@ -50,7 +59,8 @@ case "$SECTION" in headers|dns|all) ;; *) usage ;; esac
 
 BASE="$(cd "$(dirname "$0")/.." && pwd)"
 REF="$BASE/src/static"
-HOSTS="$HOST www.$HOST"
+HOSTS="$HOST www.$HOST"; SITE="$HOST"
+if [ "$PONLY" = "1" ]; then HOSTS="$HOST"; SITE="theclauditor.ai"; SECTION="headers"; fi
 PRIV="PRIVATE"; PRIV="$PRIV KEY"   # split so this file never matches a grep for the marker
 T="${TMPDIR:-/tmp}"; T="${T%/}"
 TMP="$(mktemp -d "$T/scan-live.XXXXXX")"
@@ -85,7 +95,7 @@ OPENSSL=openssl
 [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && OPENSSL=/opt/homebrew/opt/openssl@3/bin/openssl
 
 if [ "$SECTION" != "dns" ]; then
-  for h in $HOSTS; do for p in $PATHS /.well-known/pgp-key.txt /sitemap.xml /robots.txt /favicon.svg /about /nope-404-test /404.html /assets/coin3d.js; do fetch "$h" "$p"; done; done
+  for h in $HOSTS; do for p in $PATHS $RESULT_PAGES /contact/send /.well-known/pgp-key.txt /sitemap.xml /robots.txt /favicon.svg /about /nope-404-test /404.html /assets/coin3d.js /assets/score.js; do fetch "$h" "$p"; done; done
 
   c_acao() { [ "$(hcount access-control-allow-origin "$TMP/$(key "$1" "$2").hf")" = "0" ]; }
   every_path c_acao
@@ -150,6 +160,10 @@ print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".jo
     nm="${t%%|*}"; r="${t#*|}"; ns="${r%%|*}"; r="${r#*|}"; lm="${r%%|*}"; ls_="${r#*|}"
     if [ "$nm" = "0" ] && [ "$ns" = "0" ]; then
       emit L19 PASS "[GATE] branch B (headers served, disclosed): nel or report-to on $nn of $((NPATHS*2)) paths; the disclosure's first sentence is on /proof/ and /security-policy/ (both hosts); \"No third-party requests\" on 0 of $((NPAGES*2+2)) pages"
+    elif [ "$PONLY" = "1" ]; then
+      # A preview address (*.pages.dev) has no edge Worker in front of it to strip these headers. The apex is judged
+      # by the deploy's guard 4 and by the full scan after it; a --pages-only run reports what it saw (run 2 fix 1).
+      emit L19 INFO "--pages-only: branch C not judged on $HOST (no edge Worker on a preview address): nel or report-to on $nn of $((NPATHS*2)) paths; the apex is checked by deploy guard 4 and the full scan"
     else
       emit L19 FAIL "[GATE] branch C (headers served, not disclosed): nel or report-to on $nn of $((NPATHS*2)) paths; disclosure missing on ${nm:-?} [$lm]; \"No third-party requests\" on ${ns:-?} [$ls_]; served on:$nelon"
     fi
@@ -183,6 +197,7 @@ print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".jo
   if [ -z "$bad" ]; then emit L08 PASS "[GATE] /.well-known/pgp-key.txt 200, public block, byte-identical to src, both hosts"
   else emit L08 FAIL "[GATE] pgp-key.txt:$bad"; fi
 
+  if [ "$PONLY" = "1" ]; then emit L09 SKIP "--pages-only: mta-sts not read"; emit L10 SKIP "--pages-only: TLS not read"; else
   M="$TMP/mta"
   curl -s --max-time 25 -D "$M.h" -o "$M.b" -w '%{http_code}' "https://mta-sts.$HOST/.well-known/mta-sts.txt" > "$M.code" 2>/dev/null
   rc=$?
@@ -210,12 +225,15 @@ print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".jo
     else st=SKIP; what="-$v: no clear answer ($(printf '%s' "$o" | tail -1))"; fi
     emit L10 "$st" "$what"
   done
+  fi
 
   if [ -z "$STAGE" ]; then emit L11 SKIP "[GATE] no --stage: served-vs-built comparison not run"
   else
     n=0; same=0; diffs=""
     for f in $(cd "$STAGE" && find . -type f ! -name _headers | sed 's#^\./##' | sort); do
-      u="/$f"; case "$f" in index.html) u="/" ;; */index.html) u="/${f%index.html}" ;; esac
+      # Pages answers a .html path that is not an index with a 308 to the same path without ".html" (/404.html -> /404),
+      # and serves the file there; L11 fetches that address, so a correct deploy compares clean (run 2 fix 1, X3).
+      u="/$f"; case "$f" in index.html) u="/" ;; */index.html) u="/${f%index.html}" ;; *.html) u="/${f%.html}" ;; esac
       hs="$HOST"; case "$f" in *.html) hs="$HOSTS" ;; esac
       for h in $hs; do
         n=$((n+1)); g="$TMP/l11-$(key "$h" "$u")"
@@ -227,6 +245,7 @@ print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".jo
     else emit L11 FAIL "[GATE] $same/$n identical; differ:$diffs"; fi
   fi
 
+  if [ "$PONLY" = "1" ]; then emit L12 SKIP "--pages-only: outside graders not asked"; emit L13 SKIP "--pages-only: preload list not read"; else
   SH="$TMP/sh"
   curl -s --max-time 45 -D "$SH.h" -o /dev/null "https://securityheaders.com/?q=$HOST&followRedirects=on&hide=on" 2>/dev/null
   final_block "$SH.h" > "$SH.hf" 2>/dev/null || : > "$SH.hf"
@@ -253,6 +272,7 @@ except Exception: print("not JSON")' "$HP")"
 try: print(json.load(open(sys.argv[1])).get("status","?"))
 except Exception: print("not JSON")' "$HP.s")"
   fi
+  fi
 
   bad=""
   for h in $HOSTS; do
@@ -260,10 +280,14 @@ except Exception: print("not JSON")' "$HP.s")"
     k="$(key "$h" /about)"; loc="$(hval location "$TMP/$k.hf")"
     { [ "$(code "$h" /about)" = "308" ] && { [ "$loc" = "/about/" ] || [ "$loc" = "https://$h/about/" ]; }; } || bad="$bad $h/about=$(code "$h" /about)->$loc"
     k="$(key "$h" /nope-404-test)"
-    { [ "$(code "$h" /nope-404-test)" = "404" ] && grep -q '<title>Not found — The Clauditor</title>' "$TMP/$k.b"; } || bad="$bad $h/nope-404-test=$(code "$h" /nope-404-test)"
+    { [ "$(code "$h" /nope-404-test)" = "404" ] && grep -q -E '<title>Not found (—|&#8212;|&mdash;) The Clauditor</title>' "$TMP/$k.b"; } || bad="$bad $h/nope-404-test=$(code "$h" /nope-404-test)"
     case "$(code "$h" /404.html)" in 200|308) ;; *) bad="$bad $h/404.html=$(code "$h" /404.html)";; esac
+    for p in $RESULT_PAGES; do
+      { [ "$(code "$h" "$p")" = "200" ] && grep -q '<meta name="robots" content="noindex">' "$TMP/$(key "$h" "$p").b"; } || bad="$bad $h$p=$(code "$h" "$p")(noindex x$(grep -c 'content="noindex"' "$TMP/$(key "$h" "$p").b"))"
+    done
+    [ "$(code "$h" /contact/send)" = "405" ] || bad="$bad GET $h/contact/send=$(code "$h" /contact/send)"
   done
-  if [ -z "$bad" ]; then emit L15 PASS "[GATE] $NPAGES pages 200 on both hosts; /about 308 -> /about/; /nope-404-test 404 with the custom page; /404.html 200 or 308 (Pages drops .html)"
+  if [ -z "$bad" ]; then emit L15 PASS "[GATE] $NPAGES pages 200 on $(echo $HOSTS | wc -w | tr -d ' ') host(s); the 2 result pages 200 with noindex; GET /contact/send 405; /about 308 -> /about/; /nope-404-test 404 with the custom page; /404.html 200 or 308 (Pages drops .html)"
   else emit L15 FAIL "[GATE] pages:$bad"; fi
 
   files=""; for h in $HOSTS; do for p in $PAGES /404.html /assets/site.css; do files="$files $TMP/$(key "$h" "$p").b"; done; done
@@ -287,7 +311,7 @@ for f in sys.argv[2:]:
     n = t.count("googleapis") + t.count("gstatic")
     if n: bad.append("googleapis/gstatic x%d" % n)
 print("%d|%s" % (len(bad), " ".join(sorted(set(bad))[:6])))
-' "$HOST" $files)"
+' "$SITE" $files)"
   if [ "${t%%|*}" = "0" ]; then emit L16 PASS "[GATE] no third-party resource in the served HTML and CSS ($((NPAGES+1)) pages + site.css x 2 hosts); googleapis/gstatic 0"
   else emit L16 FAIL "[GATE] references outside the rule (third-party, or not root-relative): ${t#*|}"; fi
 
@@ -295,7 +319,7 @@ print("%d|%s" % (len(bad), " ".join(sorted(set(bad))[:6])))
     nl="$(grep -o '<loc>' "$TMP/$k.b" | wc -l | tr -d ' ')"
     case "$ct" in application/xml*|text/xml*) ctok=1 ;; *) ctok=0 ;; esac
     { [ "$(code "$h" /sitemap.xml)" = "200" ] && [ "$ctok" = "1" ] && [ "$nl" = "$NPAGES" ]; } || bad="$bad $h/sitemap.xml($(code "$h" /sitemap.xml), $ct, $nl loc)"
-    grep -qx "Sitemap: https://$HOST/sitemap.xml" "$TMP/$(key "$h" /robots.txt).b" || bad="$bad $h/robots.txt(no Sitemap line)"
+    grep -qx "Sitemap: https://$SITE/sitemap.xml" "$TMP/$(key "$h" /robots.txt).b" || bad="$bad $h/robots.txt(no Sitemap line)"
   done
   if [ -z "$bad" ]; then emit L17 PASS "[GATE] /sitemap.xml 200 xml with $NPAGES <loc>; /robots.txt has the Sitemap line; both hosts"
   else emit L17 FAIL "[GATE]$bad"; fi
@@ -315,10 +339,19 @@ print("%d|%s" % (len(bad), " ".join(sorted(set(bad))[:6])))
   { [ "$(code "$HOST" /assets/theme.js)" = "200" ] && [ "$ctok" = "1" ]; } || bad="$bad theme.js($(code "$HOST" /assets/theme.js), $ct)"
   if [ -n "$STAGE" ]; then cmp -s "$TMP/$k.b" "$STAGE/assets/theme.js" || bad="$bad theme.js(differs from stage)"
   else cmp -s "$TMP/$k.b" "$REF/assets/theme.js" || bad="$bad theme.js(differs from src)"; fi
+  # The Score's one script: 200, a JavaScript type, byte-equal to the stage (or the source), and
+  # beginning with the live theme.js byte for byte (the Score convoy, Leg 3; check_site.py G26).
+  k="$(key "$HOST" /assets/score.js)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"; tk="$(key "$HOST" /assets/theme.js)"
+  case "$ct" in text/javascript*|application/javascript*) ctok=1 ;; *) ctok=0 ;; esac
+  { [ "$(code "$HOST" /assets/score.js)" = "200" ] && [ "$ctok" = "1" ]; } || bad="$bad score.js($(code "$HOST" /assets/score.js), $ct)"
+  if [ -n "$STAGE" ]; then cmp -s "$TMP/$k.b" "$STAGE/assets/score.js" || bad="$bad score.js(differs from stage)"
+  else cmp -s "$TMP/$k.b" "$REF/assets/score.js" || bad="$bad score.js(differs from src)"; fi
+  tn="$(wc -c < "$TMP/$tk.b" | tr -d ' ')"
+  { [ "$tn" -gt 0 ] && head -c "$tn" "$TMP/$k.b" | cmp -s - "$TMP/$tk.b"; } || bad="$bad score.js(does not begin with the live theme.js)"
   k="$(key "$HOST" /favicon.svg)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"
   { [ "$(code "$HOST" /favicon.svg)" = "200" ] && case "$ct" in image/svg+xml*) true ;; *) false ;; esac && ! grep -q '@import' "$TMP/$k.b"; } \
     || bad="$bad favicon.svg($(code "$HOST" /favicon.svg), $ct, @import x$(grep -c '@import' "$TMP/$k.b"))"
-  if [ -z "$bad" ]; then emit L18 PASS "[GATE] $nf woff2 200 font/woff2; site.css 200 text/css; theme.js 200 $ct, byte-equal; favicon.svg 200 image/svg+xml, no @import"
+  if [ -z "$bad" ]; then emit L18 PASS "[GATE] $nf woff2 200 font/woff2; site.css 200 text/css; theme.js and score.js 200, a JavaScript type, byte-equal, score.js beginning with theme.js; favicon.svg 200 image/svg+xml, no @import"
   else emit L18 FAIL "[GATE]$bad"; fi
 
   for h in $HOSTS; do emit L18 INFO "retired /assets/coin3d.js on $h: $(code "$h" /assets/coin3d.js) (404 once the services site is live)"; done

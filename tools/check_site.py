@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24).
+"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G32).
 
   python3 -B tools/check_site.py --dist dist [--securityplus-url URL]
   python3 -B tools/check_site.py --dist <stage> --src src --ref <10-26 src> --copy <COPY.md> [--zip <zip>] [--report <file>]
@@ -17,6 +17,24 @@ Redesign (2026-11-09): nine pages and the 404 (/ai-use/ added); G07 allows the h
 php.net and wiz.io on /, Anthropic's two hosts on /ai-use/); G11 accepts either approved trustline;
 G13 takes / as the 404's canonical; G14 reads the build date from --build-date only; G15 adds
 /ai-use/ and the two portraits; G22 reads the sample report's <main> only.
+Run 2 (2026-11-20, "The Map"): ten pages in the sitemap (/score/ among them), the two contact result
+pages and the 404 outside it. G04 takes the run 2 CSP (form-action 'self' mailto:). G05 takes the four
+woff2 of tools/tokens.json and their two OFL texts, the two Atkinson files preloaded on every page.
+G06 allows <form> on / and /contact/ (posting to /contact/send) and once on /score/ (autocomplete off).
+G08: one executable script ending <head> (theme.js, at most 9,216 bytes; or score.js?v= on /score/),
+and one JSON-LD data block on / only. G24 reads its 14 color roles from tools/tokens.json.
+G29 the form, G30 the data block, G31 the endpoint (--functions), G32 open words (--staging).
+The Score (its convoy's Leg 3): G26 assets/score.js (at most 33,792 bytes, ASCII, theme.js byte for byte
+first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
+(one form, 55 fieldsets each with a legend, radios only, one polite live region, six meters, two maps
+of six lines, no style=); G28 /score/'s words (--sheet <copy sheet or its section 16>: every text segment
+of <main>, templates included, is a section 16 string, a pattern line, a number, a bracket token or
+punctuation, and every line of its anchors /score/ fence is on the page; SKIP without --sheet).
+--ledger names the words ledger (G10's anchors, from its ```anchors <path>``` fences; SKIP without it).
+--staging: the build is a staging preview: open words are counted (G32 INFO) and the "[B-SLOT]" inside its
+data-proposal="b-slot" element is not a G10 hit. --pending /a/,/b/ (also --pages-pending): while a later leg
+has not built those pages yet, a gate whose only findings name them prints "REPORTED (N14)" (not judged);
+never passed in a release or by the workflow.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -38,7 +56,7 @@ TOOLS = os.path.dirname(os.path.realpath(__file__))
 BASE = os.path.dirname(TOOLS)
 
 CSP_TARGET = ("default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; "
-              "font-src 'self'; base-uri 'none'; form-action mailto:; frame-ancestors 'none'; "
+              "font-src 'self'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none'; "
               "upgrade-insecure-requests")
 HEADERS_EXPECTED = (
     "/*\n"
@@ -57,32 +75,45 @@ REPO_URL = "https://github.com/The-Clauditor/theclauditor-ai"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 PAGES = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-         "/security-policy/", "/contact/", "/ai-use/"]
+         "/security-policy/", "/contact/", "/ai-use/", "/score/"]      # the sitemap's ten
+RESULT_PAGES = ["/contact/sent/", "/contact/not-sent/"]                 # built, noindex, not in the sitemap
+FORM_PAGES = ["/", "/contact/"]                                          # the contact form (R2)
 UNCHANGED = [".well-known/security.txt", ".well-known/pgp-key.txt", ".well-known/mta-sts.txt"]
-FONTS = [
-    "i7dMIFZifjKcF5UAWdDRaPpZUFWaHi6WZ3Q.woff2", "i7dMIFZifjKcF5UAWdDRaPpZUFqaHi6WZ3S_Yg.woff2",
-    "i7dMIFZifjKcF5UAWdDRaPpZUFuaHi6WZ3S_Yg.woff2", "i7dPIFZifjKcF5UAWdDRYE58RXi4EwSsbg.woff2",
-    "i7dPIFZifjKcF5UAWdDRYE98RXi4EwSsbg.woff2", "i7dPIFZifjKcF5UAWdDRYEF8RXi4EwQ.woff2",
-    "jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2", "jizBRFtNs2ka5fXjeivQ4LroWlx-6zsTjnTLgNuZ5w.woff2",
-    "jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2", "jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2",
-    "V8mDoQDjQSkFtoMM3T6r8E7mPb54C_k3HqUtEw.woff2", "V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
-    "V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2"]
-OFL = ["OFL-InstrumentSerif.txt", "OFL-SpaceGrotesk.txt", "OFL-SpaceMono.txt"]
-ALLOWLIST = sorted(UNCHANGED + [
+FONTS = ["literata-400.woff2", "literata-600.woff2", "atkinson-400.woff2", "atkinson-700.woff2"]
+PRELOAD = ["atkinson-400.woff2", "atkinson-700.woff2"]
+OFL = ["OFL-Literata.txt", "OFL-AtkinsonHyperlegibleNext.txt"]
+FACES = ["Literata", "Atkinson Hyperlegible Next"]
+FAMILY_OK = {"Literata", "Georgia", "serif", "Atkinson Hyperlegible Next", "system-ui", "sans-serif", "inherit"}
+RETIRED_FACES = ["Instrument Serif", "Space Grotesk", "Space Mono"]
+PAGE_FILES = {"/": ["index.html"], "/404.html": ["404.html"],
+              "/about/": ["about/index.html", "assets/portrait-about-420.jpg", "assets/portrait-about-420.webp",
+                          "assets/portrait-about-840.jpg", "assets/portrait-about-840.webp"],
+              "/score/": ["score/index.html", "assets/score.js"]}
+for _p in PAGES + RESULT_PAGES:
+    PAGE_FILES.setdefault(_p, [_p.strip("/") + "/index.html"])
+ALLOWLIST = sorted(set(UNCHANGED + [
     "assets/og.jpg", "assets/theme.js", "assets/site.css", "_headers", "robots.txt", "favicon.svg",
-    "sitemap.xml", "404.html", "index.html", "services/index.html", "how-we-work/index.html",
-    "sample-report/index.html", "about/index.html", "proof/index.html", "security-policy/index.html",
-    "contact/index.html", "ai-use/index.html", "assets/portrait-320.jpg", "assets/portrait-640.jpg"]
-    + ["fonts/" + f for f in FONTS + OFL])
+    "sitemap.xml", "assets/portrait-home-96.jpg", "assets/portrait-home-96.webp",
+    "assets/portrait-home-192.jpg", "assets/portrait-home-192.webp"]
+    + [f for fs in PAGE_FILES.values() for f in fs] + ["fonts/" + f for f in FONTS + OFL]))
 SCANNER_HOSTS = {"securityheaders.com", "developer.mozilla.org", "www.ssllabs.com", "mxtoolbox.com"}
-SITE_HOSTS = {"github.com", "bryankemler.com"}          # linked from the footer of every page
-PAGE_HOSTS = {"/": {"www.php.net", "www.wiz.io"},         # the home band's two sources
+SITE_HOSTS = {"github.com", "bryankemler.com"}          # allowed on every page (none is required)
+PAGE_HOSTS = {"/": {"www.php.net", "www.wiz.io", "securityheaders.com"},   # the AI band's sources; the ledger
               "/ai-use/": {"www.anthropic.com", "support.claude.com"}}   # Anthropic's own pages
+CREDENTIAL = "CompTIA Security+ \u00b7 former civil trial lawyer"
+LEGAL = "Not a law practice. Nothing on this site is legal advice."
+OPEN_MARKS = ("data-proposal", "PROOF NEEDED", "B-SLOT")
 TRUSTLINES = ("No cookies. No trackers. No third-party requests.",
               "No cookies. No trackers. Nothing here is loaded from anyone else.")
+THEME_MAX = 9216              # check-back 3 item 2 (B, 2026-11-20 14:27): was 8192
 THEME_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write",
                    "eval", "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "import",
                    "http", "setTimeout", "setInterval"]
+SCORE_MAX = 33792             # the Score orders' check-back 3 item 12 (B, 2026-11-20): was 32768
+SCORE_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval",
+                   "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "import",
+                   "export", "http", "Storage", "indexedDB", "postMessage", "window.open", "setInterval"]
+SCORE_SOURCES = ["static/assets/theme.js", "js/questions.js", "js/score.module.js", "js/score-page.js"]
 FORBIDDEN = ["Enterprise-grade", "gold standard", "etired", "federal trial", "most capable",
              "air-gapped", "HIPAA", "reseller", "our clients", "paying client", "[CONFIRM-", "[B-",
              "{{", "<!--SP:", "fonts.googleapis"]
@@ -101,22 +132,46 @@ def private_literals():
             with open(f, encoding="utf-8") as fh:
                 lits += [l.rstrip("\n") for l in fh if l.strip() and not l.startswith("#")]
     return found, lits
-TOKENS = ["--bg", "--surface", "--raise", "--line", "--fg", "--muted", "--accent", "--accent-fill", "--link"]
-LIGHT = dict(zip(TOKENS, ["#F4F1EC", "#FBF9F5", "#ECE7DE", "#D9D2C5", "#0A0B0C", "#5D5850", "#7E5F2E",
-                          "#B0894F", "#2F5F6E"]))
-DARK = dict(zip(TOKENS, ["#0A0B0C", "#131517", "#1B1E21", "#2B2D30", "#F4F1EC", "#A39E95", "#C29A5E",
-                         "#C29A5E", "#5E93A4"]))
-DROPPED = ["body::before", ".hero::before", ".hero::after", ".cone", ".coinstage", ".coin3d", "coinspin",
-           ".billet", ".dim", "gradient("]
+def load_tokens():
+    """The 14 color roles, light and dark, from tools/tokens.json (a byte copy of the design's)."""
+    with open(os.path.join(TOOLS, "tokens.json"), encoding="utf-8") as fh:
+        t = json.load(fh)
+    names = ["--" + x["name"] for x in t["color"]["tokens"]]
+    return (names, dict(("--" + x["name"], x["value"]["light"]) for x in t["color"]["tokens"]),
+            dict(("--" + x["name"], x["value"]["dark"]) for x in t["color"]["tokens"]))
+
+
+TOKENS, LIGHT, DARK = load_tokens()
+TEXT_ON = [("--ink", "--muted", "--accent", "--danger", "--ok"), ("--ground", "--surface", "--raise")]
+DROPPED = ["body::before", ".coin3d", ".billet", "gradient(", ".giant", ".nav-pill", ".stamp"] + RETIRED_FACES
 SAMPLE_BANNER = ("SAMPLE — Alder & Finch Bookkeeping is a fictional firm. Every finding, name and number "
                  "on this page is illustrative. Real reports are confidential and prepared for one client.")
 
 RESULTS = []
+PENDING = set()
 
 
 def gate(gid, status, what):
     RESULTS.append((gid, status, what))
     print("%s %s — %s" % (gid, status, what), flush=True)
+
+
+def judge(gid, problems, pending, ok_text):
+    """FAIL on any problem; else 'N14' (reported, not judged) when only pending-page findings remain."""
+    if problems:
+        gate(gid, "FAIL", "; ".join(problems[:8]) + (("; also N14: " + "; ".join(pending[:4])) if pending else ""))
+    elif pending:
+        gate(gid, "REPORTED", "(N14) not judged: pages a later leg builds: " + "; ".join(pending[:8]))
+    else:
+        gate(gid, "PASS", ok_text)
+
+
+def pend(path):
+    """True when a finding about this site path (or file) belongs to a page a later leg builds."""
+    for p in PENDING:
+        if path == p or path in PAGE_FILES.get(p, []):
+            return True
+    return False
 
 
 def norm(s):
@@ -268,13 +323,21 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--build-date", dest="build_date")
     ap.add_argument("--securityplus-url", dest="sp_url", default="")
+    ap.add_argument("--ledger", help="the words ledger (G10's anchors)")
+    ap.add_argument("--staging", action="store_true", help="a staging build: open words are counted, not failed")
+    ap.add_argument("--functions", help="the functions/ folder beside the site (G31)")
+    ap.add_argument("--sheet", help="the copy sheet, or its section 16 alone (G28, the Score's words)")
+    ap.add_argument("--pending", "--pages-pending", dest="pending", default="",
+                    help="comma list of pages a later leg builds; findings naming only them print N14")
     args = ap.parse_args()
     if not args.dist and not args.zip:
         ap.error("give --dist, --zip, or both")
+    PENDING.update(x.strip() for x in args.pending.split(",") if x.strip())
 
-    header = "check_site.py — %s — dist=%s zip=%s src=%s ref=%s copy=%s" % (
+    header = "check_site.py — %s — dist=%s zip=%s src=%s ref=%s ledger=%s staging=%s functions=%s sheet=%s pending=%s" % (
         datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), args.dist or "(from zip)", args.zip or "-",
-        args.src or "-", args.ref or "-", args.copy or "-")
+        args.src or "-", args.ref or "-", args.ledger or "-", "yes" if args.staging else "no",
+        args.functions or "-", args.sheet or "-", ",".join(sorted(PENDING)) or "-")
     print(header)
     tmp = tempfile.mkdtemp(prefix="check-site.")
     try:
@@ -288,7 +351,9 @@ def main():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     fails = sorted({g for g, s, _ in RESULTS if s == "FAIL"})
-    last = "ALL GATES PASS" if not fails else "FAILED: " + " ".join(fails)
+    n14 = sorted({g for g, s, _ in RESULTS if s == "REPORTED"})
+    last = ("ALL GATES PASS" + (" (reported under N14: %s)" % " ".join(n14) if n14 else "")) if not fails \
+        else "FAILED: " + " ".join(fails)
     print(last)
     if args.report:
         with open(args.report, "w", encoding="utf-8", newline="\n") as fh:
@@ -309,13 +374,15 @@ def run_gates(args, dist, tmp):
     css_path = os.path.join(dist, "assets", "site.css")
     css = rt(css_path) if os.path.isfile(css_path) else ""
     copy_text = rt(args.copy) if args.copy else ""
-    copy_meta, anchors = parse_copy(copy_text) if copy_text else ({}, {})
+    copy_meta, _ = parse_copy(copy_text) if copy_text else ({}, {})
+    ledger_text = rt(args.ledger) if args.ledger else ""
+    _, anchors = parse_copy(ledger_text) if ledger_text else ({}, {})
     sp_url, sp_clash = args.sp_url.strip(), ""
     file_url = sp_file_url(args)
     if sp_url and file_url and sp_url != file_url:
         sp_clash = "--securityplus-url differs from SECURITYPLUS-URL.txt"
     sp_url = sp_url or file_url
-    missing_pages = [p for p in PAGES + ["/404.html"] if p not in pages]
+    missing_pages = [p for p in PAGES + RESULT_PAGES + ["/404.html"] if p not in pages]
 
     # G03 - the unchanged files; no retired art.
     retired = [f for f in files if os.path.basename(f).startswith("coin") or f.endswith("ptable-fragment.webp")]
@@ -352,30 +419,67 @@ def run_gates(args, dist, tmp):
         if len(diff) != 1 or not new[diff[0]].strip().startswith("Content-Security-Policy:"):
             problems.append("diff vs --ref is not the CSP line alone (lines %s)" % diff)
     gate("G04", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
-         "_headers = the expected 10 LF lines; CSP = target = scan_live.sh constant%s"
+         "_headers = the expected 10 LF lines; CSP = target (form-action 'self' mailto:) = scan_live.sh constant%s"
          % ("; diff vs --ref = the CSP line only" if args.ref else ""))
 
-    # G05 - fonts.
-    problems = []
-    for u in re.findall(r"url\(\s*['\"]?([^'\")\s]*)", css):
+    # G05 - fonts: exactly the four woff2 and their OFL texts; named, preloaded; no other face.
+    problems, pending = [], []
+    tok_fonts = []
+    with open(os.path.join(TOOLS, "tokens.json"), encoding="utf-8") as fh:
+        tok_fonts = sorted(os.path.basename(f["file"]) for f in json.load(fh)["type"]["fonts"])
+    if tok_fonts != sorted(FONTS):
+        problems.append("FONTS differs from tokens.json: %s" % tok_fonts)
+    urls = re.findall(r"url\(\s*['\"]?([^'\")\s]*)", css)
+    for u in urls:
         if not u.startswith("/fonts/") or not os.path.isfile(os.path.join(dist, u.lstrip("/"))):
             problems.append("unresolved " + u)
-    woff = [f for f in files if f.endswith(".woff2")]
+    woff = sorted(f for f in files if f.endswith(".woff2"))
+    if woff != sorted("fonts/" + f for f in FONTS):
+        problems.append("woff2 files %s, want the four of tokens.json" % woff)
+    total = 0
     for f in woff:
-        if rb(os.path.join(dist, f))[:4] != b"wOF2":
+        b = rb(os.path.join(dist, f))
+        total += len(b)
+        if b[:4] != b"wOF2":
             problems.append(f + " is not woff2")
-    ofl = [f for f in files if re.match(r"fonts/OFL.*\.txt$", f)]
-    if len(ofl) != 3:
-        problems.append("%d OFL files, want 3" % len(ofl))
+    if total > 204800:
+        problems.append("fonts %d bytes, over 204,800" % total)
+    for f in FONTS:
+        if "/fonts/" + f not in urls:
+            problems.append(f + " not named in site.css")
+    ofl = sorted(f for f in files if re.match(r"fonts/OFL.*\.txt$", f))
+    if ofl != sorted("fonts/" + f for f in OFL):
+        problems.append("OFL files %s, want %s" % (ofl, OFL))
+    for f in ofl:
+        if "SIL OPEN FONT LICENSE Version 1.1" not in rt(os.path.join(dist, f)):
+            problems.append(f + " is not the OFL 1.1 text")
+    for p, t in pages.items():
+        for f in PRELOAD:
+            if '<link rel="preload" href="/fonts/%s" as="font" type="font/woff2" crossorigin>' % f not in t:
+                problems.append("%s: %s not preloaded" % (p, f))
+    faces = set(re.findall(r"@font-face\s*\{[^}]*font-family:\s*\"?([^\";]+)\"?", css))
+    if faces != set(FACES):
+        problems.append("@font-face families %s" % sorted(faces))
+    for v in re.findall(r"font-family\s*:\s*([^;}]+)", css):
+        for fam in v.split(","):
+            fam = fam.strip().strip("\"'")
+            if fam not in FAMILY_OK:
+                problems.append("font family %r" % fam)
     for f in files:
+        if f.endswith((".html", ".css", ".js")):
+            t = rt(os.path.join(dist, f))
+            for face in RETIRED_FACES:
+                if face in t:
+                    problems.append("%s names %s" % (f, face))
         b = rb(os.path.join(dist, f))
         if b"googleapis" in b or b"gstatic" in b:
             problems.append("googleapis/gstatic in " + f)
-    gate("G05", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
-         "%d url(/fonts/...) resolve; %d woff2 start wOF2; 3 OFL files; no googleapis/gstatic anywhere"
-         % (len(re.findall(r"url\(", css)), len(woff)))
+    gate("G05", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
+         "4 woff2 (%d bytes) = tokens.json, each named in site.css; atkinson-400/700 preloaded on %d pages; "
+         "2 OFL 1.1 texts; faces %s; families only the two and their fallbacks; no retired face; no googleapis/gstatic"
+         % (total, len(pages), " + ".join(FACES)))
 
-    # G06 - zero external resource loads.
+    # G06 - zero external resource loads; the forms.
     problems = []
     for f in files:
         if f.endswith(".html") or f.endswith(".css"):
@@ -383,15 +487,28 @@ def run_gates(args, dist, tmp):
             for u in resource_refs(t, f.endswith(".css")):
                 if not local_ref(u):
                     problems.append("%s: %s" % (f, u or "(empty)"))
-            for tag in ("<iframe", "<object", "<embed", "<form"):
+            for tag in ("<iframe", "<object", "<embed"):
                 if tag in t.lower():
                     problems.append("%s: %s" % (f, tag))
+    for p, t in pages.items():
+        forms = re.findall(r"<form\b[^>]*>", t, re.I)
+        if p in FORM_PAGES:
+            if len(forms) != 1 or 'action="/contact/send"' not in forms[0] or 'method="post"' not in forms[0]:
+                problems.append("%s: want one <form action=\"/contact/send\" method=\"post\">, found %s" % (p, forms))
+        elif p == "/score/":
+            if len(forms) != 1 or 'autocomplete="off"' not in forms[0] or "action=" in forms[0] or "method=" in forms[0]:
+                problems.append("/score/: want one <form autocomplete=\"off\"> with no action and no method, found %s" % forms)
+        elif forms:
+            problems.append("%s: <form" % p)
     gate("G06", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "every src/srcset/link href/url()/@import/poster/data is root-relative or theclauditor.ai; no iframe/object/embed/form")
+         "every src/srcset/link href/url()/@import/poster/data is root-relative or theclauditor.ai; no iframe/object/embed; "
+         "<form> only on %s (post to /contact/send)%s" % (" and ".join(p for p in FORM_PAGES if p in pages),
+                                                         " and once on /score/ (autocomplete off)" if "/score/" in pages else ""))
 
     # G07 - external anchors.
     problems = [sp_clash] if sp_clash else []
     sp_host = re.sub(r"^https://([^/]+).*$", r"\1", sp_url) if sp_url else ""
+    seen = {}
     for p, t in pages.items():
         allowed = set(SITE_HOSTS) | PAGE_HOSTS.get(p, set())
         if p == "/proof/":
@@ -404,27 +521,37 @@ def run_gates(args, dist, tmp):
                     problems.append("%s: %s" % (p, u))
             elif re.match(r"https?://", u):
                 host = re.sub(r"^https?://([^/?#]+).*$", r"\1", u)
+                seen.setdefault(p, set()).add(host)
                 if host not in allowed or not u.startswith("https://"):
                     problems.append("%s: %s" % (p, u))
     if "/proof/" in pages:
         for h in SCANNER_HOSTS:
             if "https://" + h not in pages["/proof/"]:
                 problems.append("/proof/ lacks a %s link" % h)
+    listing = "; ".join("%s: %s" % (p, " ".join(sorted(h))) for p, h in sorted(seen.items())) or "none"
     gate("G07", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "external anchors: github.com and bryankemler.com on every page; scanner hosts on /proof/ only; "
-         "php.net and wiz.io on / only; Anthropic's hosts on /ai-use/ only; Security+ host %s"
-         % (sp_host or "not set"))
+         "external anchors allowed per page; every mail link is mailto:hello@theclauditor.ai; hosts linked: " + listing)
 
     # G08 - scripts and styles.
     problems = []
-    tag = '<script src="/assets/theme.js"></script>'
+    score_js = os.path.join(dist, "assets", "score.js")
     for p, t in pages.items():
         if re.search(r"\sstyle\s*=", t, re.I):
             problems.append(p + " style=")
         if re.search(r"<style", t, re.I):
             problems.append(p + " <style")
-        if len(re.findall(r"<script", t, re.I)) != 1 or not re.search(re.escape(tag) + r"\s*</head>", t):
-            problems.append(p + " script is not the single theme.js tag ending <head>")
+        tags = re.findall(r"<script\b[^>]*>", t, re.I)
+        lds = [x for x in tags if x == '<script type="application/ld+json">']
+        execs = [x for x in tags if x not in lds]
+        if p == "/score/":
+            hx = hashlib.sha256(rb(score_js)).hexdigest()[:12] if os.path.isfile(score_js) else "missing"
+            tag = '<script src="/assets/score.js?v=%s"></script>' % hx
+        else:
+            tag = '<script src="/assets/theme.js"></script>'
+        if len(execs) != 1 or not re.search(re.escape(tag) + r"\n</head>", t):
+            problems.append(p + " script is not the single %s tag on the last line of <head>" % tag)
+        if len(lds) != (1 if p == "/" else 0):
+            problems.append("%s: %d JSON-LD blocks" % (p, len(lds)))
         if re.search(r"<[^>]*\son[a-z]+\s*=", t, re.I):
             problems.append(p + " inline handler")
         if "javascript:" in t.lower():
@@ -435,14 +562,17 @@ def run_gates(args, dist, tmp):
     tj = os.path.join(dist, "assets", "theme.js")
     if os.path.isfile(tj):
         js = rt(tj)
-        if len(rb(tj)) > 1536:
-            problems.append("theme.js is %d bytes" % len(rb(tj)))
+        if len(rb(tj)) > THEME_MAX:
+            problems.append("theme.js is %d bytes, over %d" % (len(rb(tj)), THEME_MAX))
+        if any(ord(c) > 127 for c in js):
+            problems.append("theme.js is not ASCII")
         problems += ["theme.js has " + s for s in THEME_FORBIDDEN if s in js]
     else:
         problems.append("theme.js missing")
     gate("G08", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "%d pages: style= 0, <style 0, one theme.js tag last in <head>, no handlers, no javascript:; theme.js %d bytes, 0 forbidden strings; coin 0"
-         % (len(pages), len(rb(tj))))
+         "%d pages: style= 0, <style 0, one executable script on the last line of <head>, JSON-LD on / only, "
+         "no handlers, no javascript:; theme.js %d bytes (cap %d), ASCII, 0 forbidden strings; coin 0"
+         % (len(pages), len(rb(tj)), THEME_MAX))
 
     # G09 - no relative asset paths.
     problems = []
@@ -453,41 +583,45 @@ def run_gates(args, dist, tmp):
     gate("G09", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
          "every src/href is root-absolute, #fragment, https:// or mailto:")
 
-    # G10 - forbidden strings, then the anchors.
+    # G10 - forbidden strings, then the anchors from the ledger.
     problems = []
     for p, t in norms.items():
+        # check-back 1, item 1: with --staging, only the [B-SLOT] inside its data-proposal="b-slot" element
+        tt = re.sub(r'(<[^>]*\sdata-proposal="b-slot"[^>]*>)\s*\[B-SLOT\]', r"\1", t) if args.staging else t
         for s in FORBIDDEN:
-            if s in t:
+            if s in tt:
                 problems.append("%s: %s" % (p, s))
         for s in FORBIDDEN_CI:
-            if s.lower() in t.lower():
+            if s.lower() in tt.lower():
                 problems.append("%s: %s" % (p, s))
         if p != "/proof/" and "Run your own scan" in t:
             problems.append(p + ": Run your own scan")
+        if "former litigator" in t.lower():
+            problems.append(p + ": the credential phrase that is not for this site")
     plists, plits = private_literals()
     for p, t in norms.items():
         for i, s in enumerate(plits):
             if s.lower() in t.lower():
                 problems.append("%s: private denylist entry %d" % (p, i + 1))
     gate("G10", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "0 forbidden strings across %d pages (%d public, %d case-insensitive, %d private); 'Run your own scan' only on /proof/"
-         % (len(pages), len(FORBIDDEN), len(FORBIDDEN_CI), len(plits)))
+         "0 forbidden strings across %d pages (%d public, %d case-insensitive, %d private)%s; 'Run your own scan' only on /proof/"
+         % (len(pages), len(FORBIDDEN), len(FORBIDDEN_CI), len(plits),
+            " ([B-SLOT] left to G32: staging)" if args.staging else ""))
     if not plists:
         gate("G10", "INFO", "no private denylist here (as in CI): internal names not checked by this run")
-    if not copy_text:
-        gate("G10-anchors", "SKIP", "no --copy")
+    if not ledger_text:
+        gate("G10-anchors", "SKIP", "no --ledger")
     else:
-        problems, n = [], 0
+        problems, pending, n = [], [], 0
         for p, lines in sorted(anchors.items()):
             if p not in texts:
-                problems.append("%s: page not built (%d anchors)" % (p, len(lines)))
+                (pending if p in PENDING else problems).append("%s: page not built (%d anchors)" % (p, len(lines)))
                 continue
             for line in lines:
                 n += 1
                 if norm(line) not in texts[p]:
                     problems.append("%s: missing %r" % (p, line))
-        gate("G10-anchors", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-             "%d anchor lines from COPY present on %d pages" % (n, len(anchors)))
+        judge("G10-anchors", problems, pending, "%d anchor lines from the ledger present on %d pages" % (n, len(anchors)))
 
     # G11 - required strings.
     req = [("/about/", "nothing on this site is legal advice", False),
@@ -495,15 +629,18 @@ def run_gates(args, dist, tmp):
            ("/how-we-work/", "It is not affiliated with, endorsed by or in partnership with Anthropic.", False),
            ("/proof/", "No affiliation with Anthropic", False),
            ("/", "We assess only systems the client owns or is authorized to control", False),
+           ("/", CREDENTIAL, False),
            ("/how-we-work/", "We assess only systems the client owns or is authorized to control", False),
            ("/about/", "former civil trial lawyer", True),
            ("/about/", "valid through June 2029", False),
            ("/proof/", "earned June 2026, valid through June 2029", False),
+           # check-back 3 item 4: the repository link left the footer (R22); it lives on / (the ledger) and /proof/
+           ("/", 'href="%s"' % REPO_URL, False),
            ("/proof/", 'href="%s"' % REPO_URL, False)]
-    problems = []
+    problems, pending = [], []
     for p, s, ci in req:
         if p not in pages:
-            problems.append("%s not built (%s)" % (p, s[:40]))
+            (pending if p in PENDING else problems).append("%s not built (%s)" % (p, s[:40]))
         elif s.startswith("href="):
             if s not in pages[p]:
                 problems.append("%s lacks %s" % (p, s))
@@ -514,17 +651,20 @@ def run_gates(args, dist, tmp):
     for p, t in pages.items():
         foot = re.search(r"<footer\b.*?</footer>", t, re.S)
         ft = foot.group(0) if foot else ""
-        for s in ("Nothing on this site is legal advice.", 'href="/security-policy/"', 'href="%s"' % REPO_URL):
-            if s not in ft:
-                problems.append("%s footer lacks %s" % (p, s))
+        if LEGAL not in strip_tags(ft) or 'href="/security-policy/"' not in ft:
+            problems.append("%s footer lacks the legal line or the security policy link" % p)
         if sum(1 for s in TRUSTLINES if s in ft) != 1:
             problems.append("%s footer lacks one of the two trustlines" % p)
-    gate("G11", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "required statements present on their pages and in every footer")
+        for m in re.finditer(r"CompTIA Security\+ · ", texts[p]):
+            if not texts[p][m.start():].startswith(CREDENTIAL):
+                problems.append("%s: credential line not exact" % p)
+    judge("G11", problems, pending,
+          "required statements present; every footer carries the legal line and one approved trustline; "
+          "the credential line is exact wherever it appears")
 
-    # G12 - links, nav and footer.
-    problems = []
-    navs, foots = {}, {}
+    # G12 - links, nav, header and footer.
+    problems, pending = [], []
+    heads, foots = {}, {}
     for p, t in pages.items():
         for u in re.findall(r"\shref=\"(/[^\"]*)\"", t):
             if u.startswith("//"):
@@ -535,7 +675,7 @@ def run_gates(args, dist, tmp):
             if target.endswith("/") or os.path.isdir(fp):
                 fp = os.path.join(fp, "index.html")
             if not os.path.isfile(fp):
-                problems.append("%s -> %s missing" % (p, u))
+                (pending if pend(target) else problems).append("%s -> %s missing" % (p, u))
             elif frag and frag not in ids_in(rt(fp)):
                 problems.append("%s -> %s: no id %s" % (p, u, frag))
         for frag in re.findall(r"\shref=\"#([^\"]*)\"", t):
@@ -555,16 +695,23 @@ def run_gates(args, dist, tmp):
         got = t.count('aria-current="page"')
         if got != want:
             problems.append("%s: aria-current x%d, want %d" % (p, got, want))
-        nv = re.search(r'<a class="skip".*?</nav>', t, re.S)
+        hd = re.search(r'<a class="skip".*?</header>', t, re.S)
         ft = re.search(r"<footer\b.*?</footer>", t, re.S)
-        navs[p] = nv.group(0).replace(' aria-current="page"', "") if nv else ""
+        heads[p] = hd.group(0).replace(' aria-current="page"', "") if hd else ""
         foots[p] = ft.group(0) if ft else ""
-    if len(set(navs.values())) > 1:
-        problems.append("nav markup differs between pages")
+        if args.src:
+            nav_src = rt(os.path.join(args.src, "partials", "nav.html"))
+            if any(seg.strip() and seg not in t for seg in nav_src.split("{{NAV_LINKS}}")):
+                problems.append(p + ": header is not partials/nav.html")
+            if rt(os.path.join(args.src, "partials", "footer.html")) not in t:
+                problems.append(p + ": footer is not partials/footer.html")
+    if len(set(heads.values())) > 1:
+        problems.append("header markup differs between pages")
     if len(set(foots.values())) > 1:
         problems.append("footer markup differs between pages")
-    gate("G12", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "every internal href resolves (fragments included); nav lists identical and in order; aria-current right; nav and footer identical on %d pages" % len(pages))
+    judge("G12", problems, pending,
+          "every internal href resolves (fragments included); nav lists identical and in order; aria-current right; "
+          "header and footer identical on %d pages%s" % (len(pages), " and equal to the partials" if args.src else ""))
 
     # G13 - page basics.
     problems = []
@@ -575,6 +722,14 @@ def run_gates(args, dist, tmp):
         for s, want in checks:
             if t.count(s) != want:
                 problems.append("%s: %s x%d" % (p, s, t.count(s)))
+        if not re.search(r"<head>\n<meta charset=\"utf-8\">\n", t):
+            problems.append(p + ": charset is not the first line of <head>")
+        ref = '<meta charset="utf-8">\n<meta name="referrer" content="no-referrer">\n'
+        if (p == "/score/") != (ref in t) or t.count('name="referrer"') != (1 if p == "/score/" else 0):
+            problems.append(p + ": referrer meta (on /score/ only, right after charset)")
+        if t.count('<meta name="robots" content="noindex">') != (1 if p in RESULT_PAGES else 0) \
+                or t.count('name="robots"') != (1 if p in RESULT_PAGES else 0):
+            problems.append(p + ": robots noindex (on the two result pages only)")
         if len(re.findall(r"<h1[\s>]", t)) != 1:
             problems.append(p + ": h1 count")
         title = re.search(r"<title>(.*?)</title>", t, re.S)
@@ -602,40 +757,42 @@ def run_gates(args, dist, tmp):
         if t.count("<details") != len(re.findall(r"<details[^>]*>\s*<summary", t)):
             problems.append(p + ": details without summary")
     gate("G13", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "%d pages: lang, charset, viewport, one h1, one main, title + description%s, canonical, og:*, skip link first, img alt, details summary"
+         "%d pages: lang, charset first, viewport, one h1, one main, title + description%s, canonical, og:*, "
+         "skip link first, img alt, details summary; referrer meta on /score/ only; noindex on the two result pages only"
          % (len(pages), " = COPY" if copy_text else ""))
 
     # G14 - sitemap, robots, 404.
-    problems = []
+    problems, pending = [], []
     sm = rt(os.path.join(dist, "sitemap.xml")) if os.path.isfile(os.path.join(dist, "sitemap.xml")) else ""
     locs = re.findall(r"<loc>([^<]*)</loc>", sm)
     mods = set(re.findall(r"<lastmod>([^<]*)</lastmod>", sm))
-    if sorted(locs) != sorted(ORIGIN + p for p in PAGES):
-        problems.append("sitemap has %d of the %d pages" % (len([l for l in locs if l[len(ORIGIN):] in PAGES]),
-                                                           len(PAGES)))
+    want = [ORIGIN + p for p in PAGES]
+    extra = sorted(set(locs) - set(want))
+    lacking = sorted(set(want) - set(locs))
+    if extra:
+        problems.append("sitemap lists %s" % extra)
+    for l in lacking:
+        (pending if l[len(ORIGIN):] in PENDING else problems).append("sitemap lacks " + l[len(ORIGIN):])
     bd = args.build_date
     if len(mods) != 1 or (bd and mods != {bd}) or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) for x in mods):
         problems.append("lastmod %s, build date %s" % (sorted(mods), bd))
     bd = bd or (sorted(mods)[0] if len(mods) == 1 else None)
     rob = rb(os.path.join(dist, "robots.txt")) if os.path.isfile(os.path.join(dist, "robots.txt")) else b""
     if rob.decode("utf-8", "replace") != ROBOTS_EXPECTED:
-        problems.append("robots.txt differs from COPY 9.2")
-    if copy_text:
-        m = re.search(r"### 9\.2 .*?\n```\n(.*?)```", copy_text, re.S)
-        if not m or m.group(1) != ROBOTS_EXPECTED:
-            problems.append("COPY 9.2 robots block differs from the checker's copy")
+        problems.append("robots.txt differs from the expected file")
     if "/404.html" not in pages:
-        problems.append("404.html missing")
-    gate("G14", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
-         "sitemap.xml: the %d pages, lastmod %s; robots.txt = COPY 9.2; 404.html present" % (len(PAGES), bd))
+        (pending if "/404.html" in PENDING else problems).append("404.html missing")
+    judge("G14", problems, pending, "sitemap.xml: the %d pages, lastmod %s; robots.txt as expected; 404.html present"
+          % (len(PAGES), bd))
 
     # G15 - the file allowlist.
     litter = [f for f in files if re.search(r"(^|/)(\.DS_Store|__MACOSX|\._|\.smbdelete)", f)]
     extra = sorted(set(files) - set(ALLOWLIST))
     lacking = sorted(set(ALLOWLIST) - set(files))
-    ok = not (litter or extra or lacking)
-    gate("G15", "PASS" if ok else "FAIL", "%d files = the %d-file allowlist exactly" % (len(files), len(ALLOWLIST))
-         if ok else "extra: %s; missing: %s; litter: %s" % (extra or "-", lacking or "-", litter or "-"))
+    problems = (["extra: %s" % extra] if extra else []) + (["litter: %s" % litter] if litter else [])
+    problems += ["missing: " + f for f in lacking if not pend(f)]
+    judge("G15", problems, ["missing (pending): " + " ".join(f for f in lacking if pend(f))] if any(pend(f) for f in lacking) else [],
+          "%d files = the %d-file allowlist exactly" % (len(files), len(ALLOWLIST)))
 
     # G16 - the zip.
     if not args.zip:
@@ -653,11 +810,13 @@ def run_gates(args, dist, tmp):
         except Exception as e:  # html.parser rarely raises; any raise is a FAIL
             problems.append("%s: %s" % (p, e))
             continue
-        for tg in ("section", "div", "table", "details", "ul", "main", "nav", "footer"):
+        for tg in ("section", "div", "table", "details", "ul", "ol", "main", "nav", "footer", "header", "form",
+                   "fieldset", "figure", "svg"):
             if tc.opens.get(tg, 0) != tc.closes.get(tg, 0):
                 problems.append("%s: <%s> %d open, %d closed" % (p, tg, tc.opens.get(tg, 0), tc.closes.get(tg, 0)))
     gate("G18", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "%d pages parse; section/div/table/details/ul/main/nav/footer balanced" % len(pages))
+         "%d pages parse; section/div/table/details/ul/ol/main/nav/footer/header/form/fieldset/figure/svg balanced"
+         % len(pages))
     tidy = shutil.which("tidy")
     if tidy:
         noisy = []
@@ -675,7 +834,8 @@ def run_gates(args, dist, tmp):
 
     # G22 - the sample report.
     if "/sample-report/" not in texts:
-        gate("G22", "FAIL", "/sample-report/ not built")
+        judge("G22", [] if "/sample-report/" in PENDING else ["/sample-report/ not built"],
+              ["/sample-report/ not built yet"] if "/sample-report/" in PENDING else [], "")
     else:
         mn = re.search(r'<main id="main">.*?</main>', pages["/sample-report/"], re.S)
         t = strip_tags(mn.group(0)) if mn else ""
@@ -687,8 +847,359 @@ def run_gates(args, dist, tmp):
              % (sorted(doms), n_fic, n_sam, n_par, (" — other domains: %s" % problems) if problems else ""))
 
     g24(css)
+    g26(args, dist)
+    g27(pages)
+    g28(args, pages)
+    g29(pages)
+    g30(pages, texts, dist)
+    g31(args, dist)
+    g32(args, pages)
     if missing_pages:
         gate("INFO", "INFO", "pages not in this build: " + ", ".join(missing_pages))
+
+
+def g26(args, dist):
+    """The Score's script: the cap, ASCII, theme.js first byte for byte, then no forbidden string."""
+    sj, tj = os.path.join(dist, "assets", "score.js"), os.path.join(dist, "assets", "theme.js")
+    if not os.path.isfile(sj):
+        judge("G26", [] if pend("/score/") else ["assets/score.js missing"],
+              ["assets/score.js not built yet"] if pend("/score/") else [], "")
+        return
+    b, theme = rb(sj), rb(tj) if os.path.isfile(tj) else b""
+    problems = []
+    if len(b) > SCORE_MAX:
+        problems.append("score.js is %d bytes, over %d" % (len(b), SCORE_MAX))
+    if any(c > 127 for c in b):
+        problems.append("score.js is not ASCII")
+    if not theme or not b.startswith(theme):
+        problems.append("score.js does not begin with assets/theme.js byte for byte")
+    rest = b[len(theme):].decode("ascii", "replace")
+    hits = [s for s in SCORE_FORBIDDEN if s in rest]
+    if hits:
+        problems.append("after the theme.js prefix: " + ", ".join(hits))
+    src_note = ""
+    if args.src:
+        parts = [os.path.join(args.src, f) for f in SCORE_SOURCES]
+        if all(os.path.isfile(f) for f in parts):
+            if b"\n".join(rb(f) for f in parts) != b:
+                problems.append("score.js is not the four sources concatenated (theme.js, questions.js, score.module.js, score-page.js)")
+            src_note = "; = the four sources concatenated"
+        else:
+            problems.append("a source of score.js is missing under --src")
+    gate("G26", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
+         "assets/score.js %d bytes (cap %d), ASCII, begins with theme.js (%d bytes) byte for byte, then 0 of %d forbidden strings%s; sha256 %s"
+         % (len(b), SCORE_MAX, len(theme), len(SCORE_FORBIDDEN), src_note, sha(b)))
+
+
+def g27(pages):
+    """/score/'s structure."""
+    t = pages.get("/score/")
+    if t is None:
+        judge("G27", [] if pend("/score/") else ["/score/ not built"], ["/score/ not built yet"] if pend("/score/") else [], "")
+        return
+    problems = []
+    forms = re.findall(r"<form\b[^>]*>", t)
+    if len(forms) != 1 or 'autocomplete="off"' not in forms[0] or "action=" in forms[0] or "method=" in forms[0]:
+        problems.append("forms %s" % forms)
+    fs = re.findall(r"<fieldset\b[^>]*>", t)
+    dq = [f for f in fs if "data-q=" in f]
+    with_legend = len(re.findall(r"<fieldset\b[^>]*>\s*<legend>", t))
+    if len(fs) != 55 or len(dq) != 54 or with_legend != 55:
+        problems.append("fieldsets %d (data-q %d, with a legend first %d), want 55 (54, 55)" % (len(fs), len(dq), with_legend))
+    inputs = re.findall(r"<input\b[^>]*>", t)
+    if not inputs or any('type="radio"' not in i for i in inputs):
+        problems.append("an <input> that is not type=\"radio\"")
+    if t.count('aria-live="polite"') != 1 or t.count("aria-live") != 1:
+        problems.append("aria-live x%d (polite x%d), want one polite" % (t.count("aria-live"), t.count('aria-live="polite"')))
+    if t.count("<meter") != 6:
+        problems.append("<meter x%d, want 6" % t.count("<meter"))
+    maps = re.findall(r'<svg class="map"[^>]*>.*?</svg>', t, re.S)
+    if len(maps) != 2 or any('role="img"' not in m.split(">", 1)[0] or m.count("<line") != 6 for m in maps):
+        problems.append("maps %d, lines %s" % (len(maps), [m.count("<line") for m in maps]))
+    if re.search(r"\sstyle\s*=", t):
+        problems.append("style=")
+    judge("G27", problems, [], "/score/: one <form autocomplete=\"off\"> (no action, no method); 55 fieldsets (54 questions + the "
+          "track picker), each opening with its legend; %d inputs, all radios; one aria-live=\"polite\"; 6 meters; 2 maps "
+          "(role=\"img\"), 6 lines each; no style=" % len(inputs))
+
+
+class Segments(HTMLParser):
+    """Text segments: a block element (every tag but the inline ones) starts and ends a segment."""
+    INLINE = {"a", "strong", "em", "b", "i", "abbr", "q"}
+
+    def __init__(self):
+        HTMLParser.__init__(self, convert_charrefs=True)
+        self.out, self.buf = [], []
+
+    def flush(self):
+        s = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+        if s:
+            self.out.append(s)
+        self.buf = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.INLINE:
+            self.flush()
+
+    def handle_endtag(self, tag):
+        if tag not in self.INLINE:
+            self.flush()
+
+    def handle_data(self, data):
+        self.buf.append(data)
+
+
+def fold(s):
+    return re.sub(r"\s+", " ", s.replace("‘", "'").replace("’", "'")
+                  .replace("“", '"').replace("”", '"')).strip()
+
+
+def g28(args, pages):
+    """/score/'s words: every segment of <main> traced to section 16 of the signed sheet (N13 folding)."""
+    if not args.sheet:
+        gate("G28", "SKIP", "no --sheet (the Score's words are checked beside the sheet only)")
+        return
+    t = pages.get("/score/")
+    if t is None:
+        judge("G28", [] if pend("/score/") else ["/score/ not built"], ["/score/ not built yet"] if pend("/score/") else [], "")
+        return
+    sys.path.insert(0, TOOLS)
+    import gen_score
+    try:
+        model = gen_score.parse(args.sheet)
+    except (gen_score.SheetError, OSError) as e:
+        gate("G28", "FAIL", "the sheet does not parse: %s" % str(e)[:160])
+        return
+    S = model["strings"]
+    never = set(model["retired"]) | set(model["klines"]) | {"CORE-H", "CORE-S", "NODES-H", "NODES-S", "RETIRED", "TJ1", "TJ2"}
+    known = set(fold(v["text"]) for k, v in S.items() if k not in never)
+    for tr in model["tracks"].values():
+        for sec in tr["sections"]:
+            known |= {fold(sec["label"]), fold(sec["question"])}
+        for q in tr["questions"]:
+            known |= {fold(q["text"]), fold(q["why"])} | set(fold(o[2]) for o in q["options"])
+            if q["na"]:
+                known.add(fold(q["na_label"]))
+    pats = []
+    for k in ("P05", "P07", "P13b", "P15", "P25", "P26", "HS2", "HS3", "DL2", "GD1", "B16", "X20", "MA2", "MA3", "MA4"):
+        if k in S and k not in never:
+            x = fold(S[k]["text"])
+            if k in ("MA2", "MA3", "MA4"):
+                x = re.escape(x[:x.index(": ") + 2]) + ".+"
+            else:
+                x = re.escape(x)
+                x = re.sub(r"[0-9]+", r"[0-9]+", x)
+                for a, b in (("<code>", "[a-z0-9-]{1,32}"), ("<Section>", ".+"), ("\\{total\\}", "[0-9]+"),
+                             ("\\{band\\}", ".+"), ("\\{total}", "[0-9]+"), ("\\{band}", ".+")):
+                    x = x.replace(re.escape(a) if a.startswith("<") else a, b)
+            pats.append(re.compile("^" + x + "$"))
+    main = re.search(r'<main id="main">(.*?)</main>', t, re.S)
+    seg = Segments()
+    seg.feed(main.group(1) if main else "")
+    seg.close()
+    punct = re.compile(r"^[\s\"':;,.()\[\]·—–→-]+$")
+    bracket = re.compile(r"^\[([0-9]+|%s)\]$" % "|".join(re.escape(k) for k in sorted(known, key=len, reverse=True)))
+    unmatched = []
+    for s in seg.out:
+        f = fold(s)
+        if f in known or re.fullmatch(r"[0-9]+", f) or punct.match(f) or bracket.match(f) or any(p.match(f) for p in pats):
+            continue
+        unmatched.append(f)
+    m = re.search(r"```anchors /score/\n(.*?)\n```", rt(args.sheet), re.S)
+    anchors = [l.strip() for l in m.group(1).splitlines() if l.strip()] if m else []
+    text = fold(strip_tags(t))
+    missing = [a for a in anchors if fold(a) not in text]
+    problems = (["unmatched %r" % u[:90] for u in unmatched[:6]] + ["anchor missing %r" % a[:60] for a in missing]
+                + ([] if anchors else ["no anchors /score/ fence in the sheet"]))
+    gate("G28", "FAIL" if problems else "PASS",
+         "; ".join(problems) + "; %d unmatched" % len(unmatched) if problems else
+         "/score/ <main>, templates included: %d text segments, each a section 16 string (sha256 %s), a pattern line, a number, "
+         "a bracket token or punctuation; %d of %d anchors present; 0 unmatched" % (len(seg.out), model["sha256"], len(anchors) - len(missing), len(anchors)))
+
+
+ATTR_RE = re.compile(r'([a-zA-Z0-9-]+)(?:="([^"]*)")?')
+
+
+def attrs(tag):
+    inner = re.sub(r"^<\w+|/?>$", "", tag)
+    return dict((k, v if v is not None else "") for k, v in ATTR_RE.findall(inner))
+
+
+def g29(pages):
+    """The contact form: the same fields on / and /contact/, each labelled; the hidden helpers."""
+    problems, pending, sigs = [], [], {}
+    want = {"name": ("text", True), "email": ("email", True), "for": ("radio", True), "message": ("textarea", False),
+            "urgent": ("checkbox", False), "website": ("text", False), "t": ("hidden", False),
+            "score": ("hidden", False)}
+    for p in FORM_PAGES:
+        if p not in pages:
+            (pending if p in PENDING else problems).append(p + " not built")
+            continue
+        m = re.search(r'<form class="form" action="/contact/send" method="post">(.*?)</form>', pages[p], re.S)
+        if not m:
+            problems.append(p + ": the form is missing")
+            continue
+        body = m.group(1)
+        labels_for = set(re.findall(r'<label for="([^"]+)"', body))
+        wrapped = re.findall(r'<label class="ch[^"]*"><input\b[^>]*>', body)
+        fields = []
+        for tag in re.findall(r"<(?:input|textarea)\b[^>]*>", body):
+            a = attrs(tag)
+            kind = "textarea" if tag.startswith("<textarea") else a.get("type", "text")
+            fields.append((a.get("name", ""), kind, "required" in a, a))
+            labelled = a.get("id") in labels_for or any(tag in w for w in wrapped) or kind == "hidden"
+            if not labelled:
+                problems.append("%s: %s has no label" % (p, a.get("name")))
+        names = {}
+        for n, kind, req, a in fields:
+            names.setdefault(n, set()).add((kind, req))
+        for n, (kind, req) in want.items():
+            if names.get(n) != {(kind, req)}:
+                problems.append("%s: field %s is %s, want %s%s" % (p, n, sorted(names.get(n, [])), kind,
+                                                                   " required" if req else ""))
+        extra = sorted(set(names) - set(want))
+        if extra:
+            problems.append("%s: other fields %s" % (p, extra))
+        radios = sorted(a.get("value") for n, k, r, a in fields if n == "for")
+        if radios != ["business", "family", "other"]:
+            problems.append("%s: for = %s" % (p, radios))
+        urg = [a for n, k, r, a in fields if n == "urgent"]
+        if not urg or urg[0].get("value") != "yes":
+            problems.append(p + ": urgent value")
+        hp = [a for n, k, r, a in fields if n == "website"]
+        if not hp or hp[0].get("data-1p-ignore") is None or hp[0].get("data-lpignore") != "true" \
+                or hp[0].get("autocomplete") != "off" or hp[0].get("tabindex") != "-1" \
+                or '<label for="%s">Leave this empty</label>' % hp[0].get("id") not in body \
+                or not re.search(r'<div class="hp">\s*<label for="%s">' % re.escape(hp[0].get("id", "")), body):
+            problems.append(p + ": the honeypot (label, data-1p-ignore, data-lpignore, autocomplete off, tabindex -1, class hp)")
+        for n, k, r, a in fields:
+            if n == "name" and a.get("autocomplete") != "name":
+                problems.append(p + ": name autocomplete")
+            if n == "email" and (a.get("autocomplete") != "email" or not a.get("aria-describedby")):
+                problems.append(p + ": email autocomplete or help")
+        sigs[p] = sorted((n, k, r, a.get("value", "")) for n, k, r, a in fields)
+    if len(set(map(str, sigs.values()))) > 1:
+        problems.append("the forms on / and /contact/ differ")
+    judge("G29", problems, pending, "the form on %s: name, email, for (3 tiles), message, urgent; required on 3; "
+          "every field labelled; honeypot 'website' with its label and attributes; hidden t and score; the forms are identical"
+          % " and ".join(sigs))
+
+
+def g30(pages, texts, dist):
+    """The one JSON-LD block: on / only; a ProfessionalService with a Person; nothing the pages don't say."""
+    problems, pending = [], []
+    if "/" not in pages:
+        judge("G30", ["/ not built"], [], "")
+        return
+    blocks = re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', pages["/"], re.S)
+    if len(blocks) != 1:
+        judge("G30", ["/ has %d JSON-LD blocks" % len(blocks)], [], "")
+        return
+    try:
+        data = json.loads(blocks[0])
+    except ValueError as e:
+        judge("G30", ["JSON-LD does not parse: %s" % e], [], "")
+        return
+    alltext = " ".join(texts.values())
+    hrefs = set()
+    for t in pages.values():
+        hrefs |= set(re.findall(r'\shref="([^"]+)"', t))
+    found = {"ProfessionalService": data.get("@type") == "ProfessionalService", "Person": False}
+    n = [0]
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("@type") == "Person":
+                found["Person"] = True
+            for k, v in o.items():
+                if k.startswith("@"):
+                    continue
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str):
+            n[0] += 1
+            if re.match(r"https?://", o):
+                path = o[len(ORIGIN):] if o.startswith(ORIGIN + "/") else None
+                if not (o in hrefs or (path is not None and path in hrefs)):
+                    problems.append("address not linked by the pages: " + o)
+            elif "@" in o and " " not in o:
+                if "mailto:" + o not in hrefs:
+                    problems.append("mail address not linked: " + o)
+                if o not in alltext:
+                    problems.append("mail address not on the pages: %r" % o)
+            elif o not in alltext:
+                problems.append("text not on the pages: %r" % o)
+    walk(data)
+    for k, v in found.items():
+        if not v:
+            problems.append("no " + k)
+    judge("G30", problems, pending, "one JSON-LD block on /: a ProfessionalService with a Person; %d values, each on the "
+          "pages; every address one the pages link" % n[0])
+
+
+def g31(args, dist):
+    """The endpoint's source (Leg 3 writes it): the header constant equals _headers; one outside host."""
+    if not args.functions:
+        gate("G31", "SKIP", "no --functions")
+        return
+    f = os.path.join(args.functions, "contact", "send.js")
+    if not os.path.isfile(f):
+        gate("G31", "FAIL", "functions/contact/send.js missing")
+        return
+    js, problems = rt(f), []
+    m = re.search(r"// HEADERS START\n(.*?)\n\s*// HEADERS END", js, re.S)
+    pairs = re.findall(r'\[\s*"([^"]+)",\s*"([^"]*)"\s*\]', m.group(1)) if m else []
+    # Check-back 1 item 14: only the indented "Name: value" lines of the built _headers; a "!" line
+    # is a header the Function never sets.
+    hfile = os.path.join(dist, "_headers")
+    htext = rt(hfile) if os.path.isfile(hfile) else HEADERS_EXPECTED
+    want, removed = [], []
+    for line in htext.splitlines():
+        if not line[:1].isspace() or not line.strip():
+            continue
+        line = line.strip()
+        if line.startswith("!"):
+            removed.append(line[1:].strip())
+            continue
+        k, _, v = line.partition(":")
+        want.append((k.strip(), v.strip()))
+    if not m:
+        problems.append("no // HEADERS START ... // HEADERS END block")
+    elif pairs != want:
+        problems.append("the header constant (between // HEADERS START and // HEADERS END) differs from _headers")
+    for k in removed:
+        if re.search(r'"%s"' % re.escape(k), js, re.I):
+            problems.append("sets %s, which _headers removes" % k)
+    if not re.search(r"^export async function onRequest\(", js, re.M):
+        problems.append("no onRequest handler")
+    hosts = set(re.findall(r"https?://([A-Za-z0-9.-]+)", js)) - {"api.resend.com"}
+    if hosts:
+        problems.append("names hosts %s" % sorted(hosts))
+    for bad in ("Set-Cookie", "eval", "http://"):
+        if bad in js:
+            problems.append("holds %s" % bad)
+    gate("G31", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
+         "send.js: the header constant = _headers (%d lines, %d removed and never set); no host but api.resend.com; "
+         "no Set-Cookie, eval or http://" % (len(want), len(removed)))
+
+
+def g32(args, pages):
+    """Open words: counted on a staging build; none in a release."""
+    marks = {}
+    for p, t in pages.items():
+        for kind in re.findall(r'data-proposal="([^"]+)"', t):
+            marks.setdefault(kind, []).append(p)
+    proof = sum(t.count("PROOF NEEDED") for t in pages.values())
+    bslot = sum(t.count("B-SLOT") for t in pages.values())
+    n = sum(len(v) for v in marks.values())
+    detail = "; ".join("%s x%d (%s)" % (k, len(v), " ".join(sorted(set(v)))) for k, v in sorted(marks.items()))
+    what = "OPEN WORDS %d — %s; PROOF NEEDED x%d; B-SLOT x%d" % (n, detail or "none", proof, bslot)
+    if args.staging:
+        gate("G32", "INFO", what)
+    else:
+        gate("G32", "FAIL" if (n or proof or bslot) else "PASS", what if (n or proof or bslot) else "0 open words")
 
 
 def g16(args, dist, tmp, sp_url):
@@ -704,9 +1215,10 @@ def g16(args, dist, tmp, sp_url):
             problems.append("entries are not root-relative")
         if ".well-known/security.txt" not in entries:
             problems.append(".well-known/ missing from the zip")
-        if entries != ALLOWLIST:
-            problems.append("entries != allowlist (extra %s, missing %s)"
-                            % (sorted(set(entries) - set(ALLOWLIST)), sorted(set(ALLOWLIST) - set(entries))))
+        extra = sorted(set(entries) - set(ALLOWLIST))
+        lacking = [f for f in sorted(set(ALLOWLIST) - set(entries)) if not pend(f)]
+        if extra or lacking:
+            problems.append("entries != allowlist (extra %s, missing %s)" % (extra, lacking))
         compare_to, what = dist, "the checked build"
         if args.src:
             sm = z.read("sitemap.xml").decode("utf-8") if "sitemap.xml" in entries else ""
@@ -716,6 +1228,8 @@ def g16(args, dist, tmp, sp_url):
                    "--build-date", m.group(1) if m else "0000-00-00"]
             if sp_url:
                 cmd += ["--securityplus-url", sp_url]
+            if args.staging:
+                cmd += ["--staging"]
             b = subprocess.run(cmd, capture_output=True, text=True)
             if b.returncode != 0:
                 problems.append("fresh build failed: " + b.stderr.strip()[-160:])
@@ -724,9 +1238,10 @@ def g16(args, dist, tmp, sp_url):
             fp = os.path.join(compare_to, n)
             if not os.path.isfile(fp) or rb(fp) != z.read(n):
                 problems.append("%s differs from %s" % (n, what))
-    gate("G16", "FAIL" if problems else "PASS", "; ".join(problems[:6]) if problems else
-         "unzip -t OK; %d files (byte-equal to %s) + %d directory entries, root-relative; .well-known/ inside"
-         % (len(entries), what, len(dirs)))
+    missing = sorted(f for f in set(ALLOWLIST) - set(entries) if pend(f))
+    judge("G16", problems, ["zip lacks %d files of pending pages: %s" % (len(missing), " ".join(missing))] if missing else [],
+          "unzip -t OK; %d files (byte-equal to %s) + %d directory entries, root-relative; .well-known/ inside"
+          % (len(entries), what, len(dirs)))
 
 
 def g19_g21(args, tmp):
@@ -812,12 +1327,16 @@ def g19_g21(args, tmp):
 
 
 def g24(css):
+    """The look's tokens, dark by default (B, 2026-11-24): two blocks in order, the dark :root first and light only under
+    the stored choice, the 14 roles of tools/tokens.json in each; the device's setting chooses nothing; nothing else colored."""
     problems = []
     body = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    pats = [("light", r":root\s*\{([^}]*)\}", LIGHT, "light dark"),
-            ("dark (device)", r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme=\"light\"\]\)\s*\{([^}]*)\}\s*\}", DARK, "dark"),
-            ("dark (chosen)", r":root\[data-theme=\"dark\"\]\s*\{([^}]*)\}", DARK, "dark"),
+    pats = [("dark (the default)", r":root\s*\{([^}]*)\}", DARK, "dark"),
             ("light (chosen)", r":root\[data-theme=\"light\"\]\s*\{([^}]*)\}", LIGHT, "light")]
+    if re.search(r"prefers-color-scheme", body):
+        problems.append("prefers-color-scheme in the stylesheet: the device's setting must not choose the theme")
+    if re.search(r"\[data-theme=\"dark\"\]", body):
+        problems.append("a [data-theme=\"dark\"] rule: dark is the default and needs none")
     last, spans, parsed = -1, [], {}
     for name, pat, want, scheme in pats:
         m = re.search(pat, body)
@@ -832,47 +1351,63 @@ def g24(css):
                     (d.partition(":") for d in m.group(1).split(";") if d.strip()))
         parsed[name] = decl
         for tok in TOKENS:
-            if decl.get(tok, "").upper() != want[tok].upper():
+            if decl.get(tok, "").lower() != want[tok].lower():
                 problems.append("%s: %s = %s, want %s" % (name, tok, decl.get(tok), want[tok]))
+        colors = [k for k, v in decl.items() if re.match(r"#[0-9A-Fa-f]{3,8}$", v)]
+        if sorted(colors) != sorted(TOKENS):
+            problems.append("%s: color declarations %s are not the 14 roles" % (name, sorted(set(colors) ^ set(TOKENS))))
         if decl.get("color-scheme") != scheme:
             problems.append("%s: color-scheme %r" % (name, decl.get("color-scheme")))
     worst = []
-    for theme, block, ref in (("light", "light", LIGHT), ("dark", "dark (chosen)", DARK)):
-        # contrast is measured on the colors the stylesheet actually carries
-        got = parsed.get(block, {})
-        t = dict((k, got[k] if re.fullmatch(r"#[0-9A-Fa-f]{6}", got.get(k, "")) else ref[k]) for k in TOKENS)
-        for fg in ("--fg", "--muted", "--accent", "--link"):
-            for bg in ("--bg", "--surface", "--raise"):
-                c = contrast(t[fg], t[bg])
+    for theme, ref in (("light", LIGHT), ("dark", DARK)):
+        fgs, bgs = TEXT_ON
+        for fg in fgs:
+            for bg in bgs:
+                c = contrast(ref[fg], ref[bg])
                 worst.append((c, theme, fg, bg))
                 if c < 4.5:
                     problems.append("%s %s on %s = %.2f" % (theme, fg, bg, c))
-        c = contrast("#0A0B0C", t["--accent-fill"])
-        worst.append((c, theme, "#0A0B0C", "--accent-fill"))
-        if c < 4.5:
-            problems.append("%s #0A0B0C on --accent-fill = %.2f" % (theme, c))
+        for fg, bg, floor in (("--on-action", "--action", 4.5), ("--on-action", "--muted", 4.5),
+                              ("--field-line", "--surface", 3.0), ("--field-line", "--ground", 3.0),
+                              ("--focus", "--ground", 3.0), ("--focus", "--surface", 3.0)):
+            c = contrast(ref[fg], ref[bg])
+            if floor == 4.5:
+                worst.append((c, theme, fg, bg))
+            if c < floor:
+                problems.append("%s %s on %s = %.2f (want %.1f)" % (theme, fg, bg, c, floor))
     for s in DROPPED:
         if s in css:
             problems.append("dropped item present: " + s)
-    if css.count("!important") != 1 or not re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}", css):
+    if css.count("!important") != 1 or not re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}", css):
         problems.append("!important x%d (want once, on [hidden])" % css.count("!important"))
     outside = body
     for a, b in reversed(spans):
         outside = outside[:a] + outside[b:]
-    hexes = sorted(set(h.upper() for h in re.findall(r"#[0-9A-Fa-f]{3,8}\b", outside)) - {"#0A0B0C"})
-    if hexes or re.search(r"\b(rgba?|hsla?|oklch|color-mix)\(", outside):
+    hexes = sorted(set(h.lower() for h in re.findall(r"#[0-9A-Fa-f]{3,8}\b", outside)))
+    if hexes or re.search(r"\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color)\(", outside) \
+            or re.search(r":\s*(white|black|red|gray|grey)\b", outside):
         problems.append("raw colors outside the token blocks: %s" % hexes)
+    for v in re.findall(r"font-family\s*:\s*([^;}]+)", body):
+        for fam in v.split(","):
+            if fam.strip().strip("\"'") not in FAMILY_OK:
+                problems.append("font family %r" % fam.strip())
     if re.search(r"box-shadow|animation|@keyframes", body):
         problems.append("box-shadow/animation present")
     for v in re.findall(r"transition:\s*([^;}]*)", body):
         for part in v.split(","):
             bits = part.split()
-            if len(bits) < 2 or bits[0] not in ("color", "background-color") or bits[1] not in ("150ms", ".15s", "0.15s"):
+            if len(bits) < 2 or bits[0] not in ("color", "background-color", "border-color", "transform", "opacity") \
+                    or not re.fullmatch(r"var\(--dur-(fast|base|slow|entrance)\)", bits[1]):
                 problems.append("transition %r" % part.strip())
-    w = min(worst)
+    if not re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*:root\s*\{[^}]*--dur-fast:\s*0ms", body):
+        problems.append("no reduced-motion block setting the durations to 0ms")
+    w = min(worst) if worst else (0, "-", "-", "-")
     gate("G24", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "4 token blocks in order with the A7 values and color-scheme; lowest contrast %.2f (%s %s on %s); no dropped item; one !important; no raw color outside the tokens"
-         % w)
+         "dark by default: 2 token blocks in order (:root dark, [data-theme=\"light\"] light), the 14 roles of tools/tokens.json "
+         "in each, color-scheme right, no prefers-color-scheme; lowest text contrast "
+         "%.2f (%s %s on %s); field edges and focus 3:1 or more; one !important (on [hidden]); no raw color outside "
+         "the tokens; families the two faces and their fallbacks; transitions from the duration tokens, zero under "
+         "reduced motion; no animation" % w)
 
 
 if __name__ == "__main__":

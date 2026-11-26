@@ -5,41 +5,69 @@ path: /contact/
 body_class: page-contact
 -->
 <main id="main">
-
-<section class="hero">
-  <div class="wrap flow">
-    <p class="kicker">Contact</p>
-    <h1>Start a conversation.</h1>
-    <p class="lede">Tell me what you’re trying to protect — I’ll tell you plainly where you stand.</p>
-    <p class="ctas"><a class="btn primary" href="mailto:hello@theclauditor.ai">Write to hello@theclauditor.ai</a></p>
-    <p class="mono">hello@theclauditor.ai</p>
+<div class="wrap">
+  <p class="k contact-top">Contact</p>
+  <h1 class="hero flush">Start a conversation.</h1>
+  <p class="lede narrow">Tell me what you&rsquo;re trying to protect &mdash; I&rsquo;ll tell you plainly where you stand.</p>
+  <div class="c-grid">
+    <div>
+      <form class="form" action="/contact/send" method="post">
+      <div class="carry" data-carry hidden data-head="Ask for your free 15-minute call." data-lead="From your Succession Readiness Score:" data-total="%t, %b." data-bands="Ready|Partway there|Starting out" data-sections="Access|Inventory|Hardening|Instructions|Continuity|AI &amp; agents" data-pair="%s %p of %m" data-sep=" &middot; " data-left-out="AI &amp; agents: left out" data-code="Link code: %c." data-firm="From a link shared by a firm we work with. Link code: %c." data-codes="ctl" data-adviser-codes="" data-max-c="12 12 12" data-max-hf="20 20 28 12 8/4 12/x" data-max-sf="20 20 28 16 16 16/x">
+        <p><strong data-carry-lead></strong> <span data-carry-text></span></p>
+        <button class="lnk" type="button" data-carry-drop>Leave this out</button>
+      </div>
+        <div class="fld">
+          <label for="f-name">Your name</label>
+          <input class="in" id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required data-one-action>
+          <p class="err" id="f-name-err" hidden>Error: Please add your name.</p>
+        </div>
+        <div class="fld">
+          <label for="f-email">Email</label>
+          <p class="small muted help" id="f-email-help">So I can write back. It&rsquo;s never shared.</p>
+          <input class="in" id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="f-email-help">
+          <p class="err" id="f-email-err" hidden>Error: Please add an email address I can reply to, like pat@example.com.</p>
+        </div>
+        <fieldset>
+          <legend>This is for</legend>
+          <div class="chs">
+            <label class="ch"><input type="radio" name="for" value="business" required> A business</label>
+            <label class="ch"><input type="radio" name="for" value="family" required> A family</label>
+            <label class="ch"><input type="radio" name="for" value="other" required> Something else</label>
+          </div>
+          <p class="err" id="f-for-err" hidden>Error: Please choose one.</p>
+        </fieldset>
+        <div class="fld">
+          <label for="f-message">What would you like to protect? <span class="muted small">(optional)</span></label>
+          <ul class="small muted help help-list" id="f-message-help">
+            <li>What you&rsquo;re trying to protect &mdash; a business, a household, a practice.</li>
+            <li>What you have: a website, a mail domain, roughly how many devices and people.</li>
+            <li>Whether anything has already happened. If it has, tick the urgent box below.</li>
+            <li>How you&rsquo;d like to be reached.</li>
+          </ul>
+          <textarea class="in" id="f-message" name="message" maxlength="5000" aria-describedby="f-message-help"></textarea>
+        </div>
+        <label class="ch urgent"><input type="checkbox" name="urgent" value="yes" aria-describedby="f-urgent-help"> Something has already happened &mdash; this is urgent</label>
+        <p class="small muted urgent-help" id="f-urgent-help">Urgent messages get a reply the same business day.</p>
+        <div class="hp">
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" autocomplete="off" tabindex="-1" data-1p-ignore data-lpignore="true">
+        </div>
+        <input type="hidden" name="t" value="">
+        <input type="hidden" name="score" value="">
+        <button class="btn pri" type="submit" data-busy="Sending&hellip;" data-still="Still sending&hellip;">Send to Bryan</button>
+        <p class="small muted note-under">Or write to <a href="mailto:hello@theclauditor.ai">hello@theclauditor.ai</a></p>
+      </form>
+    </div>
+    <div>
+      <h2 class="side-h">What happens next</h2>
+      <p>A reply within three business days, or the same business day if it&rsquo;s urgent. A free 15-minute call. Then a written scope &mdash; what we&rsquo;ll look at, what we won&rsquo;t, and what it costs &mdash; before anything starts.</p>
+      <h2 class="side-h">If it&rsquo;s sensitive</h2>
+      <p>If you&rsquo;d like to write to us in code that only we can read, <a href="/.well-known/pgp-key.txt">our key is here</a> (PGP). Don&rsquo;t send passwords, keys or recovery phrases by email &mdash; we never ask for them and never need them in writing.</p>
+      <h2 class="side-h">If something has already happened</h2>
+      <p><a class="lnk" href="/services/#already-happened">A calm first hour &rarr;</a></p>
+      <h2 class="side-h">The practice</h2>
+      <address>The Clauditor LLC<br>28 Geary Street, Suite 650 #2540<br>San Francisco, CA 94108</address>
+    </div>
   </div>
-</section>
-
-<section>
-  <div class="wrap prose">
-    <h2>What to include</h2>
-    <ul>
-      <li>What you’re trying to protect — a business, a household, a practice.</li>
-      <li>What you have: a website, a mail domain, roughly how many devices and people.</li>
-      <li>Whether anything has already happened. If it has, say so in the subject line.</li>
-      <li>How you’d like to be reached.</li>
-    </ul>
-
-    <h2>What happens next</h2>
-    <p>A reply within three business days. A short call. Then a written scope — what we’ll look at, what we won’t, and what it costs — before anything starts.</p>
-
-    <h2>If it’s sensitive</h2>
-    <p>Our PGP key is at /.well-known/pgp-key.txt. Don’t send passwords, keys or recovery phrases by email — we never ask for them and never need them in writing.</p>
-
-    <h2>Security researchers</h2>
-    <p>Found a problem with this site or our mail? See the <a href="/security-policy/">security policy</a>.</p>
-
-    <h2>The practice</h2>
-    <address>The Clauditor LLC<br>
-28 Geary Street, Suite 650 #2540<br>
-San Francisco, CA 94108</address>
-  </div>
-</section>
-
+</div>
 </main>

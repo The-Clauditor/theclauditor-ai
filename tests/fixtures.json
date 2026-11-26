@@ -1,0 +1,4438 @@
+{
+ "version": "1.3",
+ "about": "The Succession Readiness Score's fixtures: Amendment 2, A9 (orders v1.1). 'stated' is A9's Expect cell; 'expect' is every field the test compares. Fields named in 'derived' are not stated in A9 and were filled from the reference scorer (written from A3 alone) after it matched every stated value. In firstThree, 'option' is the chosen option and 'loss' is 4 minus its points.",
+ "fixtures": [
+  {
+   "name": "F-H-ready",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "98 (98 of 100), ready, firstThree [H-H2:b, H-H7:b]",
+   "expect": {
+    "total": 98,
+    "band": "ready",
+    "points": 98,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-H2",
+      "option": "b",
+      "loss": 1
+     },
+     {
+      "id": "H-H7",
+      "option": "b",
+      "loss": 1
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 26,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-partway",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "c",
+    "H-A4": "b",
+    "H-A5": "c",
+    "H-I1": "b",
+    "H-I2": "a",
+    "H-I3": "b",
+    "H-I4": "b",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "b",
+    "H-H5": "b",
+    "H-H6": "b",
+    "H-H7": "b",
+    "H-N1": "b",
+    "H-N2": "b",
+    "H-N3": "b",
+    "H-C1": "a",
+    "H-C2": "na",
+    "H-X1": "b",
+    "H-X2": "a",
+    "H-X3": "c"
+   },
+   "stated": "60 (58 of 96 = 60.42), partway, excluded [H-C2], firstThree [H-A5, H-H6, H-X3]; map: Email ok \u00b7 Phone ok \u00b7 Bank ok \u00b7 Photos gap \u00b7 Passwords gap \u00b7 Home network ok",
+   "expect": {
+    "total": 60,
+    "band": "partway",
+    "points": 58,
+    "max": 96,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A5",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H6",
+      "option": "b",
+      "loss": 4
+     },
+     {
+      "id": "H-X3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [
+     "H-C2"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 11,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 14,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 17,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 4,
+      "max": 4,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "floorHeld"
+   ]
+  },
+  {
+   "name": "F-H-mixed",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "c",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "d",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "c",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "88 (88 of 100), ready (Continuity 4 of 8 is exactly half, which passes the floor), firstThree [H-I1, H-H2, H-C1]",
+   "expect": {
+    "total": 88,
+    "band": "ready",
+    "points": 88,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-I1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H2",
+      "option": "d",
+      "loss": 4
+     },
+     {
+      "id": "H-C1",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 16,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 24,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 4,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-floor",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-I4": "c",
+    "H-I5": "c",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "80 (80 of 100), partway, floorHeld [inventory], firstThree [H-I1, H-I2, H-I3]",
+   "expect": {
+    "total": 80,
+    "band": "partway",
+    "points": 80,
+    "max": 100,
+    "floorHeld": [
+     "inventory"
+    ],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-I1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-I2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-I3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-edge",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "b",
+    "H-I4": "c",
+    "H-I5": "c",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "b",
+    "H-H5": "b",
+    "H-H6": "b",
+    "H-H7": "c",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "76 (76 of 100), partway, firstThree [H-I4, H-I5, H-H6] (no longer an exact .5)",
+   "expect": {
+    "total": 76,
+    "band": "partway",
+    "points": 76,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-I4",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-I5",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H6",
+      "option": "b",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 10,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 14,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-half",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "d",
+    "H-A4": "b",
+    "H-A5": "c",
+    "H-I1": "b",
+    "H-I2": "a",
+    "H-I3": "b",
+    "H-I4": "b",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "c",
+    "H-H3": "b",
+    "H-H4": "b",
+    "H-H5": "b",
+    "H-H6": "a",
+    "H-H7": "c",
+    "H-N1": "b",
+    "H-N2": "b",
+    "H-N3": "b",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "b",
+    "H-X2": "b",
+    "H-X3": "b"
+   },
+   "stated": "58 (58 of 100), partway, firstThree [H-A3, H-A5, H-H7]",
+   "expect": {
+    "total": 58,
+    "band": "partway",
+    "points": 58,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A3",
+      "option": "d",
+      "loss": 4
+     },
+     {
+      "id": "H-A5",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H7",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 10,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 14,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 14,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-starting",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "c",
+    "H-A2": "c",
+    "H-A3": "d",
+    "H-A4": "c",
+    "H-A5": "c",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-I4": "c",
+    "H-I5": "c",
+    "H-H1": "b",
+    "H-H2": "d",
+    "H-H3": "c",
+    "H-H4": "c",
+    "H-H5": "c",
+    "H-H6": "b",
+    "H-H7": "c",
+    "H-N1": "c",
+    "H-N2": "c",
+    "H-N3": "c",
+    "H-C1": "c",
+    "H-C2": "c",
+    "H-X1": "c",
+    "H-X2": "c",
+    "H-X3": "c"
+   },
+   "stated": "0, starting, firstThree [H-A1, H-A2, H-A3]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "d",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-notsure",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "ns",
+    "H-A2": "ns",
+    "H-A3": "ns",
+    "H-A4": "ns",
+    "H-A5": "ns",
+    "H-I1": "ns",
+    "H-I2": "ns",
+    "H-I3": "ns",
+    "H-I4": "ns",
+    "H-I5": "ns",
+    "H-H1": "ns",
+    "H-H2": "ns",
+    "H-H3": "ns",
+    "H-H4": "ns",
+    "H-H5": "ns",
+    "H-H6": "ns",
+    "H-H7": "ns",
+    "H-N1": "ns",
+    "H-N2": "ns",
+    "H-N3": "ns",
+    "H-C1": "ns",
+    "H-C2": "ns",
+    "H-X1": "ns",
+    "H-X2": "ns",
+    "H-X3": "ns"
+   },
+   "stated": "0, starting, flags = all 25 household ids, firstThree [H-A1:ns, H-A2:ns, H-A3:ns]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [
+     "H-A1",
+     "H-A2",
+     "H-A3",
+     "H-A4",
+     "H-A5",
+     "H-I1",
+     "H-I2",
+     "H-I3",
+     "H-I4",
+     "H-I5",
+     "H-H1",
+     "H-H2",
+     "H-H3",
+     "H-H4",
+     "H-H5",
+     "H-H6",
+     "H-H7",
+     "H-N1",
+     "H-N2",
+     "H-N3",
+     "H-C1",
+     "H-C2",
+     "H-X1",
+     "H-X2",
+     "H-X3"
+    ],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "ns",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-missing",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "the error of spec v1.2, word for word",
+   "expect": {
+    "error": "unanswered: H-I3"
+   }
+  },
+  {
+   "name": "F-H-badopt",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "e",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "the error of spec v1.2, word for word",
+   "expect": {
+    "error": "unknown option: H-A1"
+   }
+  },
+  {
+   "name": "F-H-badna",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "na",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "the error of spec v1.2, word for word",
+   "expect": {
+    "error": "na not allowed: H-A1"
+   }
+  },
+  {
+   "name": "F-H-ai-badna",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "a",
+    "H-X2": "na",
+    "H-X3": "a"
+   },
+   "stated": "the error of spec v1.2, word for word",
+   "expect": {
+    "error": "na not allowed: H-X2"
+   }
+  },
+  {
+   "name": "F-H-ai-none",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "na"
+   },
+   "stated": "100 (88 of 88), ready, excluded [H-X1, H-X2, H-X3], firstThree [], section ai left-out with max 0",
+   "expect": {
+    "total": 100,
+    "band": "ready",
+    "points": 88,
+    "max": 88,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [],
+    "excluded": [
+     "H-X1",
+     "H-X2",
+     "H-X3"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "left-out"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld"
+   ]
+  },
+  {
+   "name": "F-H-ai-none-carry",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "na",
+    "H-X2": "c",
+    "H-X3": "ns"
+   },
+   "stated": "identical to F-H-ai-none in every field",
+   "sameAs": "F-H-ai-none",
+   "expect": {
+    "total": 100,
+    "band": "ready",
+    "points": 88,
+    "max": 88,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [],
+    "excluded": [
+     "H-X1",
+     "H-X2",
+     "H-X3"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "left-out"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld"
+   ]
+  },
+  {
+   "name": "F-H-ai-none-half",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-I4": "c",
+    "H-I5": "b",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "c",
+    "H-N2": "c",
+    "H-N3": "c",
+    "H-C1": "a",
+    "H-C2": "b",
+    "H-X1": "na"
+   },
+   "stated": "exact 125/2 (55 of 88) \u2192 63, partway, excluded [H-X1, H-X2, H-X3], firstThree [H-I1, H-I2, H-I3]",
+   "expect": {
+    "total": 63,
+    "band": "partway",
+    "points": 55,
+    "max": 88,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-I1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-I2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-I3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [
+     "H-X1",
+     "H-X2",
+     "H-X3"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 1,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 6,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "left-out"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld"
+   ]
+  },
+  {
+   "name": "F-H-ai-full",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "c",
+    "H-A2": "c",
+    "H-A3": "d",
+    "H-A4": "c",
+    "H-A5": "c",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-I4": "c",
+    "H-I5": "c",
+    "H-H1": "b",
+    "H-H2": "d",
+    "H-H3": "c",
+    "H-H4": "c",
+    "H-H5": "c",
+    "H-H6": "b",
+    "H-H7": "c",
+    "H-N1": "c",
+    "H-N2": "c",
+    "H-N3": "c",
+    "H-C1": "c",
+    "H-C2": "c",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "12 (12 of 100), starting, firstThree [H-A1, H-A2, H-A3]",
+   "expect": {
+    "total": 12,
+    "band": "starting",
+    "points": 12,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "d",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-ai-zero",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-A4": "a",
+    "H-A5": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "a",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "a",
+    "H-X1": "c",
+    "H-X2": "c",
+    "H-X3": "c"
+   },
+   "stated": "88 (88 of 100), partway, floorHeld [ai], firstThree [H-X1, H-X2, H-X3]",
+   "expect": {
+    "total": 88,
+    "band": "partway",
+    "points": 88,
+    "max": 100,
+    "floorHeld": [
+     "ai"
+    ],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-X1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-X2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-X3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 8,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-ready",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-A4": "b",
+    "S-A5": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-I4": "a",
+    "S-I5": "a",
+    "S-H1": "a",
+    "S-H2": "a",
+    "S-H3": "a",
+    "S-H4": "a",
+    "S-H5": "a",
+    "S-H6": "b",
+    "S-H7": "a",
+    "S-N1": "a",
+    "S-N2": "a",
+    "S-N3": "a",
+    "S-N4": "a",
+    "S-C1": "a",
+    "S-C2": "a",
+    "S-C3": "a",
+    "S-C4": "a",
+    "S-X1": "a",
+    "S-X2": "a",
+    "S-X3": "a",
+    "S-X4": "a"
+   },
+   "stated": "98 (114 of 116 = 98.28), ready, firstThree [S-A4:b, S-H6:b]",
+   "expect": {
+    "total": 98,
+    "band": "ready",
+    "points": 114,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-A4",
+      "option": "b",
+      "loss": 1
+     },
+     {
+      "id": "S-H6",
+      "option": "b",
+      "loss": 1
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 19,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 27,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-partway",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "b",
+    "S-A2": "b",
+    "S-A3": "b",
+    "S-A4": "b",
+    "S-A5": "b",
+    "S-I1": "b",
+    "S-I2": "a",
+    "S-I3": "b",
+    "S-I4": "b",
+    "S-I5": "a",
+    "S-H1": "b",
+    "S-H2": "a",
+    "S-H3": "b",
+    "S-H4": "b",
+    "S-H5": "a",
+    "S-H6": "b",
+    "S-H7": "c",
+    "S-N1": "b",
+    "S-N2": "a",
+    "S-N3": "b",
+    "S-N4": "b",
+    "S-C1": "c",
+    "S-C2": "b",
+    "S-C3": "a",
+    "S-C4": "b",
+    "S-X1": "b",
+    "S-X2": "b",
+    "S-X3": "c",
+    "S-X4": "b"
+   },
+   "stated": "56 (65 of 116 = 56.03), partway, firstThree [S-H7, S-C1, S-X3]; map: Email gap \u00b7 Domain gap \u00b7 Bank and payroll gap \u00b7 Files ok \u00b7 Passwords ok \u00b7 Systems list gap",
+   "expect": {
+    "total": 56,
+    "band": "partway",
+    "points": 65,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-H7",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-C1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-X3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 11,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 14,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 16,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 10,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 6,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-floor",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-A4": "a",
+    "S-A5": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-I4": "a",
+    "S-I5": "a",
+    "S-H1": "a",
+    "S-H2": "a",
+    "S-H3": "a",
+    "S-H4": "a",
+    "S-H5": "a",
+    "S-H6": "a",
+    "S-H7": "a",
+    "S-N1": "c",
+    "S-N2": "c",
+    "S-N3": "c",
+    "S-N4": "c",
+    "S-C1": "a",
+    "S-C2": "a",
+    "S-C3": "a",
+    "S-C4": "a",
+    "S-X1": "a",
+    "S-X2": "a",
+    "S-X3": "a",
+    "S-X4": "a"
+   },
+   "stated": "86 (100 of 116 = 86.21), partway, floorHeld [instructions], firstThree [S-N1, S-N2, S-N3]",
+   "expect": {
+    "total": 86,
+    "band": "partway",
+    "points": 100,
+    "max": 116,
+    "floorHeld": [
+     "instructions"
+    ],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-N1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-N2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-N3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-starting",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "c",
+    "S-A2": "c",
+    "S-A3": "c",
+    "S-A4": "d",
+    "S-A5": "c",
+    "S-I1": "c",
+    "S-I2": "c",
+    "S-I3": "c",
+    "S-I4": "c",
+    "S-I5": "c",
+    "S-H1": "c",
+    "S-H2": "b",
+    "S-H3": "c",
+    "S-H4": "c",
+    "S-H5": "c",
+    "S-H6": "d",
+    "S-H7": "c",
+    "S-N1": "c",
+    "S-N2": "c",
+    "S-N3": "c",
+    "S-N4": "c",
+    "S-C1": "c",
+    "S-C2": "c",
+    "S-C3": "c",
+    "S-C4": "c",
+    "S-X1": "c",
+    "S-X2": "c",
+    "S-X3": "c",
+    "S-X4": "c"
+   },
+   "stated": "0, starting, firstThree [S-A1, S-A2, S-A3]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-A3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-notsure",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "ns",
+    "S-A2": "ns",
+    "S-A3": "ns",
+    "S-A4": "ns",
+    "S-A5": "ns",
+    "S-I1": "ns",
+    "S-I2": "ns",
+    "S-I3": "ns",
+    "S-I4": "ns",
+    "S-I5": "ns",
+    "S-H1": "ns",
+    "S-H2": "ns",
+    "S-H3": "ns",
+    "S-H4": "ns",
+    "S-H5": "ns",
+    "S-H6": "ns",
+    "S-H7": "ns",
+    "S-N1": "ns",
+    "S-N2": "ns",
+    "S-N3": "ns",
+    "S-N4": "ns",
+    "S-C1": "ns",
+    "S-C2": "ns",
+    "S-C3": "ns",
+    "S-C4": "ns",
+    "S-X1": "ns",
+    "S-X2": "ns",
+    "S-X3": "ns",
+    "S-X4": "ns"
+   },
+   "stated": "0, starting, flags = all 29 business ids, firstThree [S-A1:ns, S-A2:ns, S-A3:ns]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [
+     "S-A1",
+     "S-A2",
+     "S-A3",
+     "S-A4",
+     "S-A5",
+     "S-I1",
+     "S-I2",
+     "S-I3",
+     "S-I4",
+     "S-I5",
+     "S-H1",
+     "S-H2",
+     "S-H3",
+     "S-H4",
+     "S-H5",
+     "S-H6",
+     "S-H7",
+     "S-N1",
+     "S-N2",
+     "S-N3",
+     "S-N4",
+     "S-C1",
+     "S-C2",
+     "S-C3",
+     "S-C4",
+     "S-X1",
+     "S-X2",
+     "S-X3",
+     "S-X4"
+    ],
+    "firstThree": [
+     {
+      "id": "S-A1",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "S-A2",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "S-A3",
+      "option": "ns",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-all100",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-A4": "a",
+    "S-A5": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-I4": "a",
+    "S-I5": "a",
+    "S-H1": "a",
+    "S-H2": "a",
+    "S-H3": "a",
+    "S-H4": "a",
+    "S-H5": "a",
+    "S-H6": "a",
+    "S-H7": "a",
+    "S-N1": "a",
+    "S-N2": "a",
+    "S-N3": "a",
+    "S-N4": "a",
+    "S-C1": "a",
+    "S-C2": "a",
+    "S-C3": "a",
+    "S-C4": "a",
+    "S-X1": "a",
+    "S-X2": "a",
+    "S-X3": "a",
+    "S-X4": "a"
+   },
+   "stated": "100, ready, firstThree []",
+   "expect": {
+    "total": 100,
+    "band": "ready",
+    "points": 116,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-ai-personal",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-A4": "a",
+    "S-A5": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-I4": "a",
+    "S-I5": "a",
+    "S-H1": "a",
+    "S-H2": "a",
+    "S-H3": "a",
+    "S-H4": "a",
+    "S-H5": "a",
+    "S-H6": "b",
+    "S-H7": "a",
+    "S-N1": "a",
+    "S-N2": "a",
+    "S-N3": "a",
+    "S-N4": "a",
+    "S-C1": "a",
+    "S-C2": "a",
+    "S-C3": "a",
+    "S-C4": "a",
+    "S-X1": "a",
+    "S-X2": "a",
+    "S-X3": "c",
+    "S-X4": "a"
+   },
+   "stated": "96 (111 of 116 = 95.69), ready, firstThree [S-X3, S-H6:b]",
+   "expect": {
+    "total": 96,
+    "band": "ready",
+    "points": 111,
+    "max": 116,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-X3",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-H6",
+      "option": "b",
+      "loss": 1
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 27,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-ai-notsure",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-A4": "a",
+    "S-A5": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-I4": "a",
+    "S-I5": "a",
+    "S-H1": "a",
+    "S-H2": "a",
+    "S-H3": "a",
+    "S-H4": "a",
+    "S-H5": "a",
+    "S-H6": "a",
+    "S-H7": "a",
+    "S-N1": "a",
+    "S-N2": "a",
+    "S-N3": "a",
+    "S-N4": "a",
+    "S-C1": "a",
+    "S-C2": "a",
+    "S-C3": "a",
+    "S-C4": "a",
+    "S-X1": "b",
+    "S-X2": "ns",
+    "S-X3": "ns",
+    "S-X4": "ns"
+   },
+   "stated": "88 (102 of 116 = 87.93), partway, floorHeld [ai], flags [S-X2, S-X3, S-X4], firstThree [S-X2:ns, S-X3:ns, S-X4:ns]",
+   "expect": {
+    "total": 88,
+    "band": "partway",
+    "points": 102,
+    "max": 116,
+    "floorHeld": [
+     "ai"
+    ],
+    "flags": [
+     "S-X2",
+     "S-X3",
+     "S-X4"
+    ],
+    "firstThree": [
+     {
+      "id": "S-X2",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "S-X3",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "S-X4",
+      "option": "ns",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 20,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 16,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 2,
+      "max": 16,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-S-ai-none",
+   "track": "business",
+   "depth": "full",
+   "answers": {
+    "S-A1": "b",
+    "S-A2": "b",
+    "S-A3": "b",
+    "S-A4": "b",
+    "S-A5": "b",
+    "S-I1": "b",
+    "S-I2": "a",
+    "S-I3": "b",
+    "S-I4": "b",
+    "S-I5": "a",
+    "S-H1": "b",
+    "S-H2": "a",
+    "S-H3": "b",
+    "S-H4": "b",
+    "S-H5": "a",
+    "S-H6": "b",
+    "S-H7": "c",
+    "S-N1": "b",
+    "S-N2": "a",
+    "S-N3": "b",
+    "S-N4": "b",
+    "S-C1": "c",
+    "S-C2": "b",
+    "S-C3": "a",
+    "S-C4": "b",
+    "S-X1": "na"
+   },
+   "stated": "59 (59 of 100), partway, excluded [S-X1, S-X2, S-X3, S-X4], firstThree [S-H7, S-C1, S-H3:b]",
+   "expect": {
+    "total": 59,
+    "band": "partway",
+    "points": 59,
+    "max": 100,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-H7",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-C1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-H3",
+      "option": "b",
+      "loss": 3
+     }
+    ],
+    "excluded": [
+     "S-X1",
+     "S-X2",
+     "S-X3",
+     "S-X4"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 11,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 14,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 16,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 10,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 8,
+      "max": 16,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "left-out"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld"
+   ]
+  },
+  {
+   "name": "C-H-partway",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "b",
+    "H-A2": "b",
+    "H-A3": "c",
+    "H-I1": "b",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-N1": "b",
+    "H-N2": "c",
+    "H-N3": "a"
+   },
+   "stated": "58 (21 of 36 = 58.33), partway; sections Access 5 of 12 \u00b7 Inventory 10 of 12 \u00b7 Instructions 6 of 12, the other three not-asked; firstThree [H-N2, H-A3:c, H-A1]; map: Email gap \u00b7 Phone gap \u00b7 Bank ok \u00b7 Photos ok \u00b7 Passwords gap \u00b7 Home network unasked",
+   "expect": {
+    "total": 58,
+    "band": "partway",
+    "points": 21,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-N2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "c",
+      "loss": 3
+     },
+     {
+      "id": "H-A1",
+      "option": "b",
+      "loss": 2
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 5,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 10,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-ready",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "b",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "b",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a"
+   },
+   "stated": "92 (33 of 36 = 91.67), ready, firstThree [H-I3, H-A3:b]; map: Photos gap, Passwords ok, Home network unasked, the rest ok",
+   "expect": {
+    "total": 92,
+    "band": "ready",
+    "points": 33,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-I3",
+      "option": "b",
+      "loss": 2
+     },
+     {
+      "id": "H-A3",
+      "option": "b",
+      "loss": 1
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 11,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 10,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-floor",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "c",
+    "H-A3": "c",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a"
+   },
+   "stated": "81 (29 of 36 = 80.56), partway, floorHeld [access] (5 of 12), firstThree [H-A2, H-A3:c]",
+   "expect": {
+    "total": 81,
+    "band": "partway",
+    "points": 29,
+    "max": 36,
+    "floorHeld": [
+     "access"
+    ],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "c",
+      "loss": 3
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 5,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-starting",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "c",
+    "H-A2": "c",
+    "H-A3": "d",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-N1": "c",
+    "H-N2": "c",
+    "H-N3": "c"
+   },
+   "stated": "0, starting, firstThree [H-A1, H-A2, H-A3]; map: five gap, Home network unasked",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "d",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "points",
+    "max",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-notsure",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "ns",
+    "H-A2": "ns",
+    "H-A3": "ns",
+    "H-I1": "ns",
+    "H-I2": "ns",
+    "H-I3": "ns",
+    "H-N1": "ns",
+    "H-N2": "ns",
+    "H-N3": "ns"
+   },
+   "stated": "0, starting, flags = the nine core ids, firstThree [H-A1:ns, H-A2:ns, H-A3:ns]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [
+     "H-A1",
+     "H-A2",
+     "H-A3",
+     "H-I1",
+     "H-I2",
+     "H-I3",
+     "H-N1",
+     "H-N2",
+     "H-N3"
+    ],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "ns",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "ns",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-all",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a"
+   },
+   "stated": "100, ready, firstThree []",
+   "expect": {
+    "total": 100,
+    "band": "ready",
+    "points": 36,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "phone",
+      "state": "ok"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "ok"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-H-missing",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "a",
+    "H-A2": "a",
+    "H-A3": "a",
+    "H-I1": "a",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-N1": "a",
+    "H-N3": "a"
+   },
+   "stated": "{ error: \"unanswered: H-N2\" }",
+   "expect": {
+    "error": "unanswered: H-N2"
+   }
+  },
+  {
+   "name": "C-H-ignores-deeper",
+   "track": "household",
+   "depth": "core",
+   "answers": {
+    "H-A1": "b",
+    "H-A2": "b",
+    "H-A3": "c",
+    "H-I1": "b",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-H1": "zz",
+    "H-N1": "b",
+    "H-N2": "c",
+    "H-N3": "a",
+    "H-C2": "na",
+    "H-X1": "na"
+   },
+   "stated": "identical to C-H-partway in every field (keys outside the core are ignored at depth core)",
+   "sameAs": "C-H-partway",
+   "expect": {
+    "total": 58,
+    "band": "partway",
+    "points": 21,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-N2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "c",
+      "loss": 3
+     },
+     {
+      "id": "H-A1",
+      "option": "b",
+      "loss": 2
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 5,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 10,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "unasked"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-S-partway",
+   "track": "business",
+   "depth": "core",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "b",
+    "S-A3": "c",
+    "S-I1": "b",
+    "S-I2": "b",
+    "S-I3": "c",
+    "S-N1": "b",
+    "S-N2": "a",
+    "S-N4": "b"
+   },
+   "stated": "50 (18 of 36, exactly), partway, firstThree [S-A3, S-I3, S-A2]; map: Email ok \u00b7 Domain gap \u00b7 Bank and payroll gap \u00b7 Files unasked \u00b7 Passwords unasked \u00b7 Systems list gap",
+   "expect": {
+    "total": 50,
+    "band": "partway",
+    "points": 18,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-A3",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-I3",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-A2",
+      "option": "b",
+      "loss": 2
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 4,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 8,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "unasked"
+     },
+     {
+      "id": "passwords",
+      "state": "unasked"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-S-all",
+   "track": "business",
+   "depth": "core",
+   "answers": {
+    "S-A1": "a",
+    "S-A2": "a",
+    "S-A3": "a",
+    "S-I1": "a",
+    "S-I2": "a",
+    "S-I3": "a",
+    "S-N1": "a",
+    "S-N2": "a",
+    "S-N4": "a"
+   },
+   "stated": "100, ready, firstThree []",
+   "expect": {
+    "total": 100,
+    "band": "ready",
+    "points": 36,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "ok"
+     },
+     {
+      "id": "domain",
+      "state": "ok"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "ok"
+     },
+     {
+      "id": "files",
+      "state": "unasked"
+     },
+     {
+      "id": "passwords",
+      "state": "unasked"
+     },
+     {
+      "id": "systems-list",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "C-S-starting",
+   "track": "business",
+   "depth": "core",
+   "answers": {
+    "S-A1": "c",
+    "S-A2": "c",
+    "S-A3": "c",
+    "S-I1": "c",
+    "S-I2": "c",
+    "S-I3": "c",
+    "S-N1": "c",
+    "S-N2": "c",
+    "S-N4": "c"
+   },
+   "stated": "0, starting, firstThree [S-A1, S-A2, S-A3]",
+   "expect": {
+    "total": 0,
+    "band": "starting",
+    "points": 0,
+    "max": 36,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "S-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "S-A3",
+      "option": "c",
+      "loss": 4
+     }
+    ],
+    "excluded": [],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "instructions",
+      "points": 0,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "not-asked"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "domain",
+      "state": "gap"
+     },
+     {
+      "id": "bank-payroll",
+      "state": "gap"
+     },
+     {
+      "id": "files",
+      "state": "unasked"
+     },
+     {
+      "id": "passwords",
+      "state": "unasked"
+     },
+     {
+      "id": "systems-list",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "points",
+    "max",
+    "floorHeld",
+    "flags",
+    "excluded"
+   ]
+  },
+  {
+   "name": "F-H-deeper",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "b",
+    "H-A2": "b",
+    "H-A3": "c",
+    "H-A4": "b",
+    "H-A5": "c",
+    "H-I1": "b",
+    "H-I2": "a",
+    "H-I3": "a",
+    "H-I4": "b",
+    "H-I5": "b",
+    "H-H1": "a",
+    "H-H2": "b",
+    "H-H3": "b",
+    "H-H4": "b",
+    "H-H5": "c",
+    "H-H6": "b",
+    "H-H7": "b",
+    "H-N1": "b",
+    "H-N2": "c",
+    "H-N3": "a",
+    "H-C1": "b",
+    "H-C2": "na",
+    "H-X1": "na"
+   },
+   "stated": "49 (41 of 84 = 48.81), starting, excluded [H-C2, H-X1, H-X2, H-X3], firstThree [H-A5, H-H5, H-H6]; map: Email gap \u00b7 Phone gap \u00b7 Bank ok \u00b7 Photos ok \u00b7 Passwords gap \u00b7 Home network gap",
+   "expect": {
+    "total": 49,
+    "band": "starting",
+    "points": 41,
+    "max": 84,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A5",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H5",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-H6",
+      "option": "b",
+      "loss": 4
+     }
+    ],
+    "excluded": [
+     "H-C2",
+     "H-X1",
+     "H-X2",
+     "H-X3"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 7,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 13,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 13,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 6,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 2,
+      "max": 4,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 0,
+      "max": 0,
+      "state": "left-out"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "ok"
+     },
+     {
+      "id": "photos",
+      "state": "ok"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "gap"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "floorHeld",
+    "flags"
+   ]
+  },
+  {
+   "name": "F-H-exact-half",
+   "track": "household",
+   "depth": "full",
+   "answers": {
+    "H-A1": "c",
+    "H-A2": "c",
+    "H-A3": "d",
+    "H-A4": "c",
+    "H-A5": "c",
+    "H-I1": "c",
+    "H-I2": "c",
+    "H-I3": "c",
+    "H-I4": "c",
+    "H-I5": "a",
+    "H-H1": "a",
+    "H-H2": "a",
+    "H-H3": "a",
+    "H-H4": "a",
+    "H-H5": "a",
+    "H-H6": "a",
+    "H-H7": "a",
+    "H-N1": "a",
+    "H-N2": "a",
+    "H-N3": "a",
+    "H-C1": "a",
+    "H-C2": "na",
+    "H-X1": "a",
+    "H-X2": "a",
+    "H-X3": "a"
+   },
+   "stated": "exact 125/2 (60 of 96) \u2192 63, partway, excluded [H-C2], firstThree [H-A1, H-A2, H-A3]",
+   "expect": {
+    "total": 63,
+    "band": "partway",
+    "points": 60,
+    "max": 96,
+    "floorHeld": [],
+    "flags": [],
+    "firstThree": [
+     {
+      "id": "H-A1",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A2",
+      "option": "c",
+      "loss": 4
+     },
+     {
+      "id": "H-A3",
+      "option": "d",
+      "loss": 4
+     }
+    ],
+    "excluded": [
+     "H-C2"
+    ],
+    "sections": [
+     {
+      "id": "access",
+      "points": 0,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "inventory",
+      "points": 4,
+      "max": 20,
+      "state": "scored"
+     },
+     {
+      "id": "hardening",
+      "points": 28,
+      "max": 28,
+      "state": "scored"
+     },
+     {
+      "id": "instructions",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     },
+     {
+      "id": "continuity",
+      "points": 4,
+      "max": 4,
+      "state": "scored"
+     },
+     {
+      "id": "ai",
+      "points": 12,
+      "max": 12,
+      "state": "scored"
+     }
+    ],
+    "map": [
+     {
+      "id": "email",
+      "state": "gap"
+     },
+     {
+      "id": "phone",
+      "state": "gap"
+     },
+     {
+      "id": "bank",
+      "state": "gap"
+     },
+     {
+      "id": "photos",
+      "state": "gap"
+     },
+     {
+      "id": "passwords",
+      "state": "gap"
+     },
+     {
+      "id": "home-network",
+      "state": "ok"
+     }
+    ]
+   },
+   "derived": [
+    "sections",
+    "map",
+    "floorHeld",
+    "flags"
+   ]
+  }
+ ]
+}
