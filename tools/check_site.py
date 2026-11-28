@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G32).
+"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G33).
 
   python3 -B tools/check_site.py --dist dist [--securityplus-url URL]
   python3 -B tools/check_site.py --dist <stage> --src src --ref <10-26 src> --copy <COPY.md> [--zip <zip>] [--report <file>]
@@ -24,7 +24,13 @@ G06 allows <form> on / and /contact/ (posting to /contact/send) and once on /sco
 G08: one executable script ending <head> (theme.js, at most 9,216 bytes; or score.js?v= on /score/),
 and one JSON-LD data block on / only. G24 reads its 14 color roles from tools/tokens.json.
 G29 the form, G30 the data block, G31 the endpoint (--functions), G32 open words (--staging).
-The Score (its convoy's Leg 3): G26 assets/score.js (at most 33,792 bytes, ASCII, theme.js byte for byte
+Run 2 fix 6 (2026-11-28): G33 versioned addresses: every load of the stylesheet, a script, a font, an image, the
+favicon or the share card from a page, and every url() in site.css, carries ?v=<the first 12 hex of that file's
+sha256>, and no built page or site.css names one of those files without it (G05 and G08 read the versioned tags).
+G24 allows one animation, Home's byline (B, 2026-11-27): the keyframes rail, orbit and dot-in on transform and opacity
+only, each run once on the byline's own selectors and ended within five seconds, and stopped under reduced motion.
+Home's portrait is the line drawing, portrait-home-line-96/192/288 (jpg and webp); the old photo crops are gone.
+The Score (its convoy's Leg 3): G26 assets/score.js (at most 34,048 bytes, ASCII, theme.js byte for byte
 first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
 (one form, 55 fieldsets each with a legend, radios only, one polite live region, six meters, two maps
 of six lines, no style=); G28 /score/'s words (--sheet <copy sheet or its section 16>: every text segment
@@ -85,7 +91,8 @@ OFL = ["OFL-Literata.txt", "OFL-AtkinsonHyperlegibleNext.txt"]
 FACES = ["Literata", "Atkinson Hyperlegible Next"]
 FAMILY_OK = {"Literata", "Georgia", "serif", "Atkinson Hyperlegible Next", "system-ui", "sans-serif", "inherit"}
 RETIRED_FACES = ["Instrument Serif", "Space Grotesk", "Space Mono"]
-PAGE_FILES = {"/": ["index.html"], "/404.html": ["404.html"],
+HOME_IMAGES = ["assets/portrait-home-line-%s.%s" % (n, x) for n in ("96", "192", "288") for x in ("jpg", "webp")]
+PAGE_FILES = {"/": ["index.html"] + HOME_IMAGES, "/404.html": ["404.html"],
               "/about/": ["about/index.html", "assets/portrait-about-420.jpg", "assets/portrait-about-420.webp",
                           "assets/portrait-about-840.jpg", "assets/portrait-about-840.webp"],
               "/score/": ["score/index.html", "assets/score.js"]}
@@ -93,8 +100,7 @@ for _p in PAGES + RESULT_PAGES:
     PAGE_FILES.setdefault(_p, [_p.strip("/") + "/index.html"])
 ALLOWLIST = sorted(set(UNCHANGED + [
     "assets/og.jpg", "assets/theme.js", "assets/site.css", "_headers", "robots.txt", "favicon.svg",
-    "sitemap.xml", "assets/portrait-home-96.jpg", "assets/portrait-home-96.webp",
-    "assets/portrait-home-192.jpg", "assets/portrait-home-192.webp"]
+    "sitemap.xml"]
     + [f for fs in PAGE_FILES.values() for f in fs] + ["fonts/" + f for f in FONTS + OFL]))
 SCANNER_HOSTS = {"securityheaders.com", "developer.mozilla.org", "www.ssllabs.com", "mxtoolbox.com"}
 SITE_HOSTS = {"github.com", "bryankemler.com"}          # allowed on every page (none is required)
@@ -109,7 +115,7 @@ THEME_MAX = 9216              # check-back 3 item 2 (B, 2026-11-20 14:27): was 8
 THEME_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write",
                    "eval", "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "import",
                    "http", "setTimeout", "setInterval"]
-SCORE_MAX = 33792             # the Score orders' check-back 3 item 12 (B, 2026-11-20): was 32768
+SCORE_MAX = 34048             # run 2 fix 6, V2 (B's allowance of check-back 18 W15, used for the dark-first theme.js); was 33792, and 32768 before that
 SCORE_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval",
                    "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "import",
                    "export", "http", "Storage", "indexedDB", "postMessage", "window.open", "setInterval"]
@@ -302,6 +308,16 @@ def resource_refs(text, is_css):
     return refs
 
 
+# The files a page loads by address, which the build versions (run 2 fix 6, V3).
+ASSET_RE = re.compile(r"/(?:assets/[A-Za-z0-9._-]+\.(?:css|js|jpg|webp|png|svg)|fonts/[A-Za-z0-9._-]+\.woff2|favicon\.svg)")
+
+
+def vtag(dist, path):
+    """The ?v= value the build writes for a built file: v=<the first 12 hex of its sha256>."""
+    fp = os.path.join(dist, path.lstrip("/"))
+    return "v=" + sha(rb(fp))[:12] if os.path.isfile(fp) else "v=(no file)"
+
+
 def local_ref(u):
     return (u.startswith("/") and not u.startswith("//")) or u.startswith(ORIGIN + "/")
 
@@ -429,7 +445,7 @@ def run_gates(args, dist, tmp):
         tok_fonts = sorted(os.path.basename(f["file"]) for f in json.load(fh)["type"]["fonts"])
     if tok_fonts != sorted(FONTS):
         problems.append("FONTS differs from tokens.json: %s" % tok_fonts)
-    urls = re.findall(r"url\(\s*['\"]?([^'\")\s]*)", css)
+    urls = [u.split("?")[0] for u in re.findall(r"url\(\s*['\"]?([^'\")\s]*)", css)]   # V3: each carries ?v= (G33)
     for u in urls:
         if not u.startswith("/fonts/") or not os.path.isfile(os.path.join(dist, u.lstrip("/"))):
             problems.append("unresolved " + u)
@@ -455,7 +471,7 @@ def run_gates(args, dist, tmp):
             problems.append(f + " is not the OFL 1.1 text")
     for p, t in pages.items():
         for f in PRELOAD:
-            if '<link rel="preload" href="/fonts/%s" as="font" type="font/woff2" crossorigin>' % f not in t:
+            if '<link rel="preload" href="/fonts/%s?%s" as="font" type="font/woff2" crossorigin>' % (f, vtag(dist, "fonts/" + f)) not in t:
                 problems.append("%s: %s not preloaded" % (p, f))
     faces = set(re.findall(r"@font-face\s*\{[^}]*font-family:\s*\"?([^\";]+)\"?", css))
     if faces != set(FACES):
@@ -547,7 +563,7 @@ def run_gates(args, dist, tmp):
             hx = hashlib.sha256(rb(score_js)).hexdigest()[:12] if os.path.isfile(score_js) else "missing"
             tag = '<script src="/assets/score.js?v=%s"></script>' % hx
         else:
-            tag = '<script src="/assets/theme.js"></script>'
+            tag = '<script src="/assets/theme.js?%s"></script>' % vtag(dist, "assets/theme.js")
         if len(execs) != 1 or not re.search(re.escape(tag) + r"\n</head>", t):
             problems.append(p + " script is not the single %s tag on the last line of <head>" % tag)
         if len(lds) != (1 if p == "/" else 0):
@@ -854,6 +870,7 @@ def run_gates(args, dist, tmp):
     g30(pages, texts, dist)
     g31(args, dist)
     g32(args, pages)
+    g33(pages, css, dist, files)
     if missing_pages:
         gate("INFO", "INFO", "pages not in this build: " + ", ".join(missing_pages))
 
@@ -1202,6 +1219,39 @@ def g32(args, pages):
         gate("G32", "FAIL" if (n or proof or bslot) else "PASS", what if (n or proof or bslot) else "0 open words")
 
 
+def g33(pages, css, dist, files):
+    """Versioned addresses (run 2 fix 6, V3): every <link href>, <script src>, <img>/<source> src and srcset and
+    og:image content on a page, and every url() in site.css, that names the stylesheet, a script, a font, an image, the
+    favicon or the share card carries ?v=<the first 12 hex of that file's sha256>; and no built page or site.css names
+    one of those files anywhere without its ?v= (a grep of the whole text)."""
+    problems, n = [], 0
+
+    def check(where, u):
+        local = u[len(ORIGIN):] if u.startswith(ORIGIN + "/") else u
+        path, _, q = local.partition("?")
+        if not ASSET_RE.fullmatch(path):
+            return 0
+        want = vtag(dist, path)
+        if q != want:
+            problems.append("%s: %s (want ?%s)" % (where, u, want))
+        return 1
+    for p, t in sorted(pages.items()):
+        for tag in re.findall(r"<(?:link|script|img|source|meta)\b[^>]*>", t, re.I):
+            for attr, val in re.findall(r'\s(href|src|srcset|content)="([^"]*)"', tag):
+                for u in ([x.strip().split(" ")[0] for x in val.split(",") if x.strip()] if attr == "srcset" else [val]):
+                    n += check(p, u)
+    for u in re.findall(r"url\(\s*['\"]?([^'\")\s]*)", css):
+        n += check("assets/site.css", u)
+    bare = re.compile(r"(?:%s)?(%s)(?![A-Za-z0-9._?-])" % (re.escape(ORIGIN), ASSET_RE.pattern))
+    for f in files:
+        if f.endswith(".html") or f == "assets/site.css":
+            for m in bare.finditer(rt(os.path.join(dist, f))):
+                problems.append("%s: %s without its ?v=" % (f, m.group(1)))
+    gate("G33", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
+         "%d loads of the stylesheet, scripts, fonts, images, favicon and share card (pages and site.css), each "
+         "?v=<its file's first 12 hex>; no unversioned address in any built page or site.css" % n)
+
+
 def g16(args, dist, tmp, sp_url):
     problems = []
     r = subprocess.run(["unzip", "-tq", args.zip], capture_output=True, text=True)
@@ -1391,8 +1441,9 @@ def g24(css):
         for fam in v.split(","):
             if fam.strip().strip("\"'") not in FAMILY_OK:
                 problems.append("font family %r" % fam.strip())
-    if re.search(r"box-shadow|animation|@keyframes", body):
-        problems.append("box-shadow/animation present")
+    if "box-shadow" in body:
+        problems.append("box-shadow present")
+    problems += byline_motion(body)
     for v in re.findall(r"transition:\s*([^;}]*)", body):
         for part in v.split(","):
             bits = part.split()
@@ -1407,7 +1458,54 @@ def g24(css):
          "in each, color-scheme right, no prefers-color-scheme; lowest text contrast "
          "%.2f (%s %s on %s); field edges and focus 3:1 or more; one !important (on [hidden]); no raw color outside "
          "the tokens; families the two faces and their fallbacks; transitions from the duration tokens, zero under "
-         "reduced motion; no animation" % w)
+         "reduced motion; one animation, Home's byline: keyframes rail, orbit and dot-in on transform and opacity, each "
+         "run once on its own selectors, all ended by %.1fs, at rest under reduced motion" % (w + (BYLINE_END[0] / 1000.0,)))
+
+
+BYLINE_KEYFRAMES = {"rail", "orbit", "dot-in"}
+BYLINE_ANIMATED = {".medal .orbit": "orbit", ".medal .orbit i": "dot-in", ".who .car": "rail"}
+BYLINE_END = [0]
+
+
+def ms(v):
+    return float(v[:-2]) if v.endswith("ms") else float(v[:-1]) * 1000.0
+
+
+def byline_motion(body):
+    """Home's byline (B, 2026-11-27; run 2 fix 6, V1): the stylesheet's one animation. Its three keyframes move only
+    transform and opacity; each animation runs once, on the byline's own selector, and ends within five seconds; the
+    reduced-motion block hides the rail and stops the orbit, so the dot is at rest from the start."""
+    problems = []
+    kfs = re.findall(r"@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}", body)
+    if sorted(n for n, _ in kfs) != sorted(BYLINE_KEYFRAMES) or body.count("@keyframes") != 3:
+        problems.append("@keyframes %s, want only %s" % (sorted(n for n, _ in kfs), sorted(BYLINE_KEYFRAMES)))
+    for name, inner in kfs:
+        for decls in re.findall(r"\{([^{}]*)\}", inner):
+            props = {d.partition(":")[0].strip() for d in decls.split(";") if d.strip()}
+            if props - {"transform", "opacity"}:
+                problems.append("@keyframes %s moves %s" % (name, sorted(props - {"transform", "opacity"})))
+    rest = re.sub(r"@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", body)
+    end = 0.0
+    for sel, decls in re.findall(r"([^{}]+)\{([^{}]*)\}", rest):
+        for prop, val in re.findall(r"(animation[\w-]*)\s*:\s*([^;]+)", decls):
+            sel_n, val = " ".join(sel.split()), val.strip()
+            if prop != "animation":
+                problems.append("%s: %s (only the shorthand)" % (sel_n, prop))
+            elif val == "none":
+                if sel_n not in (".medal .orbit, .medal .orbit i",):
+                    problems.append("%s: animation none outside the byline's reduced-motion rule" % sel_n)
+            elif BYLINE_ANIMATED.get(sel_n) != val.split()[0] or "infinite" in val or " 1 " not in " %s " % val:
+                problems.append("%s: animation %r (only the byline's three, each once)" % (sel_n, val))
+            else:
+                times = [ms(x) for x in val.split() if re.fullmatch(r"[\d.]+m?s", x)]
+                end = max(end, times[0] + (times[1] if len(times) > 1 else 0.0))
+    BYLINE_END[0] = end
+    if end > 5000:
+        problems.append("the byline's motion ends at %.0fms, over five seconds (WCAG 2.2.2)" % end)
+    if not re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.who \.rail\s*\{\s*display:\s*none;?\s*\}\s*"
+                     r"\.medal \.orbit,\s*\.medal \.orbit i\s*\{\s*animation:\s*none;?\s*\}\s*\}", body):
+        problems.append("no reduced-motion block that hides the byline's rail and stops its orbit")
+    return problems
 
 
 if __name__ == "__main__":

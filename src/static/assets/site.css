@@ -2,7 +2,8 @@
    Colors live only in the two token blocks below (tools/tokens.json, 14 roles): dark by default, light by choice.
    Type: Literata (headlines, figures) and Atkinson Hyperlegible Next (everything else).
    Motion: transitions on transform and opacity only (SPEC section 7), from the duration tokens; all of them are zero
-   under reduced motion. Colours change at once. */
+   under reduced motion. Colours change at once. One animation, Home's byline (B, 2026-11-27): it runs once, on
+   transform and opacity, and is at rest from the start under reduced motion. */
 
 /* ---- Tokens: dark, the default: every first view, whatever the device's setting, scripts on or off (B, 2026-11-24) ---- */
 :root {
@@ -84,6 +85,9 @@ a { color: var(--ink); }
 img { max-width: 100%; }
 h1, h2, h3, h4 { font-family: Literata, Georgia, serif; font-weight: 600; margin: 0; }
 h1, h2 { text-wrap: balance; }
+/* A headline word wider than its line breaks rather than run past the page; only enlarged text spacing (WCAG 1.4.12)
+   makes one that wide (run 2 fix 6, V7). */
+h1 { overflow-wrap: break-word; }
 /* Every heading sets on one leading, 1.15 (run 2 fix 3, Z5; this overrides the boards' inherited 1.65, fix 1's U5). */
 h1, h2, h3 { line-height: 1.15; }
 p { margin: 0 0 16px; }
@@ -128,7 +132,8 @@ main p, main li { max-width: var(--measure); }
 .btn.pri.busy { background: var(--muted); cursor: progress; }
 .btn.sec { background: transparent; color: var(--ink); border-color: var(--field-line); }
 .btn.sec:hover { border-color: var(--ink); }
-.btn.sec:active { background: var(--raise); transform: translateY(1px); }
+/* Pressed: the raise fill with the field-line edge, as the state sheet draws it, not the hover's ink edge (run 2 fix 6, V4). */
+.btn.sec:active { background: var(--raise); border-color: var(--field-line); transform: translateY(1px); }
 .btn.sm { min-height: 48px; padding: 0 20px; font-size: 17px; }
 .btn:disabled, .btn[aria-disabled="true"]:not(.busy) { background: var(--raise); color: var(--muted); border-color: var(--field-line); cursor: not-allowed; transform: none; }
 .lnk {
@@ -187,6 +192,7 @@ button.lnk { background: none; border: 0; padding: 0; cursor: pointer; }
    muted, 5.5:1, where field-line would give 2.8:1 (run 2 fix 1, X6; fix 2, K2). */
 .foot .btn.sec { border-color: var(--field-line); }
 .foot .btn.sec:hover { border-color: var(--ink); }
+.foot .btn.sec:active { border-color: var(--field-line); }
 :root[data-theme="light"] .foot .btn.sec:not(:hover) { border-color: var(--muted); }
 .foot .foot-addr { margin-top: 16px; }
 
@@ -198,6 +204,29 @@ h1.hero { font-size: 58px; margin: 0 0 24px; }
 /* The portrait's box never shrinks: 76 by 76 at every phone width, as the board draws it (run 2 fix 2, Y1). */
 .who picture { flex: none; }
 .who-name { font-weight: 700; display: block; }
+/* ---- Home: the headline, the line and the portrait as one unit (B's ruling of 2026-11-27; run 2 fix 6, V1) ----
+   A rule under the headline meets the portrait's ring at 12 o'clock. A dot in the map's accent runs along the rule,
+   enters the ring and goes once round (counter-clockwise), coming to rest at 3 o'clock beside the name; about five
+   seconds in all, transform and opacity only, and at rest from the start under reduced motion. */
+.who { position: relative; --c: 56px; }
+.who::before { content: ""; position: absolute; top: 0; left: var(--c); right: 0; border-top: 2px solid var(--field-line); }
+.medal { position: relative; flex: none; width: 112px; height: 112px; display: grid; place-items: center; }
+.medal::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--field-line); border-radius: 50%; }
+.who .medal img { width: 96px; height: 96px; border-radius: 50%; }
+.medal .orbit { position: absolute; inset: 0; transform: rotate(-270deg); animation: orbit 2.6s var(--ease-out) 1.9s 1 both; }
+.medal .orbit i, .who .car i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.medal .orbit i { left: 50%; top: 1px; margin: -5px 0 0 -5px; animation: dot-in 1ms linear 1.9s 1 both; }
+.who .rail { position: absolute; top: 1px; left: var(--c); right: 0; height: 0; }
+.who .car { position: absolute; inset: 0; animation: rail 1.6s var(--ease-in) 300ms 1 both; }
+.who .car i { right: -5px; top: -5px; }
+@keyframes rail { 0% { transform: translateX(0); opacity: 1; } 99% { opacity: 1; } 100% { transform: translateX(-100%); opacity: 0; } }
+@keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(-270deg); } }
+@keyframes dot-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .who .rail { display: none; }
+  .medal .orbit, .medal .orbit i { animation: none; }
+}
+@media (max-width: 600px) { .who { --c: 45px; } .medal { width: 90px; height: 90px; } .who .medal img { width: 76px; height: 76px; } }
 .lede { font-size: 21px; margin: 0 0 28px; }
 .trustline { font-size: 18px; font-weight: 700; margin-top: 20px; color: var(--ink); }
 .map { display: block; width: 100%; height: auto; }
@@ -418,6 +447,9 @@ legend { padding: 0; margin: 0 0 12px; }
 .sample-top { margin-top: 48px; }
 h2.k { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; line-height: 1.15; }
 .prose.solo { max-width: 68ch; }
+/* A one-column page (How we use AI) closes as the article template does: its last section keeps the 72px under it,
+   so its button sits 200px above the footer at 1440, as on Services (run 2 fix 6, V6). */
+.prose.solo > section:last-child { padding-bottom: 72px; }
 /* The closing block follows the last section with no extra space, as the boards (run 2 fix 2, U-e). */
 .next .btns { margin-top: 8px; }
 .links-list { list-style: none; padding-left: 0; }
@@ -530,18 +562,20 @@ h1.hero.score-h1 { font-size: 52px; margin: 0 0 24px; }
 .q legend { font-size: 21px; line-height: 1.4; font-weight: 700; }
 /* The why line follows the options, so nothing above a tapped option moves when it shows (run 2 fix 3, Z1). */
 .q .why { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.q .ch { margin-bottom: 10px; padding: 10px 16px; line-height: 1.4; }
+/* An answer's lines are 30px apart and a two-line tile is 64px at 390, as the board's (run 2 fix 6, V5). */
+.q .ch { margin-bottom: 10px; padding: 1px 16px; line-height: 1.6667; }
 /* A chosen tile on the Score keeps its size: its 2px edge takes the place of 1px of padding, so the tile it leaves does
    not shrink and nothing under it moves (run 2 fix 3, Z1). It looks as the state sheet draws it: a 2px ink edge on raise. */
 .score-form .ch:has(input:checked) { padding-left: 15px; padding-right: 15px; }
-.score-form .q .ch:has(input:checked) { padding: 9px 15px; }
+.score-form .q .ch:has(input:checked) { padding: 0 15px; }
 .q:disabled .ch { color: var(--muted); border-style: dashed; cursor: not-allowed; }
 .pts { margin-left: auto; padding-left: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
 .cm { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--accent); }
 .q-moves { margin: 4px 0 0; padding: 4px 0 4px 16px; border-left: 2px solid var(--field-line); }
 .mv { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
 .mv-k { font-weight: 700; }
-.score-go { padding-top: 64px; }
+/* Score me sits 152px under the last answer above 600px and 86px on a phone, as the board's (run 2 fix 6, V5). */
+.score-go { padding-top: 142px; }
 .score-pv1 { margin-top: 12px; }
 .result { padding-top: 48px; }
 /* After a score the result opens the page, as the board draws it; the page's one h1 stays in the document (run 2 fix 1, U2). */
@@ -559,7 +593,8 @@ h1.hero.score-h1 { font-size: 52px; margin: 0 0 24px; }
 .band-name { font-size: 35px; margin: 8px 0 16px; }
 .meters { list-style: none; margin: 24px 0 0; padding: 0; }
 .meters li { margin: 0 0 14px; }
-.meters .lab { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+/* The label keeps the body's leading, as the board's: the rows are 58 to 59px apart (run 2 fix 6, V5). */
+.meters .lab { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 700; }
 /* The board's meter: 12px with its edge, a rounded track, a square-ended fill (run 2 fix 1, U2). */
 .meters meter { display: block; width: 100%; height: 12px; margin-top: 6px; overflow: hidden; -webkit-appearance: none; appearance: none; background: var(--raise); border: 1px solid var(--field-line); border-radius: 6px; }
 .meters meter::-webkit-meter-bar { height: 10px; background: var(--raise); border: 0; border-radius: 0; }
@@ -602,6 +637,7 @@ h1.hero.score-h1 { font-size: 52px; margin: 0 0 24px; }
 @media (max-width: 600px) {
   .prog { top: 65px; }
   .prog-secs { display: none; }
+  .score-go { padding-top: 76px; }
   .qsec h2 { font-size: 28px; }
   .q legend { font-size: 19px; }
   .score-num { font-size: 72px; }

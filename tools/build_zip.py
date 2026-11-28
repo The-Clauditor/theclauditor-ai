@@ -11,13 +11,17 @@ RESOLVED, the build runs only against a words ledger named by --words-ledger (th
 traces every shipped sentence to its source); the copy is then not passed, and the ledger's
 path and sha256 go into the build report. Zips the stage root-relative with Python's zipfile (never the zip
 command on a network mount) into a temp file, moves it into place with mv -f, prints its sha256
-and entry count, and writes out/BUILD-<date>.txt (the per-file sha256 list).
+and entry count, and writes its build report beside the zip (the per-file sha256 list; named below).
 The zip is deterministic: sorted entries, one timestamp (the build date), fixed permissions.
 Run 2 (2026-11-20): --words-ledger is always required and its sha256 always recorded. --staging builds
 open words (build.py --staging), names the zip theclauditor-ai-site-<date>-staging.zip and its report
 BUILD-<date>-staging.txt, whose first line is STAGING ONLY. The report also carries
 "functions sha256: <sha256 of functions/contact/send.js, or none yet>". The zip holds the static site only.
 The stage is $TMPDIR/clauditor-site-run2/stage.
+Run 2 fix 6 (V8): the report is named for its zip, beside whatever --out names: BUILD-<the zip's name without
+theclauditor-ai-site- and .zip>.txt (theclauditor-ai-site-2026-11-28.zip -> BUILD-2026-11-28.txt; ...-fix5.zip ->
+BUILD-2026-11-25-fix5.txt), the name the stage and deploy scripts look for. If that report already exists the build
+stops before anything is built or moved, so no release's report is ever written over.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -62,6 +66,14 @@ def main():
     if not os.path.isfile(args.ledger) or os.path.getsize(args.ledger) == 0:
         die("--words-ledger names no file, or an empty one")
     args.out = args.out or os.path.join(SITE, "out", (STAGING_NAME if args.staging else ZIP_NAME) % args.build_date)
+    zname = os.path.basename(args.out)
+    if not zname.endswith(".zip"):
+        die("--out must name a .zip file")
+    tag = zname[:-len(".zip")]
+    tag = tag[len("theclauditor-ai-site-"):] if tag.startswith("theclauditor-ai-site-") else tag
+    report = os.path.join(os.path.dirname(os.path.abspath(args.out)), "BUILD-%s.txt" % tag)
+    if os.path.exists(report):
+        die("the report %s already exists; a report is never written over (name another --out)" % report)
 
     tmp_root = os.path.realpath(os.environ.get("TMPDIR") or tempfile.gettempdir())
     work = os.path.join(tmp_root, "clauditor-site-run2")
@@ -134,9 +146,7 @@ def main():
              "entries: %d files + %d directories" % (len(files), len(dirs)),
              "", "per-file sha256 (stage):"]
     lines += ["%s  %s" % (sha_file(os.path.join(stage, f)), f) for f in files]
-    report = os.path.join(os.path.dirname(os.path.abspath(args.out)),
-                          ("BUILD-%s-staging.txt" if args.staging else "BUILD-%s.txt") % args.build_date)
-    with open(report, "w", encoding="utf-8", newline="\n") as fh:
+    with open(report, "x", encoding="utf-8", newline="\n") as fh:   # "x": never over an existing report
         fh.write("\n".join(lines) + "\n")
     print("build_zip: %s" % args.out)
     print("build_zip: sha256 %s · %d files + %d directory entries · Security+ link %s"

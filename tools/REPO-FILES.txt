@@ -32,10 +32,12 @@ src/static/assets/portrait-about-420.jpg
 src/static/assets/portrait-about-420.webp
 src/static/assets/portrait-about-840.jpg
 src/static/assets/portrait-about-840.webp
-src/static/assets/portrait-home-192.jpg
-src/static/assets/portrait-home-192.webp
-src/static/assets/portrait-home-96.jpg
-src/static/assets/portrait-home-96.webp
+src/static/assets/portrait-home-line-192.jpg
+src/static/assets/portrait-home-line-192.webp
+src/static/assets/portrait-home-line-288.jpg
+src/static/assets/portrait-home-line-288.webp
+src/static/assets/portrait-home-line-96.jpg
+src/static/assets/portrait-home-line-96.webp
 src/static/assets/score.js
 src/static/assets/site.css
 src/static/assets/theme.js

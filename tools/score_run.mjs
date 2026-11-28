@@ -84,12 +84,13 @@ async function launch() {
 }
 
 // The site is dark by default whatever the device says (run 2 fix 4, W15): a page opens dark; dark: false stores the
-// light choice in localStorage before any page script runs, as the footer button would.
+// light choice in localStorage before any page script runs, as the footer button would, under its name "theme-v2"
+// (run 2 fix 6, V2: theme.js forgets the old "theme" key).
 async function newPage(B, { scripts = true, width = 1280, height = 900, mobile = false, dark = true } = {}) {
   const { targetId } = await B.send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await B.send("Target.attachToTarget", { targetId, flatten: true });
   const s = (m, p) => B.send(m, p, sessionId);
-  const P = { targetId, reqs: [], extra: {}, dialogs: [], dialogAnswer: true, errors: [], loads: 0 };
+  const P = { targetId, reqs: [], extra: {}, cached: new Set(), dialogs: [], dialogAnswer: true, errors: [], loads: 0 };
   const on = (m) => {
     if (m.sessionId !== sessionId) return;
     const p = m.params;
@@ -98,6 +99,9 @@ async function newPage(B, { scripts = true, width = 1280, height = 900, mobile =
         post: p.request.postData || "", frag: p.request.urlFragment || "", type: p.type });
     }
     if (m.method === "Network.requestWillBeSentExtraInfo") P.extra[p.requestId] = p.headers;
+    // Chrome answered it from its own cache: the request never went on the wire (run 2 fix 6, V8).
+    if (m.method === "Network.requestServedFromCache") P.cached.add(p.requestId);
+    if (m.method === "Network.responseReceived" && (p.response.fromDiskCache || p.response.fromPrefetchCache)) P.cached.add(p.requestId);
     if (m.method === "Page.javascriptDialogOpening") {
       P.dialogs.push(p.message);
       s("Page.handleJavaScriptDialog", { accept: P.dialogAnswer }).catch(() => {});
@@ -110,7 +114,7 @@ async function newPage(B, { scripts = true, width = 1280, height = 900, mobile =
   await s("Network.setCacheDisabled", { cacheDisabled: false });
   await s("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile, screenWidth: width, screenHeight: height });
   await s("Emulation.setEmulatedMedia", { media: "", features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }] });
-  if (!dark) await s("Page.addScriptToEvaluateOnNewDocument", { source: 'try { localStorage.setItem("theme", "light"); } catch (e) {}' });
+  if (!dark) await s("Page.addScriptToEvaluateOnNewDocument", { source: 'try { localStorage.setItem("theme-v2", "light"); } catch (e) {}' });
   if (!scripts) await s("Emulation.setScriptExecutionDisabled", { value: true });
   Object.assign(P, {
     s,
@@ -203,7 +207,8 @@ checks.R01 = async (B) => {
 // Every request: a GET to --base, for the page or its own assets; no answer, score or code in it.
 function auditRequests(P, scores, code) {
   const problems = [], origin = new URL(BASE).origin, cssRef = new Set();
-  const ok = /^\/(score\/(\?(track=(household|business)|ref=[^&]*))?|assets\/score\.js\?v=[0-9a-f]{12}|assets\/site\.css|fonts\/[a-z0-9-]+\.woff2|favicon\.svg)$/;
+  // Every asset address carries ?v=<12 hex> (run 2 fix 6, V3).
+  const ok = /^\/(score\/(\?(track=(household|business)|ref=[^&]*))?|assets\/score\.js\?v=[0-9a-f]{12}|assets\/site\.css\?v=[0-9a-f]{12}|fonts\/[a-z0-9-]+\.woff2\?v=[0-9a-f]{12}|favicon\.svg\?v=[0-9a-f]{12})$/;
   for (const r of P.reqs) {
     const u = new URL(r.url);
     if (r.method !== "GET") problems.push(r.method + " " + r.url);
@@ -216,13 +221,15 @@ function auditRequests(P, scores, code) {
     if (code && hay.includes(code) && !u.search.includes("ref=" + code)) problems.push("the code in " + r.url);
     // The page's own requests carry no Referer (its referrer meta). A font that site.css asks for
     // carries the stylesheet's address, which the browser sets and the page cannot change; it is
-    // allowed only when it is exactly <base>/assets/site.css (no page address, no code, no score).
+    // allowed only when it is exactly <base>/assets/site.css?v=<12 hex> (no page address, no code, no score).
+    // A request Chrome served from its own cache never went on the wire, and an empty Referer is none: Chrome's
+    // provisional headers show "" there (run 2 fix 6, V8; the live trial's flag 4).
     const hdr = P.extra[r.id] || r.headers;
-    const ref = Object.entries(hdr).find(([k]) => k.toLowerCase() === "referer");
-    if (ref && ref[1] !== origin + "/assets/site.css") problems.push("a Referer on " + u.pathname + ": " + ref[1]);
+    const ref = P.cached.has(r.id) ? null : Object.entries(hdr).find(([k, v]) => k.toLowerCase() === "referer" && v !== "");
+    if (ref && !/^\/assets\/site\.css\?v=[0-9a-f]{12}$/.test(ref[1].startsWith(origin + "/") ? ref[1].slice(origin.length) : ref[1])) problems.push("a Referer on " + u.pathname + ": " + ref[1]);
     if (ref) cssRef.add(u.pathname);
   }
-  return { problems, summary: `${P.reqs.length} requests, all GET to ${origin} (page, score.js, site.css, fonts, favicon), none with a body, an answer, a score or a code; no Referer but on ${cssRef.size} font request(s) made by site.css, whose Referer is ${origin}/assets/site.css` };
+  return { problems, summary: `${P.reqs.length} requests (${[...P.cached].filter((id) => P.reqs.some((r) => r.id === id)).length} from Chrome's cache), all GET to ${origin} (page, score.js, site.css, fonts, favicon, each ?v=), none with a body, an answer, a score or a code; no Referer but on ${cssRef.size} font request(s) made by site.css, whose Referer is ${origin}/assets/site.css?v=` };
 }
 
 checks.R02 = async (B) => {
@@ -283,7 +290,7 @@ checks.R05 = async (B) => {
   await P.ev('__q("[data-go-deeper]").click()');
   await answer(P, fx("F-H-deeper").answers); await press(P);
   const s = await P.ev(`(async () => ({ local: Object.keys(localStorage), session: sessionStorage.length, cookie: document.cookie, idb: indexedDB.databases ? (await indexedDB.databases()).map(d => d.name) : "n/a" }))()`);
-  const ok = s.local.every((k) => k === "theme") && s.session === 0 && s.cookie === "" && Array.isArray(s.idb) && s.idb.length === 0;
+  const ok = s.local.every((k) => k === "theme-v2") && s.session === 0 && s.cookie === "" && Array.isArray(s.idb) && s.idb.length === 0;
   report("R05", ok, `after a core and a full run: localStorage keys [${s.local}] · sessionStorage ${s.session} · document.cookie "${s.cookie}" · IndexedDB databases [${s.idb}]`);
   await P.close();
 };

@@ -10,7 +10,8 @@
 #
 # score.js is theme.js, questions.js, score.module.js and score-page.js, in that order, with one
 # newline between files: the page loads one script, and it begins with the site's theme.js byte for
-# byte (check_site.py G26). Its cap is 33,792 bytes; over it, the build stops and prints the bytes of
+# byte (check_site.py G26). Its cap is 34,048 bytes (run 2 fix 6, V2: B's allowance for the dark-first theme.js; it was
+# 33,792); over it, the build stops and prints the bytes of
 # each file. No minifier (N4). Exit 0 only when every step passes; it never prints PASS or
 # "identical" for a step it did not run. Standard tools, python3 and node only.
 set -u
@@ -24,7 +25,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-CAP=33792
+CAP=34048
 theme="$pkg/src/static/assets/theme.js"
 q="$pkg/src/js/questions.js"
 m="$pkg/src/js/score.module.js"

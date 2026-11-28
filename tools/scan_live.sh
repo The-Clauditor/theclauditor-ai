@@ -18,6 +18,9 @@
 # answered 405. --pages-only (with --host <preview address>) reads that one host only (no www.), runs the
 # header, page and byte checks, and skips mta-sts, TLS, the outside graders, mail and DNS (L09, L10, L12,
 # L13, L14); the canonical origin stays https://theclauditor.ai.
+# Run 2 fix 6 (2026-11-28): the pages load the stylesheet, theme.js, the fonts and the images at ?v=<12 hex> addresses;
+# L07 counts the theme.js tag with or without it (so the scan reads a release from before fix 6 too); L18 follows
+# site.css's url()s as written, ?v= included.
 # Exits 1 when any line is FAIL. bash 3.2-compatible; runs on macOS and on Ubuntu.
 set -u
 
@@ -182,7 +185,8 @@ print("%d|%d|%s|%s" % (len(missing), len(said), " ".join(missing) or "-", " ".jo
 
   # v1.1: theme.js loads on every page, the policy page included; no other script may appear.
   bad=""; for h in $HOSTS; do k="$(key "$h" /security-policy/)"; c="$(code "$h" /security-policy/)"
-    ns="$(grep -o -i '<script' "$TMP/$k.b" | wc -l | tr -d ' ')"; nt="$(grep -o '<script src="/assets/theme.js"></script>' "$TMP/$k.b" | wc -l | tr -d ' ')"
+    # run 2 fix 6 (V3): the tag carries ?v=<12 hex>; a release from before fix 6 has none, so either form counts
+    ns="$(grep -o -i '<script' "$TMP/$k.b" | wc -l | tr -d ' ')"; nt="$(grep -o -E '<script src="/assets/theme\.js(\?v=[0-9a-f]{12})?"></script>' "$TMP/$k.b" | wc -l | tr -d ' ')"
     { [ "$c" = "200" ] && [ "$ns" = "$nt" ] && [ "$ns" -le 1 ] && grep -q "$REPO_STRING" "$TMP/$k.b"; } \
       || bad="$bad $h($c, scripts $ns, theme.js tags $nt, repo string $(grep -c "$REPO_STRING" "$TMP/$k.b"))"
   done

@@ -1,10 +1,11 @@
 /* theme.js - the light/dark switch, the phone action bar and the contact form's checks. Every page loads this one script; /score/ loads it inside score.js.
-   It keeps one value ("theme") in localStorage and sends nothing anywhere. Every word it
+   It keeps one value ("theme-v2") in localStorage and sends nothing anywhere. Every word it
    shows is in the page. Without it, every page still works. */
 (function () {
   var root = document.documentElement;
   try {
-    var saved = localStorage.getItem("theme");
+    localStorage.removeItem("theme");
+    var saved = localStorage.getItem("theme-v2");
     if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
   } catch (e) {}
   function all(s, el) { return (el || document).querySelectorAll(s); }
@@ -23,7 +24,7 @@
       b.addEventListener("click", function () {
         var next = current() === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) {}
+        try { localStorage.setItem("theme-v2", next); } catch (e) {}
         label();
       });
     });

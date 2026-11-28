@@ -25,6 +25,11 @@ pages are built outside the sitemap, as the 404 is. Header values are written wi
 character as an entity, and a built page that still holds a non-ASCII character stops the build.
 Open words: --staging builds pages that carry a data-proposal mark (data-proposal="proof", "b-slot" or
 "r18") and prints OPEN WORDS: <n>; without it, data-proposal, PROOF NEEDED or B-SLOT stops the build.
+Versioned addresses (run 2 fix 6, V3): every link a built page makes to the stylesheet, a script, a font, an image,
+the favicon or the share card (<link href>, <script src>, <img>/<source> src and srcset, the og:image content), and
+every url() in the built site.css, carries ?v=<the first 12 hex of that file's sha256>, read from the built file, so a
+browser's cached copy is never shown after a change. File names do not change. A reference to such a file that is
+left without its ?v=, or with one that does not match the file, stops the build.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -59,6 +64,10 @@ OPTIONAL = {"script": ("/assets/score.js",), "referrer": ("no-referrer",), "robo
 OPEN_RE = re.compile(r'data-proposal="(proof|b-slot|r18)"')
 SP_RE = re.compile(r"<!--SP:WITH-->(.*?)<!--/SP:WITH--><!--SP:WITHOUT-->(.*?)<!--/SP:WITHOUT-->", re.S)
 LITTER = (".DS_Store", "__MACOSX")
+# The files a page loads by address and that the build versions (V3): the stylesheet, the scripts, the images, the fonts.
+ASSET_RE = re.compile(r"/(?:assets/[A-Za-z0-9._-]+\.(?:css|js|jpg|webp|png|svg)|fonts/[A-Za-z0-9._-]+\.woff2|favicon\.svg)")
+LOAD_TAG_RE = re.compile(r"<(?:link|script|img|source|meta)\b[^>]*>", re.I)
+ATTR_RE = re.compile(r'(\s(?:href|src|srcset|content)=")([^"]*)(")')
 
 
 def die(msg):
@@ -87,6 +96,62 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
+
+
+def vhash(dest, rel):
+    with open(os.path.join(dest, rel.lstrip("/")), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:12]
+
+
+def version_css(dest):
+    """Give every url() in the built site.css its ?v=; return the count."""
+    css_path = os.path.join(dest, "assets", "site.css")
+    css = read(css_path)
+    urls = re.findall(r"url\(([^)]*)\)", css)
+    n = [0]
+
+    def sub(m):
+        u = m.group(1)
+        if not ASSET_RE.fullmatch(u) or not os.path.isfile(os.path.join(dest, u.lstrip("/"))):
+            die("assets/site.css: url(%s) is not a file the build versions" % u)
+        n[0] += 1
+        return "url(%s?v=%s)" % (u, vhash(dest, u))
+    css = re.sub(r"url\(([^)]*)\)", sub, css)
+    if n[0] != len(urls) or n[0] == 0:
+        die("assets/site.css: %d url() found, %d versioned" % (len(urls), n[0]))
+    write(css_path, css)
+    return n[0]
+
+
+def version_page(html, dest, name):
+    """Give every load of a versioned file in a built page its ?v= (V3); then prove none is left without it."""
+    def one(u):
+        if "?" in u:
+            return u
+        local = u[len(ORIGIN):] if u.startswith(ORIGIN + "/") else u
+        if not ASSET_RE.fullmatch(local):
+            return u
+        if not os.path.isfile(os.path.join(dest, local.lstrip("/"))):
+            die("%s: %s names no built file" % (name, u))
+        return u + "?v=" + vhash(dest, local)
+
+    def attr(m):
+        val = m.group(2)
+        if m.group(1).strip().startswith("srcset"):
+            val = ", ".join(" ".join([one(p.strip().split(" ")[0])] + p.strip().split(" ")[1:])
+                            for p in val.split(",") if p.strip())
+        else:
+            val = one(val)
+        return m.group(1) + val + m.group(3)
+    html = LOAD_TAG_RE.sub(lambda m: ATTR_RE.sub(attr, m.group(0)), html)
+    for tag in LOAD_TAG_RE.findall(html):
+        for _, val, _ in ATTR_RE.findall(tag):
+            for u in [p.strip().split(" ")[0] for p in val.split(",")] if "srcset" in tag else [val]:
+                local = u[len(ORIGIN):] if u.startswith(ORIGIN + "/") else u
+                path, _, q = local.partition("?")
+                if ASSET_RE.fullmatch(path) and q != "v=" + vhash(dest, path):
+                    die("%s: %s is not versioned to its file" % (name, u))
+    return html
 
 
 def nav_links(current):
@@ -218,6 +283,7 @@ def main():
             os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
             shutil.copyfile(os.path.join(root, f), os.path.join(dest, rel))
 
+    css_urls = version_css(dest)
     built, open_words = [], 0
     pages_dir = os.path.join(src, "pages")
     for name in sorted(os.listdir(pages_dir)):
@@ -262,7 +328,7 @@ def main():
         head = head.replace("{{JSONLD}}", read(os.path.join(src, "partials", "jsonld.html"))
                             if meta.get("jsonld") == "yes" else "")
         nav = partials["nav.html"].replace("{{NAV_LINKS}}", nav_links(path))
-        html = head + nav + body + partials["footer.html"] + partials["tail.html"]
+        html = version_page(head + nav + body + partials["footer.html"] + partials["tail.html"], dest, name)
         if "data-proposal" in html and not args.staging:
             die("%s: a data-proposal mark survived into the built page" % name)
         if any(ord(c) > 127 for c in html):
@@ -299,6 +365,7 @@ def main():
           % (len(built), " (STAGING)" if args.staging else "", "set" if url else "not set", args.build_date,
              scan_day or "-", scan_from, dest))
     print("build: pages built: " + " ".join(sorted(built)))
+    print("build: versioned addresses: %d url() in assets/site.css; every page's stylesheet, scripts, fonts and images" % css_urls)
     if args.staging:
         print("OPEN WORDS: %d" % open_words)
 
