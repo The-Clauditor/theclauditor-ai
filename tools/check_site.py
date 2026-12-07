@@ -29,6 +29,11 @@ favicon or the share card from a page, and every url() in site.css, carries ?v=<
 sha256>, and no built page or site.css names one of those files without it (G05 and G08 read the versioned tags).
 G24 allows one animation, Home's byline (B, 2026-11-27): the keyframes rail, orbit and dot-in on transform and opacity
 only, each run once on the byline's own selectors and ended within five seconds, and stopped under reduced motion.
+Run 2 fix 7 (2026-11-28, run 2.2): G24 also allows Home's map (B, 2026-11-28), and only it: the keyframes map-out and
+map-in on transform only, repeating on the map's own selectors, while Home's figure holds the pause control first (a
+checkbox, class mapsw, named "Pause motion") and site.css holds both its paused rule and its reduced-motion rule.
+Its stem is the one gradient allowed: a dash pattern of the accent and transparent, on .stem only.
+FORBIDDEN_CI no longer refuses the old coin word (B removed that clause from GUARDRAILS.md, 2026-11-28).
 Home's portrait is the line drawing, portrait-home-line-96/192/288 (jpg and webp); the old photo crops are gone.
 The Score (its convoy's Leg 3): G26 assets/score.js (at most 34,048 bytes, ASCII, theme.js byte for byte
 first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
@@ -123,7 +128,7 @@ SCORE_SOURCES = ["static/assets/theme.js", "js/questions.js", "js/score.module.j
 FORBIDDEN = ["Enterprise-grade", "gold standard", "etired", "federal trial", "most capable",
              "air-gapped", "HIPAA", "reseller", "our clients", "paying client", "[CONFIRM-", "[B-",
              "{{", "<!--SP:", "fonts.googleapis"]
-FORBIDDEN_CI = ["medallion", "Hardened by hand", "steel", "tempered", "Element 6", "periodic table", "armor"]
+FORBIDDEN_CI = ["Hardened by hand", "steel", "tempered", "Element 6", "periodic table", "armor"]
 # Internal names are never written into this public file. They are read, one literal per line
 # (case-insensitive), from these private lists when present; neither is in the repository.
 PRIVATE_LISTS = [os.path.join(BASE, "PRIVATE-DENYLIST.txt"),
@@ -862,7 +867,7 @@ def run_gates(args, dist, tmp):
         gate("G22", "PASS" if ok else "FAIL", "<main> only: domains %s; fictional x%d; SAMPLE x%d; (sample) x%d%s"
              % (sorted(doms), n_fic, n_sam, n_par, (" — other domains: %s" % problems) if problems else ""))
 
-    g24(css)
+    g24(css, pages)
     g26(args, dist)
     g27(pages)
     g28(args, pages)
@@ -1376,7 +1381,7 @@ def g19_g21(args, tmp):
                                 ("set" if wf_sp else "not set")))
 
 
-def g24(css):
+def g24(css, pages):
     """The look's tokens, dark by default (B, 2026-11-24): two blocks in order, the dark :root first and light only under
     the stored choice, the 14 roles of tools/tokens.json in each; the device's setting chooses nothing; nothing else colored."""
     problems = []
@@ -1425,8 +1430,13 @@ def g24(css):
                 worst.append((c, theme, fg, bg))
             if c < floor:
                 problems.append("%s %s on %s = %.2f (want %.1f)" % (theme, fg, bg, c, floor))
+    # Home's map (run 2 fix 7): its stem is a dashed line, painted as a repeating gradient of the accent and transparent,
+    # on .stem only; it is the one gradient allowed, and the 11-11 look's gradients stay dropped.
+    css_d, n_dash = STEM_DASH.subn(r"\1<the stem's dashes>", css)
+    if n_dash not in (0, 2):
+        problems.append("the map's stem dashes x%d (want 2: the wide and the phone dash)" % n_dash)
     for s in DROPPED:
-        if s in css:
+        if s in css_d:
             problems.append("dropped item present: " + s)
     if css.count("!important") != 1 or not re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}", css):
         problems.append("!important x%d (want once, on [hidden])" % css.count("!important"))
@@ -1444,6 +1454,7 @@ def g24(css):
     if "box-shadow" in body:
         problems.append("box-shadow present")
     problems += byline_motion(body)
+    problems += map_motion(body, pages)
     for v in re.findall(r"transition:\s*([^;}]*)", body):
         for part in v.split(","):
             bits = part.split()
@@ -1459,7 +1470,9 @@ def g24(css):
          "%.2f (%s %s on %s); field edges and focus 3:1 or more; one !important (on [hidden]); no raw color outside "
          "the tokens; families the two faces and their fallbacks; transitions from the duration tokens, zero under "
          "reduced motion; one animation, Home's byline: keyframes rail, orbit and dot-in on transform and opacity, each "
-         "run once on its own selectors, all ended by %.1fs, at rest under reduced motion" % (w + (BYLINE_END[0] / 1000.0,)))
+         "run once on its own selectors, all ended by %.1fs, at rest under reduced motion; and Home's map: keyframes "
+         "map-out and map-in on transform only, repeating on its own selectors, with its pause control first in the figure "
+         "(\"Pause motion\"), its paused rule and its reduced-motion rule; the one gradient the map's stem dashes" % (w + (BYLINE_END[0] / 1000.0,)))
 
 
 BYLINE_KEYFRAMES = {"rail", "orbit", "dot-in"}
@@ -1477,9 +1490,12 @@ def byline_motion(body):
     reduced-motion block hides the rail and stops the orbit, so the dot is at rest from the start."""
     problems = []
     kfs = re.findall(r"@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}", body)
-    if sorted(n for n, _ in kfs) != sorted(BYLINE_KEYFRAMES) or body.count("@keyframes") != 3:
-        problems.append("@keyframes %s, want only %s" % (sorted(n for n, _ in kfs), sorted(BYLINE_KEYFRAMES)))
+    allowed = BYLINE_KEYFRAMES | MAP_KEYFRAMES
+    if sorted(n for n, _ in kfs) != sorted(allowed) or body.count("@keyframes") != len(allowed):
+        problems.append("@keyframes %s, want only %s" % (sorted(n for n, _ in kfs), sorted(allowed)))
     for name, inner in kfs:
+        if name in MAP_KEYFRAMES:
+            continue
         for decls in re.findall(r"\{([^{}]*)\}", inner):
             props = {d.partition(":")[0].strip() for d in decls.split(";") if d.strip()}
             if props - {"transform", "opacity"}:
@@ -1489,6 +1505,8 @@ def byline_motion(body):
     for sel, decls in re.findall(r"([^{}]+)\{([^{}]*)\}", rest):
         for prop, val in re.findall(r"(animation[\w-]*)\s*:\s*([^;]+)", decls):
             sel_n, val = " ".join(sel.split()), val.strip()
+            if sel_n in MAP_SELECTORS:
+                continue
             if prop != "animation":
                 problems.append("%s: %s (only the shorthand)" % (sel_n, prop))
             elif val == "none":
@@ -1505,6 +1523,91 @@ def byline_motion(body):
     if not re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.who \.rail\s*\{\s*display:\s*none;?\s*\}\s*"
                      r"\.medal \.orbit,\s*\.medal \.orbit i\s*\{\s*animation:\s*none;?\s*\}\s*\}", body):
         problems.append("no reduced-motion block that hides the byline's rail and stops its orbit")
+    return problems
+
+
+MAP_KEYFRAMES = {"map-out", "map-in"}
+STEM_DASH = re.compile(r"(\.stem \{[^{}]*?background: )repeating-linear-gradient\(to bottom, var\(--accent\) 0 (\d+)px, "
+                       r"transparent \2px (\d+)px\)")
+MAP_ANIMATED = {".map .dot": "map-out", ".beadtrack": "map-in"}
+MAP_DELAYED = {".map .dot.s%d" % i for i in range(2, 7)}
+MAP_PAUSED = ".mapsw:checked ~ .map .dot, .mapsw:checked ~ .beadtrack"
+MAP_STOPPED = ".map .dot, .beadtrack"
+MAP_SELECTORS = set(MAP_ANIMATED) | MAP_DELAYED | {MAP_PAUSED, MAP_STOPPED}
+
+
+def map_motion(body, pages):
+    """Home's map (B, 2026-11-28; run 2 fix 7, M2): the stylesheet's second animation, and the only one that repeats.
+    Its two keyframes move transform alone (each step may set its own easing); each runs on the map's own selector and
+    repeats; the dots after the first only start later. It is allowed only while Home's figure holds the pause control
+    first (WCAG 2.2.2: a checkbox, class mapsw, named "Pause motion", with its visible label), the stylesheet pauses
+    every one of them when it is ticked, and the reduced-motion rule stops them and hides the control."""
+    problems = []
+    for name, inner in re.findall(r"@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}", body):
+        if name not in MAP_KEYFRAMES:
+            continue
+        for decls in re.findall(r"\{([^{}]*)\}", inner):
+            props = {d.partition(":")[0].strip() for d in decls.split(";") if d.strip()}
+            if props - {"transform", "animation-timing-function"} or "transform" not in props:
+                problems.append("@keyframes %s moves %s (transform only)" % (name, sorted(props - {"animation-timing-function"})))
+    rest = re.sub(r"@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", body)
+    seen = set()
+    for sel, decls in re.findall(r"([^{}]+)\{([^{}]*)\}", rest):
+        sel_n = " ".join(sel.split())
+        for prop, val in re.findall(r"(animation[\w-]*)\s*:\s*([^;]+)", decls):
+            val = val.strip()
+            if sel_n not in MAP_SELECTORS:
+                if MAP_KEYFRAMES & set(val.replace(",", " ").split()):
+                    problems.append("%s: %s %r (the map's motion on another selector)" % (sel_n, prop, val))
+                continue
+            if prop == "animation" and val == "none":
+                ok = sel_n == MAP_STOPPED
+            elif prop == "animation":
+                ok = MAP_ANIMATED.get(sel_n) == val.split()[0] and "infinite" in val.split() and "," not in val
+                if ok:
+                    seen.add(sel_n)
+            elif prop == "animation-delay":
+                ok = sel_n in MAP_DELAYED and re.fullmatch(r"[\d.]+m?s", val) is not None
+            elif prop == "animation-play-state":
+                ok = sel_n == MAP_PAUSED and val == "paused"
+            else:
+                ok = False
+            if not ok:
+                problems.append("%s: %s %r (only the map's two, repeating, paused by its control)" % (sel_n, prop, val))
+    if seen != set(MAP_ANIMATED):
+        problems.append("the map's animations %s, want %s" % (sorted(seen), sorted(MAP_ANIMATED)))
+    if not re.search(r"\.mapsw:checked ~ \.map \.dot,\s*\.mapsw:checked ~ \.beadtrack\s*\{\s*animation-play-state:\s*paused;?\s*\}", rest):
+        problems.append("no rule that pauses the map's motion when its control is ticked")
+    if not re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.map \.dot,\s*\.beadtrack\s*\{\s*animation:\s*none;?\s*\}"
+                     r"\s*\.mapsw,\s*\.mapbtn\s*\{\s*display:\s*none;?\s*\}\s*\}", body):
+        problems.append("no reduced-motion block that stops the map's motion and hides its control")
+    # The pages: the control is first in Home's figure, and nothing the map's rules animate sits anywhere else.
+    home = pages.get("/", "")
+    figs = re.findall(r'<figure class="mapfig">(.*?)</figure>', home, re.S)
+    if len(figs) != 1:
+        problems.append("Home has %d map figures with the pause control's place (want 1)" % len(figs))
+    else:
+        fig = figs[0]
+        tags = re.findall(r"<(?!/)[a-zA-Z][^>]*>", fig)
+        first = [g for g in tags if not g.startswith('<div class="mapbox"')][:1]
+        a = attrs(first[0]) if first else {}
+        if not first or not first[0].startswith("<input") or a.get("type") != "checkbox" or a.get("class") != "mapsw" \
+                or a.get("aria-label") != "Pause motion" or not a.get("id"):
+            problems.append("Home's map figure does not begin with its pause control (a checkbox, class mapsw, named \"Pause motion\")")
+        elif not re.search(r'<label class="mapbtn" for="%s"' % re.escape(a["id"]), fig):
+            problems.append("the map's pause control has no visible face (label.mapbtn for #%s)" % a["id"])
+        i_sw = fig.find('class="mapsw"')
+        dots = [m.start() for m in re.finditer(r'class="dot s[1-6]"', fig)]
+        bead = fig.find('class="beadtrack"')
+        if len(dots) != 6 or bead < 0 or min(dots + [bead]) < i_sw:
+            problems.append("Home's map: %d dots and %s bead, not all after the control" % (len(dots), "a" if bead >= 0 else "no"))
+    for p, t in pages.items():
+        n_dot = sum(len(re.findall(r'class="dot\b', s)) for s in re.findall(r'<svg class="map\b.*?</svg>', t, re.S))
+        n_bead = len(re.findall(r'class="(?:[^"]* )?beadtrack\b', t))
+        if p != "/" and (n_dot or n_bead or 'class="mapsw"' in t):
+            problems.append("%s: the map's moving parts or its control outside Home" % p)
+        if p == "/" and (n_dot != 6 or n_bead != 1):
+            problems.append("/: %d map dots and %d bead tracks (want 6 and 1, in the one figure)" % (n_dot, n_bead))
     return problems
 
 

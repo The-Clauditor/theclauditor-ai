@@ -31,32 +31,47 @@ jsonld: yes
     </div>
     <p class="trustline">We never ask for your passwords &middot; Price in writing before any work &middot; A reply within three business days</p>
   </div>
-  <figure>
-    <svg class="map" viewBox="0 0 640 480" role="img" aria-label="A map of one household: email, phone, bank, photos, passwords and the home network, all reached only through you. A dashed line to someone you trust marks the way in that is not set up yet.">
-      <line class="ln" x1="330" y1="230" x2="110" y2="70"/>
-      <line class="ln" x1="330" y1="230" x2="330" y2="40"/>
-      <line class="ln" x1="330" y1="230" x2="545" y2="110"/>
-      <line class="ln" x1="330" y1="230" x2="560" y2="300"/>
-      <line class="ln" x1="330" y1="230" x2="250" y2="420"/>
-      <line class="ln" x1="330" y1="230" x2="110" y2="300"/>
-      <path class="gap" d="M330 230 Q 420 390 470 414"/>
-      <rect class="nd" x="59.0" y="44" width="102" height="52" rx="26"/>
-      <text class="tx" x="110" y="79" text-anchor="middle">Email</text>
-      <rect class="nd" x="279.0" y="14" width="102" height="52" rx="26"/>
-      <text class="tx" x="330" y="49" text-anchor="middle">Phone</text>
-      <rect class="nd" x="501.0" y="84" width="88" height="52" rx="26"/>
-      <text class="tx" x="545" y="119" text-anchor="middle">Bank</text>
-      <rect class="nd" x="502.0" y="274" width="116" height="52" rx="26"/>
-      <text class="tx" x="560" y="309" text-anchor="middle">Photos</text>
-      <rect class="nd" x="171.0" y="394" width="158" height="52" rx="26"/>
-      <text class="tx" x="250" y="429" text-anchor="middle">Passwords</text>
-      <rect class="nd" x="10.0" y="274" width="200" height="52" rx="26"/>
-      <text class="tx" x="110" y="309" text-anchor="middle">Home network</text>
-      <rect class="nd gapn" x="365.0" y="414" width="270" height="52" rx="26"/>
-      <text class="tx" x="500" y="449" text-anchor="middle">Someone you trust</text>
-      <circle class="you" cx="330" cy="230" r="56"/>
-      <text class="txi" x="330" y="239" text-anchor="middle">You</text>
-    </svg>
+  <figure class="mapfig">
+    <div class="mapbox">
+      <input class="mapsw" id="mappause" type="checkbox" aria-label="Pause motion">
+      <span class="stem" aria-hidden="true"></span>
+      <span class="beadtrack" aria-hidden="true"><i></i></span>
+      <svg class="map hm crown" viewBox="0 0 520 510" role="img" aria-label="A map of one household: email, phone, bank, photos, passwords and the home network, all reached only through you. A dashed line to someone you trust marks the way in that is not set up yet.">
+        <line class="ln" x1="260" y1="318" x2="352" y2="40"/>
+        <line class="ln" x1="260" y1="318" x2="454" y2="262"/>
+        <line class="ln" x1="260" y1="318" x2="412" y2="470"/>
+        <line class="ln" x1="260" y1="318" x2="108" y2="470"/>
+        <line class="ln" x1="260" y1="318" x2="66" y2="262"/>
+        <line class="ln" x1="260" y1="318" x2="168" y2="40"/>
+        <circle class="ring" cx="260" cy="318" r="66"/>
+        <g transform="translate(260 318) rotate(-71.69) scale(2.9283)"><circle class="dot s1" r="1.878"/></g>
+        <g transform="translate(260 318) rotate(-16.10) scale(2.0192)"><circle class="dot s2" r="2.724"/></g>
+        <g transform="translate(260 318) rotate(45.00) scale(2.1496)"><circle class="dot s3" r="2.559"/></g>
+        <g transform="translate(260 318) rotate(135.00) scale(2.1496)"><circle class="dot s4" r="2.559"/></g>
+        <g transform="translate(260 318) rotate(-163.90) scale(2.0192)"><circle class="dot s5" r="2.724"/></g>
+        <g transform="translate(260 318) rotate(-108.31) scale(2.9283)"><circle class="dot s6" r="1.878"/></g>
+        <rect class="nd" x="301.0" y="14" width="102" height="52" rx="26"/>
+        <text class="tx" x="352" y="49" text-anchor="middle">Phone</text>
+        <rect class="nd" x="396.0" y="236" width="116" height="52" rx="26"/>
+        <text class="tx" x="454" y="271" text-anchor="middle">Photos</text>
+        <rect class="nd" x="333.0" y="444" width="158" height="52" rx="26"/>
+        <text class="tx" x="412" y="479" text-anchor="middle">Passwords</text>
+        <rect class="nd" x="8.0" y="444" width="200" height="52" rx="26"/>
+        <text class="tx" x="108" y="479" text-anchor="middle">Home network</text>
+        <rect class="nd" x="22.0" y="236" width="88" height="52" rx="26"/>
+        <text class="tx" x="66" y="271" text-anchor="middle">Bank</text>
+        <rect class="nd" x="117.0" y="14" width="102" height="52" rx="26"/>
+        <text class="tx" x="168" y="49" text-anchor="middle">Email</text>
+        <circle class="you" cx="260" cy="318" r="54"/>
+        <text class="txi" x="260" y="327" text-anchor="middle">You</text>
+      </svg>
+      <span class="mapgap" aria-hidden="true"></span>
+      <svg class="map hm base" viewBox="0 0 520 80" aria-hidden="true">
+        <rect class="nd gapn" x="125.0" y="14" width="270" height="52" rx="26"/>
+        <text class="tx" x="260" y="49" text-anchor="middle">Someone you trust</text>
+      </svg>
+      <label class="mapbtn" for="mappause" aria-hidden="true"></label>
+    </div>
     <figcaption class="mapcap">Everything runs through you. The dashed line is the way in for someone you trust: on most maps it isn&rsquo;t there yet.</figcaption>
   </figure>
 </section>

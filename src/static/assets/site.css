@@ -2,8 +2,9 @@
    Colors live only in the two token blocks below (tools/tokens.json, 14 roles): dark by default, light by choice.
    Type: Literata (headlines, figures) and Atkinson Hyperlegible Next (everything else).
    Motion: transitions on transform and opacity only (SPEC section 7), from the duration tokens; all of them are zero
-   under reduced motion. Colours change at once. One animation, Home's byline (B, 2026-11-27): it runs once, on
-   transform and opacity, and is at rest from the start under reduced motion. */
+   under reduced motion. Colours change at once. Two animations, both on Home. The byline (B, 2026-11-27) runs once,
+   on transform and opacity, and is at rest from the start under reduced motion. The map's dots (B, 2026-11-28)
+   repeat, on transform only, with a pause control beside them, and stop under reduced motion and in print. */
 
 /* ---- Tokens: dark, the default: every first view, whatever the device's setting, scripts on or off (B, 2026-11-24) ---- */
 :root {
@@ -239,6 +240,61 @@ h1.hero { font-size: 58px; margin: 0 0 24px; }
 .map .tx { fill: var(--ink); font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 25px; font-weight: 700; }
 .map .txi { fill: var(--on-action); font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 26px; font-weight: 700; }
 .mapcap { font-size: 16px; color: var(--muted); margin-top: 8px; }
+
+/* ---- Home: the map, redrawn, with moving dots (B, 2026-11-28) ----
+   Six accounts fan round You; the way in for someone you trust is the dashed stem beneath. On a wide screen the figure
+   is as tall as the words beside it: the accounts sit level with the headline, the person you trust level with the
+   last line, and the stem between them takes up whatever height is left. A dot leaves You along each line in turn,
+   clockwise, one a second; then a hollow bead in the accent climbs the stem from the person you trust. Each dot starts
+   hidden under You and ends hidden under its label (the bead the other way round), so the motion is transform only.
+   One calm cycle is 8s and repeats; the round control pauses it (WCAG 2.2.2); under reduced motion nothing moves and
+   the control is gone. */
+.hero-c figure.mapfig { align-self: stretch; display: flex; flex-direction: column; width: 100%; max-width: 480px; margin-inline: auto; }
+@media (min-width: 901px) { .hero-c figure.mapfig { padding-bottom: 16px; } }
+.mapbox { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; max-height: 720px; }
+.mapbox .map { position: relative; z-index: 1; flex: none; }
+.mapgap { flex: 1 1 0; }
+.mapgap::before { content: ""; display: block; padding-top: 21.154%; }
+.stem { position: absolute; z-index: 0; left: 50%; top: 0; bottom: 0; width: 3px; margin: 61.154% 0 7.692% -1.5px; background: repeating-linear-gradient(to bottom, var(--accent) 0 8px, transparent 8px 16px); }
+.beadtrack { position: absolute; z-index: 0; left: 0; right: 0; top: 0; bottom: 0; margin: 61.154% 0 7.692%; animation: map-in 8s linear 5s infinite; }
+.beadtrack i { position: absolute; left: 50%; bottom: 0; width: 12px; height: 12px; margin: 0 0 -6px -6px; box-sizing: border-box; border: 2.5px solid var(--accent); border-radius: 50%; background: var(--ground); }
+@media (max-width: 600px) {
+  .stem { width: 2px; margin-left: -1px; background: repeating-linear-gradient(to bottom, var(--accent) 0 5px, transparent 5px 10px); }
+  .beadtrack i { width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; border-width: 2px; }
+}
+.map .ring { fill: none; stroke: var(--field-line); stroke-width: 2; }
+.map .dot { fill: var(--ink); animation: map-out 8s linear infinite; }
+.map .dot.s2 { animation-delay: 1s; }
+.map .dot.s3 { animation-delay: 2s; }
+.map .dot.s4 { animation-delay: 3s; }
+.map .dot.s5 { animation-delay: 4s; }
+.map .dot.s6 { animation-delay: 5s; }
+@keyframes map-out {
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  27.5% { transform: translateX(100px); animation-timing-function: step-end; }
+  27.51%, 100% { transform: translateX(0); }
+}
+@keyframes map-in {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  37.5% { transform: translateY(-100%); animation-timing-function: step-end; }
+  37.51%, 100% { transform: translateY(0); }
+}
+.mapsw { position: absolute; z-index: 2; right: 0; bottom: 0; width: 44px; height: 44px; margin: 0; opacity: 0; }
+.mapbtn { position: absolute; z-index: 2; right: 0; bottom: 0; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.mapbtn::before { content: ""; position: absolute; inset: 8px; border: 2px solid var(--field-line); border-radius: 50%; }
+.mapbtn::after { content: ""; position: absolute; left: 17.5px; top: 17px; width: 9px; height: 10px; box-sizing: border-box; border-left: 3px solid var(--ink); border-right: 3px solid var(--ink); }
+.mapbtn:hover::before { border-color: var(--ink); }
+.mapsw:checked ~ .mapbtn::after { left: 19px; top: 16px; width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: var(--ink); }
+.mapsw:focus-visible ~ .mapbtn { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mapsw:checked ~ .map .dot, .mapsw:checked ~ .beadtrack { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .map .dot, .beadtrack { animation: none; }
+  .mapsw, .mapbtn { display: none; }
+}
+@media print {
+  .map .dot, .beadtrack { animation: none; }
+  .mapsw, .mapbtn { display: none; }
+}
 
 /* ---- Home: section headlines, the three kinds of work ---- */
 /* Section headings take one size, the scale's h2 step: 35px, and 28px on a phone (run 2 fix 3, Z5). */
