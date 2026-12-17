@@ -6,6 +6,7 @@
 # missing or a line is not a plain relative path. Copies file by file (mkdir -p + cp, never a
 # folder copy) and sets every file to mode 644. Then runs tools/secret_scan.py on the result
 # with the private denylist (PRIVATE-DENYLIST.txt beside tools/, which must exist), and
+# one exact line of one file excused by its sha256 (EXCUSED_LINE below), and
 # gitleaks when it is installed. Prints the tree with each file's sha256.
 #   --dest     the working copy; it must not exist or must be empty, unless --update.
 #   --update   replace the listed files in an existing working copy; .git is never touched;
@@ -28,6 +29,12 @@ TOOLS="$(cd "$(dirname "$0")" && pwd)"
 BASE="$(dirname "$TOOLS")"
 LIST="$TOOLS/REPO-FILES.txt"
 DENY="$BASE/PRIVATE-DENYLIST.txt"
+# The one line the private lists excuse, by its sha256 (white space at its ends stripped), so this
+# public file holds none of its words: /score/'s partner line in src/pages/score.html, as counsel
+# asked for it (orders check-back 32 of 2026-12-16, K6; B's ruling by jury box, fix 8). Any change
+# to that line changes its hash, and the scan refuses it again. tools/check_site.py G10 and G19 hold
+# the same value.
+EXCUSED_LINE="src/pages/score.html:90edb039b7640a9cc01c70f878544e9dc3843c08ff93dcbab3cfc6e82748cc15"
 fail() { echo "export_repo: REFUSED - $1" >&2; exit 1; }
 
 if [ "$DRY" = "1" ] && [ -z "$DEST" ]; then
@@ -91,7 +98,7 @@ if [ -n "$extra" ]; then
   echo "$extra" | sed 's/^/  /'
   rc=1
 fi
-python3 -B "$TOOLS/secret_scan.py" "$DEST" --deny-file "$DENY" --require-private || rc=1
+python3 -B "$TOOLS/secret_scan.py" "$DEST" --deny-file "$DENY" --require-private --allow-line-sha256 "$EXCUSED_LINE" || rc=1
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks detect --no-git --source "$DEST" --no-banner || rc=1
 else

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """secret_scan.py - refuse a tree that carries a secret, a personal number or an internal name.
 
-  python3 -B tools/secret_scan.py <dir> [--allow <literal>]... [--deny-file <file>]... [--require-private]
+  python3 -B tools/secret_scan.py <dir> [--allow <literal>]... [--allow-line-sha256 <file>:<hex>]...
+                                         [--deny-file <file>]... [--require-private]
 
 Walks every file under <dir> (a .git folder excepted) and prints each hit as
 "file:line: <pattern name> (<masked match>)". Exits 1 on any hit, 2 on a usage error, 0 when clean.
@@ -15,10 +16,14 @@ from each --deny-file, and matched case-insensitively. --require-private makes i
 no private literal was loaded.
 A line that contains an --allow literal is excused, and so is the header line of a published
 PGP public key (a public key is meant to be published; a private-key header still trips).
+A line of <file> (its path relative to <dir>) whose text, stripped of leading and trailing white
+space, has <hex> as its sha256 (UTF-8) is excused too (--allow-line-sha256 <file>:<hex>): one
+exact line in one file, named without writing its words here.
 Binary files are checked for every pattern except the three number shapes.
 Python 3.9+ standard library only.
 """
 import argparse
+import hashlib
 import os
 import re
 import sys
@@ -64,6 +69,7 @@ def main():
     ap = argparse.ArgumentParser(description="Refuse a tree that carries a secret or an internal name.")
     ap.add_argument("dir")
     ap.add_argument("--allow", action="append", default=[])
+    ap.add_argument("--allow-line-sha256", action="append", default=[], dest="allow_sha")
     ap.add_argument("--deny-file", action="append", default=[], dest="deny")
     ap.add_argument("--require-private", action="store_true", dest="require")
     args = ap.parse_args()
@@ -79,9 +85,16 @@ def main():
         sys.stderr.write("secret_scan: --require-private, but no private literal was loaded\n")
         sys.exit(2)
     allow = BUILTIN_ALLOW + args.allow
+    allow_sha = set()
+    for v in args.allow_sha:
+        f, _, h = v.rpartition(":")
+        if not f or len(h) != 64:
+            sys.stderr.write("secret_scan: --allow-line-sha256 wants <file>:<sha256>: %s\n" % v)
+            sys.exit(2)
+        allow_sha.add((f, h.lower()))
     lowered = [(i + 1, l.lower()) for i, l in enumerate(lits)]
 
-    hits, nfiles = 0, 0
+    hits, nfiles, excused = 0, 0, 0
     root = os.path.abspath(args.dir)
     for r, dirs, files in os.walk(root):
         dirs[:] = sorted(d for d in dirs if d != ".git")
@@ -96,6 +109,9 @@ def main():
             for n, line in enumerate(text.split("\n"), 1):
                 if any(a in line for a in allow):
                     continue
+                if allow_sha and (rel, hashlib.sha256(line.strip().encode("utf-8", "replace")).hexdigest()) in allow_sha:
+                    excused += 1
+                    continue
                 for name, rx, on_binary in PATTERNS:
                     if binary and not on_binary:
                         continue
@@ -107,8 +123,9 @@ def main():
                     if lit in low:
                         hits += 1
                         print("%s:%d: private denylist entry %d (%s)" % (rel, n, i, mask(lit)))
-    print("secret_scan: %d files, %d hit(s); private literals: %d from %s"
-          % (nfiles, hits, len(lits), ", ".join(os.path.basename(u) for u in used) or "none"))
+    print("secret_scan: %d files, %d hit(s); private literals: %d from %s%s"
+          % (nfiles, hits, len(lits), ", ".join(os.path.basename(u) for u in used) or "none",
+             "; %d line(s) excused by --allow-line-sha256" % excused if allow_sha else ""))
     sys.exit(1 if hits else 0)
 
 

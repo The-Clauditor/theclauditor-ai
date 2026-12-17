@@ -35,6 +35,8 @@ checkbox, class mapsw, named "Pause motion") and site.css holds both its paused 
 Its stem is the one gradient allowed: a dash pattern of the accent and transparent, on .stem only.
 FORBIDDEN_CI no longer refuses the old coin word (B removed that clause from GUARDRAILS.md, 2026-11-28).
 Home's portrait is the line drawing, portrait-home-line-96/192/288 (jpg and webp); the old photo crops are gone.
+Run 2 fix 9 (2026-12-16, run 2.3): Home's portrait is the painted one, portrait-home-paint-96/192/288 (jpg and webp);
+the line drawing's six files are gone.
 The Score (its convoy's Leg 3): G26 assets/score.js (at most 34,048 bytes, ASCII, theme.js byte for byte
 first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
 (one form, 55 fieldsets each with a legend, radios only, one polite live region, six meters, two maps
@@ -96,7 +98,7 @@ OFL = ["OFL-Literata.txt", "OFL-AtkinsonHyperlegibleNext.txt"]
 FACES = ["Literata", "Atkinson Hyperlegible Next"]
 FAMILY_OK = {"Literata", "Georgia", "serif", "Atkinson Hyperlegible Next", "system-ui", "sans-serif", "inherit"}
 RETIRED_FACES = ["Instrument Serif", "Space Grotesk", "Space Mono"]
-HOME_IMAGES = ["assets/portrait-home-line-%s.%s" % (n, x) for n in ("96", "192", "288") for x in ("jpg", "webp")]
+HOME_IMAGES = ["assets/portrait-home-paint-%s.%s" % (n, x) for n in ("96", "192", "288") for x in ("jpg", "webp")]
 PAGE_FILES = {"/": ["index.html"] + HOME_IMAGES, "/404.html": ["404.html"],
               "/about/": ["about/index.html", "assets/portrait-about-420.jpg", "assets/portrait-about-420.webp",
                           "assets/portrait-about-840.jpg", "assets/portrait-about-840.webp"],
@@ -133,6 +135,11 @@ FORBIDDEN_CI = ["Hardened by hand", "steel", "tempered", "Element 6", "periodic 
 # (case-insensitive), from these private lists when present; neither is in the repository.
 PRIVATE_LISTS = [os.path.join(BASE, "PRIVATE-DENYLIST.txt"),
                  os.path.join(os.path.expanduser("~"), ".config", "clauditor", "denylist.txt")]
+# One line the private lists excuse, on one page, named by the sha256 of its text with the white space
+# at its ends stripped, so this file holds none of its words: /score/'s partner line, as counsel asked
+# for it (orders check-back 32 of 2026-12-16, K6; B's ruling by jury box, fix 8). Any change to the
+# line changes its hash and G10 and G19 refuse it again. tools/export_repo.sh holds the same value.
+EXCUSED_LINES = {"90edb039b7640a9cc01c70f878544e9dc3843c08ff93dcbab3cfc6e82748cc15": ("/score/", "src/pages/score.html")}
 
 
 def private_literals():
@@ -620,14 +627,20 @@ def run_gates(args, dist, tmp):
         if "former litigator" in t.lower():
             problems.append(p + ": the credential phrase that is not for this site")
     plists, plits = private_literals()
+    excused = []
     for p, t in norms.items():
+        for line in pages[p].split("\n"):
+            if EXCUSED_LINES.get(sha(line.strip().encode("utf-8")), ("",))[0] == p:
+                t = t.replace(norm(line), " ", 1)
+                excused.append(p)
         for i, s in enumerate(plits):
             if s.lower() in t.lower():
                 problems.append("%s: private denylist entry %d" % (p, i + 1))
     gate("G10", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
-         "0 forbidden strings across %d pages (%d public, %d case-insensitive, %d private)%s; 'Run your own scan' only on /proof/"
+         "0 forbidden strings across %d pages (%d public, %d case-insensitive, %d private)%s%s; 'Run your own scan' only on /proof/"
          % (len(pages), len(FORBIDDEN), len(FORBIDDEN_CI), len(plits),
-            " ([B-SLOT] left to G32: staging)" if args.staging else ""))
+            " ([B-SLOT] left to G32: staging)" if args.staging else "",
+            "; %d line excused from the private lists by its sha256 (%s)" % (len(excused), ", ".join(excused)) if excused else ""))
     if not plists:
         gate("G10", "INFO", "no private denylist here (as in CI): internal names not checked by this run")
     if not ledger_text:
@@ -1333,7 +1346,8 @@ def g19_g21(args, tmp):
             fh.write("gh" + "p_" + "A" * 24 + "\nAK" + "IA" + "B" * 16 + "\npass" + "word = x\n")
         deny = [a for f in PRIVATE_LISTS[:1] if os.path.isfile(f) for a in ("--deny-file", f, "--require-private")]
         trip = subprocess.run([sys.executable, "-B", secret, scratch], capture_output=True, text=True)
-        clean = subprocess.run([sys.executable, "-B", secret, tree] + deny, capture_output=True, text=True)
+        allow = [a for h in sorted(EXCUSED_LINES) for a in ("--allow-line-sha256", "%s:%s" % (EXCUSED_LINES[h][1], h))]
+        clean = subprocess.run([sys.executable, "-B", secret, tree] + deny + allow, capture_output=True, text=True)
         ok = trip.returncode != 0 and clean.returncode == 0
         gate("G19", "PASS" if ok else "FAIL", "secret_scan trips on the scratch file (rc=%d) and finds 0 hits in the export (rc=%d, private list %s)%s"
              % (trip.returncode, clean.returncode, "loaded" if deny else "absent",
