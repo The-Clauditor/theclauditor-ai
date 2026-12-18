@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G33).
+"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G34).
 
   python3 -B tools/check_site.py --dist dist [--securityplus-url URL]
   python3 -B tools/check_site.py --dist <stage> --src src --ref <10-26 src> --copy <COPY.md> [--zip <zip>] [--report <file>]
@@ -37,6 +37,17 @@ FORBIDDEN_CI no longer refuses the old coin word (B removed that clause from GUA
 Home's portrait is the line drawing, portrait-home-line-96/192/288 (jpg and webp); the old photo crops are gone.
 Run 2 fix 9 (2026-12-16, run 2.3): Home's portrait is the painted one, portrait-home-paint-96/192/288 (jpg and webp);
 the line drawing's six files are gone.
+Run 2 fix 10 (2026-12-17, run 2.4; rider clauditor-site-privacy v1.1, C7): eleven pages in the sitemap, /privacy/ the
+last (G12-G16 follow; the allowlist is 41 files). G34 the Privacy page, six parts: (a) every built page's footer holds one
+/privacy/ link, in nav.foot-links directly after Contact, saying Privacy; (b) /privacy/: one h1, a top block of the h1 and
+p.lede only, one p.small.muted (the date line) as the last element of the last section before section.next, no form, img
+or table, every href in <main> root-relative, a fragment or mailto:hello@theclauditor.ai (the head's canonical and the
+footer's links are the template's), the words "Do Not Track", no square bracket; (c) the in-page list's labels are the
+section headings, in order, each pointing at its section; (d) one /privacy/ link after the submit button of the form on /
+and on /contact/, the same paragraph on both; (e) on /proof/, the item after "The site is static files on a
+content-delivery network:" holds one /privacy/ link; (f) with --privacy-words <file>: its first line is a RULED line and
+each of its lines equals the built text that carries it, both sides folded (entities, typographic quotes, dashes, no-break
+spaces, white space), the first differing pair named; SKIP without it, never PASS.
 The Score (its convoy's Leg 3): G26 assets/score.js (at most 34,048 bytes, ASCII, theme.js byte for byte
 first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
 (one form, 55 fieldsets each with a legend, radios only, one polite live region, six meters, two maps
@@ -88,7 +99,7 @@ REPO_URL = "https://github.com/The-Clauditor/theclauditor-ai"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 PAGES = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-         "/security-policy/", "/contact/", "/ai-use/", "/score/"]      # the sitemap's ten
+         "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/"]      # the sitemap's eleven
 RESULT_PAGES = ["/contact/sent/", "/contact/not-sent/"]                 # built, noindex, not in the sitemap
 FORM_PAGES = ["/", "/contact/"]                                          # the contact form (R2)
 UNCHANGED = [".well-known/security.txt", ".well-known/pgp-key.txt", ".well-known/mta-sts.txt"]
@@ -355,6 +366,7 @@ def main():
     ap.add_argument("--staging", action="store_true", help="a staging build: open words are counted, not failed")
     ap.add_argument("--functions", help="the functions/ folder beside the site (G31)")
     ap.add_argument("--sheet", help="the copy sheet, or its section 16 alone (G28, the Score's words)")
+    ap.add_argument("--privacy-words", dest="privacy_words", help="the ruled Privacy words, copy/privacy-words.md (G34 (f))")
     ap.add_argument("--pending", "--pages-pending", dest="pending", default="",
                     help="comma list of pages a later leg builds; findings naming only them print N14")
     args = ap.parse_args()
@@ -889,6 +901,7 @@ def run_gates(args, dist, tmp):
     g31(args, dist)
     g32(args, pages)
     g33(pages, css, dist, files)
+    g34(args, pages)
     if missing_pages:
         gate("INFO", "INFO", "pages not in this build: " + ", ".join(missing_pages))
 
@@ -1268,6 +1281,199 @@ def g33(pages, css, dist, files):
     gate("G33", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
          "%d loads of the stylesheet, scripts, fonts, images, favicon and share card (pages and site.css), each "
          "?v=<its file's first 12 hex>; no unversioned address in any built page or site.css" % n)
+
+
+PRIVACY = "/privacy/"
+PV_A = re.compile(r'<a\b[^>]*\shref="/privacy/"[^>]*>')
+PROOF_SITE = "The site is static files on a content-delivery network:"
+RULED_RE = re.compile(r"^PRIVACY PAGE: RULED [0-9]{4}-[0-9]{2}-[0-9]{2} by B$")
+
+
+def fold34(s):
+    """G34 (f)'s fold, applied to both sides: entities unescaped; typographic apostrophes and quotes to straight ones;
+    en and em dashes to a hyphen; a no-break space to a space; runs of white space to one space; ends trimmed."""
+    s = html.unescape(s)
+    for a, b in (("\u2018", "'"), ("\u2019", "'"), ("\u201c", '"'), ("\u201d", '"'), ("\u2013", "-"), ("\u2014", "-"),
+                 ("\u00a0", " ")):
+        s = s.replace(a, b)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def text34(frag):
+    """An element's words: its tags removed to nothing (so "Privacy</a>." stays "Privacy."), then folded."""
+    return fold34(re.sub(r"<[^>]+>", "", frag))
+
+
+def longest(xs, ys):
+    """Pairs to the longer list's end (None past the shorter's), so an extra or a missing element is a difference."""
+    return [(xs[i] if i < len(xs) else None, ys[i] if i < len(ys) else None) for i in range(max(len(xs), len(ys)))]
+
+
+def classes(tag):
+    return set(attrs(tag).get("class", "").split())
+
+
+def privacy_words(path):
+    """The ruled file's blocks: {name: [its non-empty lines]}, and its first line."""
+    lines = rt(path).split("\n")
+    blocks, cur = {}, None
+    for line in lines[1:]:
+        m = re.fullmatch(r"=== ([A-Z ]+) ===", line)
+        if m:
+            cur = m.group(1)
+            blocks.setdefault(cur, [])
+        elif cur and line.strip():
+            blocks[cur].append(line)
+    return lines[0], blocks
+
+
+def g34(args, pages):
+    """The Privacy page (run 2 fix 10; rider clauditor-site-privacy v1.1, C7). Six parts, each reported in the line."""
+    parts, said = [], {}
+
+    def part(k, problems, ok_text):
+        parts.append((k, "FAIL" if problems else "PASS", "; ".join(problems[:4]) if problems else ok_text))
+
+    # (a) the link on every page: the footer holds exactly one, in nav.foot-links, directly after Contact, saying Privacy.
+    bad, foot_texts = [], {}
+    for p, t in sorted(pages.items()):
+        fm = re.search(r"<footer\b.*?</footer>", t, re.S)
+        foot = fm.group(0) if fm else ""
+        nm = re.search(r'<nav class="foot-links"[^>]*>(.*?)</nav>', foot, re.S)
+        nav = nm.group(1) if nm else ""
+        am = re.search(r'<a href="/contact/">[^<]*</a>\s*(<a\b[^>]*\shref="/privacy/"[^>]*>)(.*?)</a>', nav, re.S)
+        n = len(PV_A.findall(foot))
+        if n != 1 or not am or "Privacy" not in text34(am.group(2)):
+            bad.append("%s (%d in the footer%s)" % (p, n, "" if am else ", not directly after Contact in nav.foot-links"))
+        else:
+            foot_texts[p] = am.group(2)
+    part("a", bad, "%d pages, the footer's one /privacy/ link directly after Contact, saying Privacy" % len(pages))
+
+    # (b) the page.
+    t = pages.get(PRIVACY, "")
+    mm = re.search(r'<main id="main">.*?</main>', t, re.S)
+    main = mm.group(0) if mm else ""
+    bad = []
+    if not t:
+        bad.append("/privacy/ not built")
+    if main.count("<h1") != 1 or t.count("<h1") != 1:
+        bad.append("%d h1 in <main>" % main.count("<h1"))
+    top = re.search(r'<div class="wrap svc-top">(.*?)</div>', main, re.S)
+    kids = re.findall(r"<([a-zA-Z0-9]+)\b[^>]*>", top.group(1)) if top else []
+    ptag = re.search(r"<p\b[^>]*>", top.group(1)) if top else None
+    if kids != ["h1", "p"] or not ptag or "lede" not in classes(ptag.group(0)):
+        bad.append("the top block holds %s, want h1 and p.lede only" % (kids or "nothing"))
+    sm = [m for m in re.finditer(r"<p\b[^>]*>", t) if {"small", "muted"} <= classes(m.group(0))]
+    secs = list(re.finditer(r"<section\b[^>]*>(.*?)</section>", main, re.S))
+    nxt = [i for i, s in enumerate(secs) if "next" in classes(re.match(r"<section\b[^>]*>", s.group(0)).group(0))]
+    last = secs[nxt[0] - 1] if nxt and nxt[0] > 0 else None
+    tail = re.search(r"(<p\b[^>]*>)((?:(?!<p\b).)*?)</p>\s*$", last.group(1), re.S) if last else None
+    if len(sm) != 1:
+        bad.append("%d p.small.muted on the page, want 1" % len(sm))
+    elif not tail or not {"small", "muted"} <= classes(tail.group(1)) or not (last.start(1) <= sm[0].start() - mm.start() < last.end(1)):
+        bad.append("the date line is not the last element of the last section before section.next")
+    for tag in ("<form", "<img", "<table"):
+        if tag in t:
+            bad.append("%s on the page" % tag)
+    hrefs = [h for h in re.findall(r'\shref="([^"]*)"', main)
+             if not ((h.startswith("/") and not h.startswith("//")) or h.startswith("#") or h == "mailto:hello@theclauditor.ai")]
+    if hrefs:
+        bad.append("an href in <main> that is not root-relative, a fragment or mailto:hello@: " + " ".join(hrefs[:3]))
+    words = strip_tags(t)
+    if "Do Not Track" not in fold34(words):
+        bad.append('the words "Do Not Track" are not on the page')
+    if "[" in words or "]" in words:
+        bad.append("a square bracket in the page's text")
+    part("b", bad, "/privacy/ built; one h1; the top block h1 + p.lede only; one p.small.muted, the last element of "
+         "the last section before section.next; no form, img or table; every href in <main> root-relative, a fragment or "
+         "mailto:hello@theclauditor.ai; holds \"Do Not Track\"; no square bracket")
+
+    # (c) the in-page list.
+    bad = []
+    navm = re.search(r'<nav aria-label="On this page">(.*?)</nav>', main, re.S)
+    labels = re.findall(r'<a href="([^"]*)">(.*?)</a>', navm.group(1), re.S) if navm else []
+    heads = [(re.match(r'<section\b[^>]*\sid="([^"]*)"', s.group(0)), re.search(r"<h2\b[^>]*>(.*?)</h2>", s.group(1), re.S))
+             for s in secs if "next" not in classes(re.match(r"<section\b[^>]*>", s.group(0)).group(0))]
+    heads = [("#" + i.group(1) if i else "?", text34(h.group(1)) if h else "?") for i, h in heads]
+    got = [(h, text34(x)) for h, x in labels]
+    if not labels or got != heads:
+        diff = [(a, b) for a, b in longest(got, heads) if a != b][:1]
+        bad.append("the in-page list %s the sections%s" % ("is missing from" if not labels else "differs from",
+                                                           (": %s vs %s" % diff[0]) if diff else ""))
+    part("c", bad, "%d labels = the section headings, in order, each pointing at its section" % len(got))
+
+    # (d) the form line, on / and /contact/.
+    bad, form_ps = [], {}
+    for p in FORM_PAGES:
+        forms = re.findall(r'<form class="form" action="/contact/send" method="post">(.*?)</form>', pages.get(p, ""), re.S)
+        if len(forms) != 1:
+            bad.append("%s: %d contact forms" % (p, len(forms)))
+            continue
+        sub = re.search(r'<button\b[^>]*\stype="submit"[^>]*>.*?</button>', forms[0], re.S)
+        after = forms[0][sub.end():] if sub else ""
+        para = re.findall(r"<p\b[^>]*>(?:(?!</p>).)*?/privacy/(?:(?!</p>).)*?</p>", after, re.S)
+        if not sub or len(PV_A.findall(forms[0])) != 1 or len(PV_A.findall(after)) != 1 or len(para) != 1:
+            bad.append("%s: %d /privacy/ links in the form, %d after the submit button" % (
+                p, len(PV_A.findall(forms[0])), len(PV_A.findall(after))))
+        else:
+            form_ps[p] = para[0]
+    if not bad and len(set(form_ps.values())) != 1:
+        bad.append("the paragraph differs between / and /contact/")
+    part("d", bad, "one /privacy/ link after the submit button in each form; the same paragraph on / and /contact/")
+
+    # (e) the Proof line.
+    bad, proof_li = [], ""
+    pm = re.search(r'<main id="main">.*?</main>', pages.get("/proof/", ""), re.S)
+    lis = list(re.finditer(r"<li\b[^>]*>(.*?)</li>", pm.group(0) if pm else "", re.S))
+    at = [i for i, m in enumerate(lis) if text34(m.group(1)).startswith(PROOF_SITE)]
+    if len(at) != 1:
+        bad.append("%d items begin %r" % (len(at), PROOF_SITE))
+    else:
+        i = at[0]
+        nx = lis[i + 1] if i + 1 < len(lis) else None
+        gap = (pm.group(0)[lis[i].end():nx.start()] if nx else "x").strip()
+        if not nx or gap or len(PV_A.findall(nx.group(1))) != 1:
+            bad.append("the item after it %s" % ("is missing" if not nx else
+                                                  "is not the next element" if gap else "does not hold one /privacy/ link"))
+        else:
+            proof_li = nx.group(1)
+    part("e", bad, "the item after \"%s\" holds one /privacy/ link" % PROOF_SITE[:-1])
+
+    # (f) the words.
+    if not args.privacy_words:
+        parts.append(("f", "SKIP", "no --privacy-words: the ruled words not compared"))
+    else:
+        first, b = privacy_words(args.privacy_words)
+        bad = []
+        if not RULED_RE.match(first):
+            bad.append("the file's first line is not a RULED line")
+        tm = re.search(r"<title>(.*?)</title>", t, re.S)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', t)
+        body = re.sub(r'<nav aria-label="On this page">.*?</nav>', "", main, flags=re.S)
+        body = re.sub(r'<section class="next">.*?</section>', "", body, flags=re.S)
+        els = [m for m in re.finditer(r"<(h1|h2|p)\b([^>]*)>(.*?)</\1>", body, re.S)]
+        built = [text34(m.group(3)) for m in els if m.group(1) != "p" or not {"small", "muted"} <= classes("<p" + m.group(2) + ">")]
+        ruled = [re.sub(r"^#{1,2} ", "", x) for x in b.get("PAGE", [])]
+        pairs = [("TITLE", b.get("TITLE", [""])[0], tm.group(1) if tm else ""),
+                 ("DESCRIPTION", b.get("DESCRIPTION", [""])[0], dm.group(1) if dm else "")]
+        pairs += [("PAGE line %d" % (n + 1), r or "", w or "") for n, (r, w) in enumerate(longest(ruled, built))]
+        pairs.append(("DATE LINE", b.get("DATE LINE", [""])[0], tail.group(2) if tail else ""))
+        for p in sorted(pages):
+            pairs.append(("FOOTER LINK on %s" % p, b.get("FOOTER LINK", [""])[0], foot_texts.get(p, "")))
+        for p in FORM_PAGES:
+            pairs.append(("FORM LINE on %s" % p, b.get("FORM LINE", [""])[0], form_ps.get(p, "")))
+        pairs.append(("PROOF LINE", b.get("PROOF LINE", [""])[0], proof_li))
+        for k in ("TITLE", "DESCRIPTION", "DATE LINE", "FOOTER LINK", "FORM LINE", "PROOF LINE"):
+            if len(b.get(k, [])) != 1:
+                bad.append("the %s block holds %d lines, want 1" % (k, len(b.get(k, []))))
+        for name, r, w in pairs:
+            if fold34(r) != text34(w):
+                bad.append("first difference, %s: ruled %r / built %r" % (name, fold34(r)[:120], text34(w)[:120]))
+                break
+        part("f", bad, "%d pairs equal, folded (title, description, %d page lines, date line, %d footer links, 2 form "
+             "lines, the Proof line); %s" % (len(pairs), len(ruled), len(pages), first))
+    status = "FAIL" if any(s == "FAIL" for _, s, _ in parts) else "PASS"
+    gate("G34", status, " · ".join("(%s) %s: %s" % (k, s, w) for k, s, w in parts))
 
 
 def g16(args, dist, tmp, sp_url):

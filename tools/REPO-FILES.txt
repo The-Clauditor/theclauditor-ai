@@ -10,6 +10,7 @@ src/pages/contact-sent.html
 src/pages/contact.html
 src/pages/how-we-work.html
 src/pages/index.html
+src/pages/privacy.html
 src/pages/proof.html
 src/pages/sample-report.html
 src/pages/score.html

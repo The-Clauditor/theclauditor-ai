@@ -30,6 +30,7 @@ the favicon or the share card (<link href>, <script src>, <img>/<source> src and
 every url() in the built site.css, carries ?v=<the first 12 hex of that file's sha256>, read from the built file, so a
 browser's cached copy is never shown after a change. File names do not change. A reference to such a file that is
 left without its ?v=, or with one that does not match the file, stops the build.
+Run 2 fix 10 (2026-12-17, run 2.4): /privacy/ joins the sitemap as its last page, the eleventh.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -47,7 +48,7 @@ API = "https://api.github.com/repos/The-Clauditor/theclauditor-ai/actions"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 SITEMAP = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-           "/security-policy/", "/contact/", "/ai-use/", "/score/"]
+           "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/"]
 NOT_IN_SITEMAP = ["/404.html", "/contact/sent/", "/contact/not-sent/"]   # built, never listed
 PARTIAL_TOKENS = {
     "head.html": {"{{TITLE}}": 1, "{{DESCRIPTION}}": 1, "{{PATH}}": 2, "{{OG_TITLE}}": 1,

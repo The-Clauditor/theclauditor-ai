@@ -13,7 +13,7 @@
 # otherwise FAIL (branch C). The line names the branch that ran.
 # The Score (its Leg 3): L18 also fetches /assets/score.js (200, a JavaScript type, byte-equal, and
 # beginning with the live theme.js).
-# Run 2 (2026-11-20): the CSP carries form-action 'self' mailto:; ten pages (/score/ among them);
+# Run 2 (2026-11-20): the CSP carries form-action 'self' mailto:; eleven pages (/score/ among them, and /privacy/ since run 2.4);
 # L15 also wants /contact/sent/ and /contact/not-sent/ 200 with their noindex, and a GET of /contact/send
 # answered 405. --pages-only (with --host <preview address>) reads that one host only (no www.), runs the
 # header, page and byte checks, and skips mta-sts, TLS, the outside graders, mail and DNS (L09, L10, L12,
@@ -35,11 +35,11 @@ pki.goog; cansignhttpexchanges=yes
 ssl.com
 sectigo.com"
 REPO_STRING="github.com/The-Clauditor/theclauditor-ai"
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /score/"
-NPAGES=10
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /score/ /privacy/"
+NPAGES=11
 RESULT_PAGES="/contact/sent/ /contact/not-sent/"
 PATHS="$PAGES /assets/site.css /assets/theme.js /.well-known/security.txt"
-NPATHS=13
+NPATHS=14
 # The first sentence of the NEL disclosure on /proof/ and /security-policy/ (ruling 23, B's words).
 NEL_DISCLOSURE="Our host, Cloudflare, adds a network-error-reporting header to every page."
 
@@ -59,6 +59,17 @@ done
 [ -n "$OUT" ] || usage
 case "$SECTION" in headers|dns|all) ;; *) usage ;; esac
 [ -z "$STAGE" ] || [ -f "$STAGE/index.html" ] || { echo "scan_live: --stage has no index.html" >&2; exit 2; }
+# Run 2 fix 10 (2026-12-17; H13): with --stage, the pages are the <loc> paths of the stage's own sitemap.xml, in its
+# order, so the scan judges the release it is handed (the deploy's guard 0 hands it the live one); else the constants.
+PAGES_FROM="PAGES: $NPAGES (the constant list)"
+if [ -n "$STAGE" ] && [ -f "$STAGE/sitemap.xml" ]; then
+  sp="$(grep -oE '<loc>[^<]+</loc>' "$STAGE/sitemap.xml" | sed -E 's#</?loc>##g; s#^https://theclauditor\.ai##' | grep '^/' | tr '\n' ' ')"
+  sp="${sp% }"
+  [ -n "$sp" ] || { echo "scan_live: the stage's sitemap.xml yields no page" >&2; exit 2; }
+  PAGES="$sp"; NPAGES="$(echo $PAGES | wc -w | tr -d ' ')"
+  PATHS="$PAGES /assets/site.css /assets/theme.js /.well-known/security.txt"; NPATHS=$((NPAGES+3))
+  PAGES_FROM="PAGES: $NPAGES from the stage's sitemap"
+fi
 
 BASE="$(cd "$(dirname "$0")/.." && pwd)"
 REF="$BASE/src/static"
@@ -92,6 +103,7 @@ every_path() { bad=""; for h in $HOSTS; do for p in $PATHS; do "$1" "$h" "$p" ||
 
 {
   echo "scan_live.sh — $(date '+%Y-%m-%d %H:%M %Z') — host $HOST — section $SECTION — stage ${STAGE:-none}"
+  echo "$PAGES_FROM"
 } | tee "$RES.head"
 
 OPENSSL=openssl
