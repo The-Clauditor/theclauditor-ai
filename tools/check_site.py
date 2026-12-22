@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G34).
+"""check_site.py - the static gates for a built theclauditor.ai (G03-G16, G18-G22, G24, G26-G36).
 
   python3 -B tools/check_site.py --dist dist [--securityplus-url URL]
   python3 -B tools/check_site.py --dist <stage> --src src --ref <10-26 src> --copy <COPY.md> [--zip <zip>] [--report <file>]
@@ -48,6 +48,13 @@ and on /contact/, the same paragraph on both; (e) on /proof/, the item after "Th
 content-delivery network:" holds one /privacy/ link; (f) with --privacy-words <file>: its first line is a RULED line and
 each of its lines equals the built text that carries it, both sides folded (entities, typographic quotes, dashes, no-break
 spaces, white space), the first differing pair named; SKIP without it, never PASS.
+Someone You Trust (2026-12-22): twelve pages in the sitemap, /someone-you-trust/ the last (the allowlist is 43 files).
+G06 allows that page two <form>s (autocomplete off, no action, no method) and G08 its one script, trust.js?v=. G35
+assets/trust.js (at most 32,768 bytes, ASCII, theme.js byte for byte first, then none of the Score's forbidden strings;
+with --src: = theme.js and trust-page.js concatenated). G36 the page: no text input has a name, each has autocomplete
+off and a length limit, the line saying that nothing typed is saved or sent is there, the seven accounts are in the
+HTML, and every step (data-from names its Score question) is word for word on /score/.
+
 The Score (its convoy's Leg 3): G26 assets/score.js (at most 34,048 bytes, ASCII, theme.js byte for byte
 first, then none of SCORE_FORBIDDEN; with --src, the four sources concatenated); G27 /score/'s structure
 (one form, 55 fieldsets each with a legend, radios only, one polite live region, six meters, two maps
@@ -99,7 +106,7 @@ REPO_URL = "https://github.com/The-Clauditor/theclauditor-ai"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 PAGES = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-         "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/"]      # the sitemap's eleven
+         "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/", "/someone-you-trust/"]      # the sitemap's twelve
 RESULT_PAGES = ["/contact/sent/", "/contact/not-sent/"]                 # built, noindex, not in the sitemap
 FORM_PAGES = ["/", "/contact/"]                                          # the contact form (R2)
 UNCHANGED = [".well-known/security.txt", ".well-known/pgp-key.txt", ".well-known/mta-sts.txt"]
@@ -113,7 +120,8 @@ HOME_IMAGES = ["assets/portrait-home-paint-%s.%s" % (n, x) for n in ("96", "192"
 PAGE_FILES = {"/": ["index.html"] + HOME_IMAGES, "/404.html": ["404.html"],
               "/about/": ["about/index.html", "assets/portrait-about-420.jpg", "assets/portrait-about-420.webp",
                           "assets/portrait-about-840.jpg", "assets/portrait-about-840.webp"],
-              "/score/": ["score/index.html", "assets/score.js"]}
+              "/score/": ["score/index.html", "assets/score.js"],
+              "/someone-you-trust/": ["someone-you-trust/index.html", "assets/trust.js"]}
 for _p in PAGES + RESULT_PAGES:
     PAGE_FILES.setdefault(_p, [_p.strip("/") + "/index.html"])
 ALLOWLIST = sorted(set(UNCHANGED + [
@@ -137,6 +145,10 @@ SCORE_MAX = 34048             # run 2 fix 6, V2 (B's allowance of check-back 18 
 SCORE_FORBIDDEN = ["style", "cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval",
                    "Function(", "fetch", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "import",
                    "export", "http", "Storage", "indexedDB", "postMessage", "window.open", "setInterval"]
+TRUST = "/someone-you-trust/"
+TRUST_MAX = 32768
+TRUST_SOURCES = ["static/assets/theme.js", "js/trust-page.js"]
+TRUST_SAID = "Nothing you type here is saved or sent; close the page and it\u2019s gone."
 SCORE_SOURCES = ["static/assets/theme.js", "js/questions.js", "js/score.module.js", "js/score-page.js"]
 FORBIDDEN = ["Enterprise-grade", "gold standard", "etired", "federal trial", "most capable",
              "air-gapped", "HIPAA", "reseller", "our clients", "paying client", "[CONFIRM-", "[B-",
@@ -538,12 +550,16 @@ def run_gates(args, dist, tmp):
         elif p == "/score/":
             if len(forms) != 1 or 'autocomplete="off"' not in forms[0] or "action=" in forms[0] or "method=" in forms[0]:
                 problems.append("/score/: want one <form autocomplete=\"off\"> with no action and no method, found %s" % forms)
+        elif p == TRUST:
+            if len(forms) != 2 or any('autocomplete="off"' not in f or "action=" in f or "method=" in f for f in forms):
+                problems.append("%s: want two <form autocomplete=\"off\"> with no action and no method, found %s" % (p, forms))
         elif forms:
             problems.append("%s: <form" % p)
     gate("G06", "FAIL" if problems else "PASS", "; ".join(problems[:8]) if problems else
          "every src/srcset/link href/url()/@import/poster/data is root-relative or theclauditor.ai; no iframe/object/embed; "
          "<form> only on %s (post to /contact/send)%s" % (" and ".join(p for p in FORM_PAGES if p in pages),
-                                                         " and once on /score/ (autocomplete off)" if "/score/" in pages else ""))
+                                                         (" and once on /score/ (autocomplete off)" if "/score/" in pages else "")
+                                                         + (" and twice on %s (autocomplete off)" % TRUST if TRUST in pages else "")))
 
     # G07 - external anchors.
     problems = [sp_clash] if sp_clash else []
@@ -574,7 +590,7 @@ def run_gates(args, dist, tmp):
 
     # G08 - scripts and styles.
     problems = []
-    score_js = os.path.join(dist, "assets", "score.js")
+    own_js = {"/score/": "assets/score.js", TRUST: "assets/trust.js"}
     for p, t in pages.items():
         if re.search(r"\sstyle\s*=", t, re.I):
             problems.append(p + " style=")
@@ -583,11 +599,8 @@ def run_gates(args, dist, tmp):
         tags = re.findall(r"<script\b[^>]*>", t, re.I)
         lds = [x for x in tags if x == '<script type="application/ld+json">']
         execs = [x for x in tags if x not in lds]
-        if p == "/score/":
-            hx = hashlib.sha256(rb(score_js)).hexdigest()[:12] if os.path.isfile(score_js) else "missing"
-            tag = '<script src="/assets/score.js?v=%s"></script>' % hx
-        else:
-            tag = '<script src="/assets/theme.js?%s"></script>' % vtag(dist, "assets/theme.js")
+        js_file = own_js.get(p, "assets/theme.js")
+        tag = '<script src="/%s?%s"></script>' % (js_file, vtag(dist, js_file))
         if len(execs) != 1 or not re.search(re.escape(tag) + r"\n</head>", t):
             problems.append(p + " script is not the single %s tag on the last line of <head>" % tag)
         if len(lds) != (1 if p == "/" else 0):
@@ -902,6 +915,8 @@ def run_gates(args, dist, tmp):
     g32(args, pages)
     g33(pages, css, dist, files)
     g34(args, pages)
+    g35(args, dist)
+    g36(pages)
     if missing_pages:
         gate("INFO", "INFO", "pages not in this build: " + ", ".join(missing_pages))
 
@@ -937,6 +952,73 @@ def g26(args, dist):
     gate("G26", "FAIL" if problems else "PASS", "; ".join(problems) if problems else
          "assets/score.js %d bytes (cap %d), ASCII, begins with theme.js (%d bytes) byte for byte, then 0 of %d forbidden strings%s; sha256 %s"
          % (len(b), SCORE_MAX, len(theme), len(SCORE_FORBIDDEN), src_note, sha(b)))
+
+
+def g35(args, dist):
+    """Someone You Trust's script: the cap, ASCII, theme.js first byte for byte, then no forbidden string."""
+    pj, tj = os.path.join(dist, "assets", "trust.js"), os.path.join(dist, "assets", "theme.js")
+    if not os.path.isfile(pj):
+        judge("G35", [] if pend(TRUST) else ["assets/trust.js missing"],
+              ["assets/trust.js not built yet"] if pend(TRUST) else [], "")
+        return
+    b, theme = rb(pj), rb(tj) if os.path.isfile(tj) else b""
+    problems = []
+    if len(b) > TRUST_MAX:
+        problems.append("trust.js is %d bytes, over %d" % (len(b), TRUST_MAX))
+    if any(c > 127 for c in b):
+        problems.append("trust.js is not ASCII")
+    if not theme or not b.startswith(theme):
+        problems.append("trust.js does not begin with assets/theme.js byte for byte")
+    rest = b[len(theme):].decode("ascii", "replace")
+    hits = [s for s in SCORE_FORBIDDEN if s in rest]
+    if hits:
+        problems.append("after the theme.js prefix: " + ", ".join(hits))
+    src_note = ""
+    if args.src:
+        parts = [os.path.join(args.src, f) for f in TRUST_SOURCES]
+        if not all(os.path.isfile(f) for f in parts):
+            problems.append("a source of trust.js is missing under --src")
+        elif b"\n".join(rb(f) for f in parts) != b:
+            problems.append("trust.js is not theme.js and trust-page.js concatenated (run tools/build-trust.sh)")
+        src_note = "; = the two sources concatenated"
+    judge("G35", problems, [], "assets/trust.js %d bytes (cap %d), ASCII, begins with theme.js (%d bytes) byte for byte, "
+          "then 0 of %d forbidden strings%s; sha256 %s" % (len(b), TRUST_MAX, len(theme), len(SCORE_FORBIDDEN), src_note, sha(b)))
+
+
+def g36(pages):
+    """Someone You Trust: what is typed there has nowhere to go, the page says so, and its steps are the Score's own words."""
+    t = pages.get(TRUST)
+    if t is None:
+        judge("G36", [] if pend(TRUST) else ["%s not built" % TRUST], ["%s not built yet" % TRUST] if pend(TRUST) else [], "")
+        return
+    problems, pending = [], []
+    inputs = re.findall(r"<input\b[^>]*>", t)
+    typed = [i for i in inputs if 'type="radio"' not in i]
+    for i in typed:
+        if 'type="text"' not in i or 'autocomplete="off"' not in i or not re.search(r'\smaxlength="\d+"', i) or re.search(r"\sname=", i):
+            problems.append("want type=text, autocomplete off, a maxlength and no name: " + i)
+    if len(typed) != 2 or re.search(r"<(textarea|select)\b", t):
+        problems.append("%d typed inputs, want 2, and no textarea or select" % len(typed))
+    if TRUST_SAID not in html.unescape(re.sub(r"\s+", " ", t)):
+        problems.append("the page does not say: " + TRUST_SAID)
+    accounts = re.findall(r'<section data-account="([a-z]+)">', t)
+    if len(accounts) != 7 or len(set(accounts)) != 7:
+        problems.append("%d accounts in the page's list, want 7" % len(set(accounts)))
+    said = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
+    steps = re.findall(r'<(li|p)\b[^>]*\sdata-from="([^"]+)"[^>]*>(.*?)</\1>', t, re.S)
+    score = pages.get("/score/")
+    if not steps:
+        problems.append("no step names the Score question it comes from (data-from)")
+    if score is None:
+        pending.append("/score/ not in this build, so the steps are not compared")
+    else:
+        there = said(score)
+        problems += ["%s: not the Score's words" % q for _, q, words in steps if said(words) not in there]
+    if t.count('href="/score/"') < 1:
+        problems.append("no link to /score/")
+    judge("G36", problems, pending, "%s: 2 typed inputs (no name, autocomplete off, a length limit), %d radios, no textarea; it says "
+          "that nothing typed is saved or sent; 7 accounts in the HTML; %d steps, each word for word on /score/; links to /score/"
+          % (TRUST, len(inputs) - len(typed), len(steps)))
 
 
 def g27(pages):

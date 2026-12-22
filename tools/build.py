@@ -18,8 +18,8 @@ closed: if a page needs the date and the APIs cannot be read, and no --scan-date
 is built. A run whose live job was skipped or failed never counts. The pages carry no other
 build-stamped "checked" or "updated" date.
 Run 2 (2026-11-20, "The Map"): head.html carries {{REFERRER_META}}, {{ROBOTS_META}}, {{JSONLD}} and
-{{SCRIPT}}, filled from four optional page-header fields: script (only /assets/score.js, which becomes
-/assets/score.js?v=<first 12 hex of its sha256>; else /assets/theme.js), referrer (only no-referrer),
+{{SCRIPT}}, filled from four optional page-header fields: script (/assets/score.js or /assets/trust.js, which becomes
+that address with ?v=<first 12 hex of its sha256>; else /assets/theme.js), referrer (only no-referrer),
 robots (only noindex) and jsonld (only yes: the content of partials/jsonld.html). The two contact result
 pages are built outside the sitemap, as the 404 is. Header values are written with every non-ASCII
 character as an entity, and a built page that still holds a non-ASCII character stops the build.
@@ -31,6 +31,7 @@ every url() in the built site.css, carries ?v=<the first 12 hex of that file's s
 browser's cached copy is never shown after a change. File names do not change. A reference to such a file that is
 left without its ?v=, or with one that does not match the file, stops the build.
 Run 2 fix 10 (2026-12-17, run 2.4): /privacy/ joins the sitemap as its last page, the eleventh.
+2026-12-22: /someone-you-trust/ joins as the twelfth; its one script is /assets/trust.js, versioned as score.js is.
 Python 3.9+ standard library only.
 """
 import argparse
@@ -48,7 +49,7 @@ API = "https://api.github.com/repos/The-Clauditor/theclauditor-ai/actions"
 NAV = [("/services/", "Services"), ("/how-we-work/", "How we work"),
        ("/sample-report/", "Sample report"), ("/proof/", "Proof"), ("/about/", "About")]
 SITEMAP = ["/", "/services/", "/how-we-work/", "/sample-report/", "/about/", "/proof/",
-           "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/"]
+           "/security-policy/", "/contact/", "/ai-use/", "/score/", "/privacy/", "/someone-you-trust/"]
 NOT_IN_SITEMAP = ["/404.html", "/contact/sent/", "/contact/not-sent/"]   # built, never listed
 PARTIAL_TOKENS = {
     "head.html": {"{{TITLE}}": 1, "{{DESCRIPTION}}": 1, "{{PATH}}": 2, "{{OG_TITLE}}": 1,
@@ -60,7 +61,7 @@ PARTIAL_TOKENS = {
 }
 MARKER_RE = re.compile(r"\[(CONFIRM|B-SLOT|B-RULES|B-SUPPLIES)-[0-9]")
 HEADER_RE = re.compile(r"\A<!--PAGE\n(.*?)\n-->\n", re.S)
-OPTIONAL = {"script": ("/assets/score.js",), "referrer": ("no-referrer",), "robots": ("noindex",),
+OPTIONAL = {"script": ("/assets/score.js", "/assets/trust.js"), "referrer": ("no-referrer",), "robots": ("noindex",),
             "jsonld": ("yes",)}
 OPEN_RE = re.compile(r'data-proposal="(proof|b-slot|r18)"')
 SP_RE = re.compile(r"<!--SP:WITH-->(.*?)<!--/SP:WITH--><!--SP:WITHOUT-->(.*?)<!--/SP:WITHOUT-->", re.S)
@@ -313,12 +314,12 @@ def main():
                          ("{{BODY_CLASS}}", "body_class")):
             head = head.replace(tok, esc(meta[key]))
         head = head.replace("{{PATH}}", esc("/" if path == "/404.html" else path))
-        if meta.get("script") == "/assets/score.js":
-            sjs = os.path.join(src, "static", "assets", "score.js")
+        if meta.get("script"):
+            sjs = os.path.join(src, "static", meta["script"].lstrip("/"))
             if not os.path.isfile(sjs):
-                die("%s: header script: /assets/score.js, but src/static/assets/score.js is missing" % name)
+                die("%s: header script: %s, but src/static%s is missing" % (name, meta["script"], meta["script"]))
             with open(sjs, "rb") as fh:
-                script = "/assets/score.js?v=" + hashlib.sha256(fh.read()).hexdigest()[:12]
+                script = meta["script"] + "?v=" + hashlib.sha256(fh.read()).hexdigest()[:12]
         else:
             script = "/assets/theme.js"
         head = head.replace("{{SCRIPT}}", script)

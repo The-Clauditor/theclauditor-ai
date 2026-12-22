@@ -1,0 +1,162 @@
+<!--PAGE
+title: Someone You Trust — The Clauditor
+description: Everything runs through you. If you couldn’t sign in tomorrow, who could? Mark each account and see where the way in isn’t there yet.
+path: /someone-you-trust/
+body_class: page-trust
+script: /assets/trust.js
+-->
+<main id="main">
+<div class="wrap tr-top">
+  <h1 id="tr-title" tabindex="-1">Someone you trust</h1>
+  <button type="button" id="tr-replay" class="btn sec sm tr-js">Take the tour</button>
+  <p class="lede">Everything runs through you. If you couldn&rsquo;t sign in tomorrow, who could? Mark each account and see where the way in isn&rsquo;t there yet.</p>
+</div>
+
+<div id="tr-tour" class="tr-tour tr-js" role="dialog" aria-modal="false" aria-labelledby="tr-tour-title">
+  <div class="tr-tour-head"><h2 id="tr-tour-title">A short tour</h2><p class="small muted" id="tr-tour-count">Step 1 of 3</p></div>
+  <p id="tr-tour-text" aria-live="polite">Today, every account runs through you.</p>
+  <div class="tr-tour-row">
+    <button type="button" id="tr-skip" class="lnk">Skip the tour</button>
+    <button type="button" id="tr-back" class="btn sec sm" aria-disabled="true">Back</button>
+    <button type="button" id="tr-next" class="btn pri sm">Next</button>
+  </div>
+</div>
+
+<div class="wrap tr-js">
+<div class="tr-work">
+  <div class="tr-board">
+    <div id="tr-view" class="tr-view" role="radiogroup" aria-label="Which day to look at">
+      <label class="ch"><input type="radio" name="tr-view" value="today" autocomplete="off" checked> <span>Today <small>Everything runs through you</small></span></label>
+      <label class="ch"><input type="radio" name="tr-view" value="without" autocomplete="off"> <span>If you couldn&rsquo;t <small>Who could get in?</small></span></label>
+    </div>
+    <div class="tr-pin" id="tr-pin">
+      <svg id="tr-map" class="tr-map" viewBox="0 0 640 560" data-view="today" role="group" aria-label="A map of your accounts, with you at the center and someone you trust below.">
+        <g id="tr-lines-today" class="fade when-today" aria-hidden="true"></g>
+        <g id="tr-lines-without" class="fade when-without" aria-hidden="true"></g>
+        <g id="tr-center" aria-hidden="true"></g>
+        <g id="tr-nodes"></g>
+      </svg>
+      <p id="tr-count" class="tr-count" aria-live="polite">0 of 7 have a way in for someone you trust</p>
+    </div>
+    <div class="tr-under">
+      <p class="small muted">Solid line: could get in. Dashed: not yet. Dotted: not sure.</p>
+      <div class="tr-copy"><button type="button" class="btn sec sm" id="tr-copy">Copy my map as text</button><span id="tr-copy-said" role="status"></span></div>
+      <pre id="tr-text" class="tr-text" hidden></pre>
+    </div>
+  </div>
+
+  <div class="tr-side">
+    <div class="tr-card" id="tr-pick"><h2>Pick an account</h2><p>Click one on the map. Mark whether someone you trust could get in, and see what usually closes the gap.</p></div>
+    <div class="tr-card" id="tr-panel" role="group" aria-labelledby="tr-name" hidden>
+      <h2 id="tr-name"></h2>
+      <p id="tr-ask">If you couldn&rsquo;t, would someone you trust get in?</p>
+      <div class="tr-states" role="radiogroup" aria-labelledby="tr-ask">
+        <label class="ch"><input type="radio" name="tr-state" value="could" autocomplete="off"> <span>Could get in</span></label>
+        <label class="ch"><input type="radio" name="tr-state" value="notyet" autocomplete="off"> <span>Not yet</span></label>
+        <label class="ch"><input type="radio" name="tr-state" value="unsure" autocomplete="off"> <span>Not sure</span></label>
+      </div>
+      <h3>What usually closes the gap</h3>
+      <ul id="tr-moves" class="tr-moves"></ul>
+      <button type="button" class="btn sec sm" id="tr-remove" hidden>Remove this account</button>
+    </div>
+    <div class="tr-card" id="tr-own">
+      <h2>Make it yours</h2>
+      <form id="tr-who-form" class="tr-field" autocomplete="off">
+        <label for="tr-who">Who is this person?</label>
+        <span class="tr-row"><input id="tr-who" class="in" type="text" maxlength="24" autocomplete="off" spellcheck="false" writingsuggestions="false"><button type="submit" class="btn sec sm">Set</button></span>
+      </form>
+      <form id="tr-add-form" class="tr-field" autocomplete="off">
+        <label for="tr-account">Add an account</label>
+        <span class="tr-row"><input id="tr-account" class="in" type="text" maxlength="24" autocomplete="off" spellcheck="false" writingsuggestions="false"><button type="submit" class="btn sec sm">Add</button></span>
+      </form>
+      <ul id="tr-added" class="tr-added" aria-label="Accounts you added"></ul>
+      <p class="small muted">Use a first name or a role. Nothing you type here is saved or sent; close the page and it&rsquo;s gone.</p>
+      <p class="small" id="tr-own-said" role="status"></p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- The seven accounts and what usually closes each gap. Without the script this is the page's list; with it, the
+     map reads its names and words from here. Each line is quoted word for word from the Score; its question is beside it. -->
+<div class="wrap tr-list" id="tr-list">
+  <h2 class="sh sh-16">What usually closes the gap</h2>
+  <section data-account="email">
+    <h3>Email</h3>
+    <ul><li data-from="H-A1">Set up a way for one trusted person to get into your email if you cannot, and walk them through it once.</li></ul>
+  </section>
+  <section data-account="phone">
+    <h3>Phone</h3>
+    <ul><li data-from="H-A2">Write the unlock codes for your phone and your computer on paper, and keep the paper where your trusted person can find it.</li></ul>
+  </section>
+  <section data-account="bank">
+    <h3>Bank</h3>
+    <ul><li data-from="H-I2">Add every money account to the list, including any cryptocurrency and what is paid automatically, and note where each one lives.</li></ul>
+  </section>
+  <section data-account="photos">
+    <h3>Photos</h3>
+    <ul>
+      <li data-from="H-I3">Add the photos, documents and memories to the list, and mark which ones have only one copy.</li>
+      <li data-from="H-H7">Turn on an automatic backup of your photos and documents to somewhere other than the device they live on.</li>
+    </ul>
+  </section>
+  <section data-account="network">
+    <h3>Home network</h3>
+    <ul><li data-from="H-C1">Write down how your home internet and network gear are set up, with where each code lives, and tell one person.</li></ul>
+  </section>
+  <section data-account="passwords">
+    <h3>Passwords</h3>
+    <ul><li data-from="H-A3">Turn on emergency access in your password manager for one trusted person, then have them try it.</li></ul>
+  </section>
+  <section data-account="ai">
+    <h3>AI assistants</h3>
+    <ul>
+      <li data-from="H-X1">List your AI. Write the accounts, what each remembers, what each is connected to, and where the login lives. One page. Put it with the inventory.</li>
+      <li data-from="H-X2">Write the stop step. For everything that runs on its own, write where the switch is and who may flip it. Order it: first what sends, pays, signs, posts or deletes; then what only reads.</li>
+      <li data-from="H-X3">Write down what should happen to it: pause, export, delete, and who decides. Give that to your attorney, and ask whether your power of attorney reaches it.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- The other words the map shows. {n}, {m} and {x} are filled in by the script. -->
+<div hidden data-strings>
+  <p data-s="any" data-from="H-I1">Write the list of what exists and where, with no passwords in it, and tell one person where it is.</p>
+  <p data-s="tour1">Today, every account runs through you.</p>
+  <p data-s="tour2">This is the &lsquo;If you couldn&rsquo;t&rsquo; view. Click an account and mark whether someone you trust could get in.</p>
+  <p data-s="tour3">Add your own accounts. Nothing you type is saved or sent.</p>
+  <p data-s="step">Step {n} of {m}</p>
+  <p data-s="next">Next</p>
+  <p data-s="done">Done</p>
+  <p data-s="you">You</p>
+  <p data-s="away">Not here</p>
+  <p data-s="person">Someone you trust</p>
+  <p data-s="count">{n} of {m} have a way in for someone you trust</p>
+  <p data-s="who-set">The person on your map is now: {x}.</p>
+  <p data-s="need-name">Type a name for the account first.</p>
+  <p data-s="full">That is twelve accounts, as many as the map holds. Remove one to add another.</p>
+  <p data-s="added">{x} is on your map.</p>
+  <p data-s="removed">{x} is off your map.</p>
+  <p data-s="remove">Remove</p>
+  <p data-s="remove-one">Remove {x}</p>
+  <p data-s="copied">Copied</p>
+  <p data-s="selected">Selected: press Copy</p>
+  <p data-s="text-head">If I couldn&rsquo;t: {x}</p>
+  <p data-s="text-count">{n} of {m} have a way in</p>
+</div>
+
+<section class="wrap sec-gap" aria-labelledby="tr-score">
+  <h2 class="sh sh-16 tr-wide" id="tr-score">This map asks one question. The score asks the rest.</h2>
+  <p>The Succession Readiness Score asks about access, your list, your accounts, your instructions and what keeps running. About two minutes.</p>
+  <div class="btns tr-go"><a class="btn pri" href="/score/">Take the full Succession Readiness Score</a></div>
+  <p class="muted">This score runs in your own browser. Your answers are never sent anywhere, and they are gone when you leave the page.</p>
+</section>
+
+<section class="wrap sec-gap" aria-labelledby="tr-rules">
+  <h2 class="sh sh-16" id="tr-rules">The short rules</h2>
+  <ul class="tr-rules">
+    <li>Your email is the key to most of the others.</li>
+    <li>A way in is planned, written down and tested, never a shared password.</li>
+    <li>Check the map again when you change phones.</li>
+  </ul>
+</section>
+</main>

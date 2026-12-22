@@ -703,6 +703,137 @@ h1.hero.score-h1 { font-size: 52px; margin: 0 0 24px; }
   .handscore { padding: 20px; }
 }
 
+/* ---- Someone You Trust (/someone-you-trust/) ----
+   trust.js puts .trust-js on the root before it draws: then the map, its panel and the tour show (.tr-js) and the plain
+   list of accounts and steps, which the map reads its words from, is put away. With scripts off the list is the page.
+   Nothing here is animated: the two views of the map cross-fade on opacity, and not at all under reduced motion. */
+html:not(.trust-js) .tr-js, .trust-js .tr-list { display: none; }
+.tr-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 32px; align-items: center; padding-top: 40px; }
+.tr-top h1 { font-size: 52px; margin: 0 0 12px; }
+.tr-top h1:focus { outline: none; }
+.tr-top .lede { grid-column: 1 / -1; max-width: 40em; margin: 0 0 24px; }
+.tr-work { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+.tr-board, .tr-side { min-width: 0; }
+.tr-view { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.page-trust .ch { padding: 8px 16px; line-height: 1.3; }
+/* A chosen tile keeps its size, as on the Score: its 2px edge takes the place of 1px of padding. */
+.page-trust .ch:has(input:checked) { padding: 7px 15px; }
+.tr-view small { display: block; font-size: 16px; font-weight: 400; }
+.tr-pin { background: var(--ground); z-index: 3; }
+.tr-pin.tr-free { position: relative; top: auto; }
+.tr-map { display: block; width: 100%; max-width: max(520px, calc((100vh - 320px) * 1.1428)); height: auto; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.tr-map text { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.tr-map .thin, .tr-map.tiny text { font-weight: 400; }
+.tr-map .ln { fill: none; stroke: var(--field-line); stroke-width: 2; }
+.tr-map .ok { fill: none; stroke: var(--ink); stroke-width: 3; }
+.tr-map .gap { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 8 8; }
+.tr-map .dots { fill: none; stroke: var(--field-line); stroke-width: 3; stroke-dasharray: 1 9; stroke-linecap: round; }
+.tr-map .nd { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.tr-map .nd.gapn { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 8 6; }
+.tr-map .nd.dotn { stroke: var(--field-line); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; }
+.tr-map .you { fill: var(--action); }
+.tr-map .you-tx { fill: var(--on-action); }
+.tr-map .ghost { fill: var(--ground); stroke: var(--field-line); stroke-width: 2; stroke-dasharray: 6 6; }
+.tr-map .hit { fill: transparent; }
+.tr-map [role="button"] { cursor: pointer; outline: none; touch-action: manipulation; }
+.tr-map [role="button"]:hover .nd:not(.dotn):not(.gapn), .tr-map [role="button"][aria-expanded="true"] .nd { stroke-width: 5; }
+.tr-map .ring { fill: none; stroke: none; stroke-width: 4; }
+.tr-map [role="button"]:focus-visible .ring { stroke: var(--focus); }
+.tr-map .fade { transition: opacity var(--dur-slow) var(--ease-out); }
+.tr-map[data-view="today"] .when-without, .tr-map[data-view="without"] .when-today { opacity: 0; }
+.tr-count { max-width: none; margin: 0; padding: 8px 0; font-weight: 700; line-height: 1.3; }
+.tr-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tr-text { margin: 12px 0 0; padding: 16px; background: var(--surface); border: 1px solid var(--field-line); border-radius: 8px; font-family: inherit; font-size: 18px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-side { display: flex; flex-direction: column; gap: 20px; }
+.tr-card { padding: 24px; background: var(--surface); border: 1px solid var(--field-line); border-radius: 12px; }
+.tr-card h2 { font-size: 28px; margin-bottom: 8px; }
+.tr-card h3 { font-size: 21px; margin: 20px 0 8px; }
+.tr-card p { margin-bottom: 12px; line-height: 1.5; }
+.tr-card > p:last-child { margin: 0; }
+.tr-card .tr-added:empty + .small { margin-top: 16px; }
+.tr-states { display: grid; gap: 8px; }
+.tr-moves { list-style: none; margin: 0; padding: 0; }
+.tr-moves li { max-width: none; padding: 10px 0; border-top: 1px solid var(--field-line); line-height: 1.5; }
+.tr-card .btn { width: auto; }
+.tr-field { margin: 16px 0 0; }
+.tr-field label { display: block; margin-bottom: 4px; font-weight: 700; }
+.tr-row { display: flex; gap: 8px; }
+.tr-row .in { flex: 1; min-width: 0; height: 48px; }
+.tr-added { list-style: none; margin: 12px 0; padding: 0; }
+.tr-added:empty { margin: 0; }
+.tr-added li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--field-line); overflow-wrap: anywhere; }
+.tr-added li span { min-width: 0; }
+.tr-added .btn { flex: none; }
+h2.sh.tr-wide { max-width: 28ch; }
+.tr-go { margin: 8px 0 20px; }
+.tr-go .btn { padding: 12px 28px; white-space: normal; text-align: center; }
+.tr-rules { list-style: none; margin: 0; padding: 0; }
+.tr-rules li { max-width: none; padding: 14px 0; border-top: 1px solid var(--field-line); font-weight: 700; line-height: 1.5; }
+.tr-list h3 { font-size: 21px; margin: 24px 0 8px; }
+.tr-list ul { margin: 0; padding-left: 20px; }
+/* The tour's card: over the page but never over the site's header, which stays below 1270px. */
+.tr-tour { position: fixed; z-index: 4; right: max(24px, calc(50vw - 576px)); bottom: 24px; width: 336px; padding: 18px 20px 20px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; }
+.tr-tour h2 { font-size: 22px; }
+.tr-tour p { margin: 8px 0 14px; line-height: 1.5; }
+.tr-tour .tr-tour-head p { margin: 0; }
+.tr-tour-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.tr-tour-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tr-tour-row .btn { width: auto; padding: 0 16px; }
+.tr-tour-row .lnk { margin-right: auto; }
+.tr-tour.at-top { top: 104px; bottom: auto; }
+.tr-tour.flip { right: auto; left: max(24px, calc(50vw - 576px)); }
+.tr-on { outline: 4px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+@media (max-width: 1269px) {
+  .tr-tour.at-top { top: 144px; }
+}
+@media (max-width: 1100px) {
+  .tr-work { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px 32px; }
+}
+@media (max-width: 959px) {
+  .tr-work { grid-template-columns: minmax(0, 680px); justify-content: center; }
+}
+@media (min-width: 601px) and (max-width: 959px) {
+  .tr-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Below 840px the map is the page's width and, on a screen tall enough, stays under the header while the panel scrolls.
+   --tr-map is the map's own width; an in-page target or a focused control lands under header and map. */
+@media (max-width: 839px) {
+  .tr-work { display: block; }
+  .tr-side { margin-top: 24px; }
+  .tr-pin { margin: 0 -32px; }
+  .tr-pin.tr-on { outline-offset: -4px; }
+  .tr-map { max-width: min(640px, max(320px, calc((100vh - 378px) * 1.1428))); }
+  .tr-count { padding: 4px 32px 6px; font-size: 17px; }
+  .tr-tour, .tr-tour.flip { left: 16px; right: 16px; width: auto; }
+}
+@media (max-width: 839px) and (min-height: 830px) {
+  .tr-board { display: contents; }
+  .tr-pin { position: sticky; top: 128.4px; }
+  html:has(.page-trust) { --tr-map: min(100vw, 640px, max(320px, calc((100vh - 378px) * 1.1428))); scroll-padding-top: calc(var(--tr-map) * 0.875 + 176px); }
+}
+@media (max-width: 600px) {
+  .tr-top { display: block; padding-top: 28px; }
+  .tr-top h1 { font-size: 36px; }
+  .tr-top .btn { width: auto; margin: 0 0 12px; }
+  .tr-top .lede { margin-bottom: 20px; }
+  .tr-view .ch { padding: 8px 10px; gap: 8px; }
+  .tr-view .ch:has(input:checked) { padding: 7px 9px; }
+  .tr-pin { margin: 0 -24px; }
+  .tr-map { max-width: min(640px, max(320px, calc((100vh - 315px) * 1.1428))); }
+  .tr-count { padding: 4px 24px 6px; }
+  .tr-copy .btn { width: auto; }
+  .tr-card { padding: 16px 20px 20px; }
+  .tr-card h2 { font-size: 24px; }
+  .tr-tour, .tr-tour.flip { left: 12px; right: 12px; bottom: 12px; padding: 14px 16px 16px; }
+  .tr-tour.at-top { top: 77px; bottom: auto; }
+  .tr-tour p { margin: 6px 0 10px; }
+}
+@media (max-width: 600px) and (min-height: 764px) {
+  .tr-board { display: contents; }
+  .tr-pin { position: sticky; top: 65px; }
+  html:has(.page-trust) { --tr-map: min(100vw, 640px, max(320px, calc((100vh - 315px) * 1.1428))); scroll-padding-top: calc(var(--tr-map) * 0.875 + 112px); }
+}
+
 /* ---- Print: every revealed element shows; the controls do not ---- */
 @media print {
   .site-head, .menu-sheet, .actbar, .foot button, .skip { display: none; }
@@ -715,4 +846,11 @@ h1.hero.score-h1 { font-size: 52px; margin: 0 0 24px; }
   .score-js .qsec + .qsec { break-before: page; }
   .q { break-inside: avoid; }
   .result-grid { grid-template-columns: 1fr 1fr; }
+  /* Someone You Trust: the map as marked, its count and its key, then the rules. */
+  .tr-tour, .tr-top .btn, .tr-view, .tr-copy, .tr-side, .tr-go { display: none; }
+  .tr-work { display: block; }
+  .tr-pin { position: static; margin: 0; }
+  .tr-map { max-width: 5.5in; margin: 0; }
+  .tr-count { padding: 8px 0; }
+  .page-trust .sec-gap { padding-top: 32px; }
 }
