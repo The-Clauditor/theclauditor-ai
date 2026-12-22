@@ -318,6 +318,7 @@ h2.sh.sh-16 { margin-bottom: 16px; }
 }
 .try h2 { font-size: 35px; margin-bottom: 20px; }
 .note-under { margin-top: 12px; }
+.try-map { margin-top: 16px; }
 
 /* ---- The proof ledger ---- */
 .proofgrid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; align-items: start; }
