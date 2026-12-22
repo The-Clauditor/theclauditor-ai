@@ -12,8 +12,8 @@
 # disclosure's first sentence on both hosts and no live page says "No third-party requests";
 # otherwise FAIL (branch C). The line names the branch that ran.
 # The Score (its Leg 3): L18 also fetches /assets/score.js (200, a JavaScript type, byte-equal, and
-# beginning with the live theme.js). Since 2026-12-22 the same for /assets/trust.js, Someone You Trust's script.
-# Run 2 (2026-11-20): the CSP carries form-action 'self' mailto:; twelve pages (/score/ among them, /privacy/ since run 2.4 and /someone-you-trust/ since 2026-12-22);
+# beginning with the live theme.js).
+# Run 2 (2026-11-20): the CSP carries form-action 'self' mailto:; eleven pages (/score/ among them, and /privacy/ since run 2.4);
 # L15 also wants /contact/sent/ and /contact/not-sent/ 200 with their noindex, and a GET of /contact/send
 # answered 405. --pages-only (with --host <preview address>) reads that one host only (no www.), runs the
 # header, page and byte checks, and skips mta-sts, TLS, the outside graders, mail and DNS (L09, L10, L12,
@@ -35,11 +35,11 @@ pki.goog; cansignhttpexchanges=yes
 ssl.com
 sectigo.com"
 REPO_STRING="github.com/The-Clauditor/theclauditor-ai"
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /score/ /privacy/ /someone-you-trust/"
-NPAGES=12
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /ai-use/ /score/ /privacy/"
+NPAGES=11
 RESULT_PAGES="/contact/sent/ /contact/not-sent/"
 PATHS="$PAGES /assets/site.css /assets/theme.js /.well-known/security.txt"
-NPATHS=15
+NPATHS=14
 # The first sentence of the NEL disclosure on /proof/ and /security-policy/ (ruling 23, B's words).
 NEL_DISCLOSURE="Our host, Cloudflare, adds a network-error-reporting header to every page."
 
@@ -110,7 +110,7 @@ OPENSSL=openssl
 [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && OPENSSL=/opt/homebrew/opt/openssl@3/bin/openssl
 
 if [ "$SECTION" != "dns" ]; then
-  for h in $HOSTS; do for p in $PATHS $RESULT_PAGES /contact/send /.well-known/pgp-key.txt /sitemap.xml /robots.txt /favicon.svg /about /nope-404-test /404.html /assets/coin3d.js /assets/score.js /assets/trust.js; do fetch "$h" "$p"; done; done
+  for h in $HOSTS; do for p in $PATHS $RESULT_PAGES /contact/send /.well-known/pgp-key.txt /sitemap.xml /robots.txt /favicon.svg /about /nope-404-test /404.html /assets/coin3d.js /assets/score.js; do fetch "$h" "$p"; done; done
 
   c_acao() { [ "$(hcount access-control-allow-origin "$TMP/$(key "$1" "$2").hf")" = "0" ]; }
   every_path c_acao
@@ -355,21 +355,19 @@ print("%d|%s" % (len(bad), " ".join(sorted(set(bad))[:6])))
   { [ "$(code "$HOST" /assets/theme.js)" = "200" ] && [ "$ctok" = "1" ]; } || bad="$bad theme.js($(code "$HOST" /assets/theme.js), $ct)"
   if [ -n "$STAGE" ]; then cmp -s "$TMP/$k.b" "$STAGE/assets/theme.js" || bad="$bad theme.js(differs from stage)"
   else cmp -s "$TMP/$k.b" "$REF/assets/theme.js" || bad="$bad theme.js(differs from src)"; fi
-  # The one script of the Score and of Someone You Trust: 200, a JavaScript type, byte-equal to the stage (or the
-  # source), and beginning with the live theme.js byte for byte (check_site.py G26, G35).
-  tk="$(key "$HOST" /assets/theme.js)"; tn="$(wc -c < "$TMP/$tk.b" | tr -d ' ')"
-  for f in score.js trust.js; do
-    k="$(key "$HOST" /assets/$f)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"
-    case "$ct" in text/javascript*|application/javascript*) ctok=1 ;; *) ctok=0 ;; esac
-    { [ "$(code "$HOST" /assets/$f)" = "200" ] && [ "$ctok" = "1" ]; } || bad="$bad $f($(code "$HOST" /assets/$f), $ct)"
-    if [ -n "$STAGE" ]; then cmp -s "$TMP/$k.b" "$STAGE/assets/$f" || bad="$bad $f(differs from stage)"
-    else cmp -s "$TMP/$k.b" "$REF/assets/$f" || bad="$bad $f(differs from src)"; fi
-    { [ "$tn" -gt 0 ] && head -c "$tn" "$TMP/$k.b" | cmp -s - "$TMP/$tk.b"; } || bad="$bad $f(does not begin with the live theme.js)"
-  done
+  # The Score's one script: 200, a JavaScript type, byte-equal to the stage (or the source), and
+  # beginning with the live theme.js byte for byte (the Score convoy, Leg 3; check_site.py G26).
+  k="$(key "$HOST" /assets/score.js)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"; tk="$(key "$HOST" /assets/theme.js)"
+  case "$ct" in text/javascript*|application/javascript*) ctok=1 ;; *) ctok=0 ;; esac
+  { [ "$(code "$HOST" /assets/score.js)" = "200" ] && [ "$ctok" = "1" ]; } || bad="$bad score.js($(code "$HOST" /assets/score.js), $ct)"
+  if [ -n "$STAGE" ]; then cmp -s "$TMP/$k.b" "$STAGE/assets/score.js" || bad="$bad score.js(differs from stage)"
+  else cmp -s "$TMP/$k.b" "$REF/assets/score.js" || bad="$bad score.js(differs from src)"; fi
+  tn="$(wc -c < "$TMP/$tk.b" | tr -d ' ')"
+  { [ "$tn" -gt 0 ] && head -c "$tn" "$TMP/$k.b" | cmp -s - "$TMP/$tk.b"; } || bad="$bad score.js(does not begin with the live theme.js)"
   k="$(key "$HOST" /favicon.svg)"; ct="$(hval content-type "$TMP/$k.hf" | lc)"
   { [ "$(code "$HOST" /favicon.svg)" = "200" ] && case "$ct" in image/svg+xml*) true ;; *) false ;; esac && ! grep -q '@import' "$TMP/$k.b"; } \
     || bad="$bad favicon.svg($(code "$HOST" /favicon.svg), $ct, @import x$(grep -c '@import' "$TMP/$k.b"))"
-  if [ -z "$bad" ]; then emit L18 PASS "[GATE] $nf woff2 200 font/woff2; site.css 200 text/css; theme.js, score.js and trust.js 200, a JavaScript type, byte-equal, the last two beginning with theme.js; favicon.svg 200 image/svg+xml, no @import"
+  if [ -z "$bad" ]; then emit L18 PASS "[GATE] $nf woff2 200 font/woff2; site.css 200 text/css; theme.js and score.js 200, a JavaScript type, byte-equal, score.js beginning with theme.js; favicon.svg 200 image/svg+xml, no @import"
   else emit L18 FAIL "[GATE]$bad"; fi
 
   for h in $HOSTS; do emit L18 INFO "retired /assets/coin3d.js on $h: $(code "$h" /assets/coin3d.js) (404 once the services site is live)"; done

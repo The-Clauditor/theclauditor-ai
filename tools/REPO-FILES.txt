@@ -16,7 +16,6 @@ src/pages/sample-report.html
 src/pages/score.html
 src/pages/security-policy.html
 src/pages/services.html
-src/pages/someone-you-trust.html
 src/partials/footer.html
 src/partials/head.html
 src/partials/jsonld.html
@@ -25,7 +24,6 @@ src/partials/tail.html
 src/js/questions.js
 src/js/score.module.js
 src/js/score-page.js
-src/js/trust-page.js
 src/static/.well-known/mta-sts.txt
 src/static/.well-known/pgp-key.txt
 src/static/.well-known/security.txt
@@ -44,7 +42,6 @@ src/static/assets/portrait-home-paint-96.webp
 src/static/assets/score.js
 src/static/assets/site.css
 src/static/assets/theme.js
-src/static/assets/trust.js
 src/static/favicon.svg
 src/static/fonts/OFL-AtkinsonHyperlegibleNext.txt
 src/static/fonts/OFL-Literata.txt
@@ -68,7 +65,6 @@ tools/og-card.html
 tools/tokens.json
 tools/gen_score.py
 tools/build-score.sh
-tools/build-trust.sh
 tools/test-score.mjs
 tools/score_run.mjs
 tools/REPO-FILES.txt

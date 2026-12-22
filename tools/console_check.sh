@@ -37,7 +37,7 @@ CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 [ -x "$CHROME" ] || { echo "console_check: Google Chrome not found at $CHROME (G17 is SKIP)" >&2; exit 3; }
 case "$THEME" in light) SCHEME=1 ;; dark) SCHEME=0 ;; *) usage ;; esac
 case "$WIDTH" in ''|*[!0-9]*) usage ;; esac
-PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /contact/sent/ /contact/not-sent/ /ai-use/ /score/ /privacy/ /someone-you-trust/ /404.html"
+PAGES="/ /services/ /how-we-work/ /sample-report/ /about/ /proof/ /security-policy/ /contact/ /contact/sent/ /contact/not-sent/ /ai-use/ /score/ /privacy/ /404.html"
 [ -n "$PATHS_ARG" ] && PAGES="$PATHS_ARG"
 T="${TMPDIR:-/tmp}"; T="${T%/}"
 WORK="$(mktemp -d "$T/console-check.XXXXXX")"
